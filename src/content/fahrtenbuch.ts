@@ -13,7 +13,7 @@ const vergleich = (H: Helpers) => {
   const { a, b } = bsp(H); const de = H.lang === 'de';
   const besser = (x: { besser: string }) => (x.besser === 'fahrtenbuch' ? (de ? 'Fahrtenbuch' : 'Logbook') : (de ? '1-%-Regel' : '1 % rule'));
   const zeile = (lp: number, priv: number, kost: number, x: ReturnType<Helpers['M']['kfz']>) =>
-    [`${H.eur(lp)} / ${H.pct(priv, 0)} / ${H.eur(kost)}`, H.eur(x.einProzentGesamt), H.eur(x.fahrtenbuchPrivat), besser(x)];
+    [de ? `Listenpreis ${H.eur(lp)} · ${H.pct(priv, 0)} privat · Kosten ${H.eur(kost)}/Jahr` : `List price ${H.eur(lp)} · ${H.pct(priv, 0)} private · costs ${H.eur(kost)}/year`, H.eur(x.einProzentGesamt), H.eur(x.fahrtenbuchPrivat), besser(x)];
   return H.table(
     de ? ['Listenpreis des Autos / Anteil privat gefahren / Autokosten im Jahr', '1-%-Regel', 'Fahrtenbuch', 'Günstiger'] : ['Car list price / share of private km / car costs per year', '1 % rule', 'Logbook', 'Lower'],
     [zeile(A.listenpreis, A.kmPrivat / A.kmGesamt, A.gesamtkosten, a), zeile(B.listenpreis, B.kmPrivat / B.kmGesamt, B.gesamtkosten, b)],

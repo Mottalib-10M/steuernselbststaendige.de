@@ -1,0 +1,4 @@
+# Synthèse tour 8 (7f4c18f)
+Ralf 7/6/7 · Clara 7/6/7 · Ahmet 7/7/7 → seuil non atteint (Facilité 6 ×2).
+Communs : RV dans un menu fermé ; Gewerbesteuer « gratuite » ou double ; montant à mettre de côté éclaté (davon/darin) et TVA à part ; 7.024 € à plusieurs sens ; métier absent (photographe, coursier).
+Corrections (tour 9) : RV = question Ja/Nein visible puis type de cotisation ; bandeau « Monatlich zurücklegen: X € … plus Umsatzsteuer » ; lignes mensuelles Finanzamt / Stadt / Krankenkasse / RV ; Gewerbesteuer : « zahlen Sie an die Stadt (15. Feb…) », « dafür sinkt Ihre Einkommensteuer um », « kostet Sie unterm Strich » ; texte accueil sur le Gewerbetreibender ; Kurier, Hochzeits-/Passfotografen = Gewerbe ; KSK au cas par cas ; Fahrtenbuch : tableau légendé, ligne 1 % retirée sauf E-Auto.

@@ -12,3 +12,5 @@
 - Tour 6 (92a713c) : Daniel 7/6/6, Miriam 7/6/7, Felix 7/6/8 → seuil non atteint (Facilité 6, défaut RV « Keine Pflicht »). Corrections appliquées (défaut Gewerbe, alerte RV 0 €, ligne Gewerbesteuer séparée…) ; tour 7 : check, commit, captures test-naif-2026-11-25-tour7, 3 testeurs neufs.
 - Tour 7 (0b5ab94) : check exit 0, 51 captures dans test-naif-2026-11-25-tour7 ; testeurs Bernd (menuisier), Nadine (traductrice), Tobias (consultant SAP) en cours.
 - Tour 7 (0b5ab94) : Bernd 7/6/7, Nadine 7/7/6, Tobias 7/6/7 → seuil non atteint. Corrections appliquées (alerte RV sous le champ, Gewerbesteuer/Anrechnung, 7.024 vs 3.456, TVA chiffrée, KSK qui). Prochaine étape : check, commit, captures tour8, 3 testeurs.
+- Tour 8 (7f4c18f) : check exit 0, 51 captures (0 erreur JS) ; testeurs Ralf (installateur), Clara (photographe), Ahmet (coursier) en cours.
+- Tour 8 (7f4c18f) : Ralf 7/6/7, Clara 7/6/7, Ahmet 7/7/7 → seuil non atteint. Corrections (RV Ja/Nein visible, bandeau à mettre de côté, Gewerbesteuer unterm Strich). Tour 9 : check, commit, captures tour9.
