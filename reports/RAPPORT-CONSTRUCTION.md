@@ -24,3 +24,19 @@
 - Tour 12 (4e7f708) : Holger 7/6/7, Mia 7/6/8, Kai 7/7/8 → seuil non atteint. Corrections appliquées ; tour 13.
 - Tour 13 (9a77135) : check exit 0, captures OK ; testeurs Jürgen (carreleur), Sarah (journaliste), Paul (ingénieur) en cours.
 - Tour 13 (9a77135) : Jürgen 7/6/8, Sarah 7/6/8, Paul 7/6/8 → Facilité 6. Simplification appliquée ; tour 14.
+
+Tour 14 (4d8792e) : 7/6/8 ×3 (artisan, traductrice, consultant IT). Bloquants communs :
+- « oben KSK » ;
+- ligne « unterm Strich » inexistante ;
+- montant d'Einkommensteuer « weniger » incohérent ;
+- retraite d'un artisan exclue des montants mis en avant.
+Corrigé dans d5dfcd4 ; tour 15 en cours.
+
+Tour 15 (d5dfcd4) :
+- Lena 8/7/8 ;
+- Sabine 8/7/8 ;
+- Mehmet (Installateurmeister) 7/6/7.
+
+Il reste l'artisan : retraite sur Nein par défaut, et un écart à expliquer. Correctifs du tour 16 :
+- choix « Handwerk », qui active la Rentenpflicht ;
+- total avec retraite affiché dans le bandeau.
