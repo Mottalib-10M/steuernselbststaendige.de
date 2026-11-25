@@ -10,3 +10,5 @@
 - Tour 4 (d955600) : Katrin 7/7/7, Stefan 7/6/6, Aylin 7/6/7 → seuil non atteint de peu. Corrections appliquées ; tour 5 en cours.
 - Tour 5 (a136d22) : Julia 8/7/8, Markus 7/6/6, Sophie 8/7/8 → seuil non atteint (artisan). Corrections appliquées ; tour 6 en cours.
 - Tour 6 (92a713c) : Daniel 7/6/6, Miriam 7/6/7, Felix 7/6/8 → seuil non atteint (Facilité 6, défaut RV « Keine Pflicht »). Corrections appliquées (défaut Gewerbe, alerte RV 0 €, ligne Gewerbesteuer séparée…) ; tour 7 : check, commit, captures test-naif-2026-11-25-tour7, 3 testeurs neufs.
+- Tour 7 (0b5ab94) : check exit 0, 51 captures dans test-naif-2026-11-25-tour7 ; testeurs Bernd (menuisier), Nadine (traductrice), Tobias (consultant SAP) en cours.
+- Tour 7 (0b5ab94) : Bernd 7/6/7, Nadine 7/7/6, Tobias 7/6/7 → seuil non atteint. Corrections appliquées (alerte RV sous le champ, Gewerbesteuer/Anrechnung, 7.024 vs 3.456, TVA chiffrée, KSK qui). Prochaine étape : check, commit, captures tour8, 3 testeurs.

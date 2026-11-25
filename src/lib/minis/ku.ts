@@ -5,7 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Bin ich Kleinunternehmer?', 'Do I qualify as a small business?'),
   cta: T(l, 'Mehr zur Kleinunternehmerregelung', 'More on the small-business rule'),
-  exemple: (v) => T(l, `Beispiel: ${eur(v.vorjahr, l)} Umsatz im Vorjahr, ${eur(v.laufend, l)} bisher in diesem Jahr`, `Example: ${eur(v.vorjahr, l)} turnover last year, ${eur(v.laufend, l)} so far this year`),
+  exemple: (v) => T(l, `Beispiel: ${eur(v.vorjahr, l)} Umsatz im Vorjahr, ${eur(v.laufend, l)} in diesem Jahr (bisher plus erwartet)`, `Example: ${eur(v.vorjahr, l)} turnover last year, ${eur(v.laufend, l)} this year (so far plus expected)`),
   inputs: [
     { id: 'gruendung', label: T(l, 'Haben Sie dieses Jahr gegründet? (Dann zählt nur dieses Jahr)', 'Did you start this year? (Then only this year counts)'), def: 0, options: yesNoOpts(l) },
     { id: 'vorjahr', label: T(l, 'Umsatz im Vorjahr (ohne Umsatzsteuer)', 'Turnover last year (excluding VAT)'), help: T(l, 'Umsatz = alle Einnahmen vor Abzug der Ausgaben, nicht der Gewinn.', 'Turnover = all income before expenses, not profit.'), def: 18000, unit: '€', max: 10000000, showIf: (v) => v.gruendung === 0 },

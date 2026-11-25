@@ -1,0 +1,4 @@
+# Synthèse tour 7 (0b5ab94)
+Bernd 7/6/7 · Nadine 7/7/6 · Tobias 7/6/7 → seuil non atteint.
+Communs : RV « Keine Pflicht » visible par défaut (alerte seulement après le résultat) ; Einkommensteuer 7.024 € (texte, Freiberufler) contre 3.456 € (carte, Gewerbe) ; « Gewerbesteuer … zurück » ; « Erhöht » absent de l'échelle.
+Corrections (tour 8) : alerte RV orange déplacée sous le champ, option « Keine Pflicht (bitte prüfen…) », libellé-question, ligne RV « 0 € (nur ohne Pflicht…) », cas agence ; Gewerbesteuer « an die Stadt » / « schon von der Einkommensteuer oben abgezogen » ; Rücklage = Finanzamt + Stadt en une ligne ; texte accueil « Freiberufler (ohne Gewerbesteuer) » ; note 2e année « Erst seit Kurzem… », montant = ESt + GewSt ; TVA chiffrée (19 %, 3.000 € → 570 €) ; aide PKV ; Hebesatz 410–490 % ; KSK : qui en fait partie (traduction littéraire vs Fachübersetzung) ; 7 % : droits d'auteur ; échelle Schein incluant « Erhöht » ; KU bandeau cohérent.

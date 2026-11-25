@@ -4,7 +4,7 @@ import type { MiniSpec } from '../mini-types';
 const FRAGEN: Record<string, [string, string]> = {
   weisung: ['Bestimmt der Auftraggeber, wie und wo Sie arbeiten?', 'Does the client decide how and where you work?'],
   eingliederung: ['Arbeiten Sie in seinem Team, mit seinem Material und E-Mail-Konto?', 'Do you work in their team, with their equipment and email account?'],
-  einAuftraggeber: ['Kommen rund fünf Sechstel (über 80 %) Ihres Umsatzes von diesem einen Kunden?', 'Does about five sixths (over 80%) of your turnover come from this one client?'],
+  einAuftraggeber: ['Kommen über 80 % Ihres Umsatzes von diesem einen Kunden (bei Vermittlung: meist der Agentur)?', 'Does over 80% of your turnover come from this one client (if placed by an agency: usually the agency)?'],
   keinRisiko: ['Werden Sie nach Stunden bezahlt, egal wie das Ergebnis ist?', 'Are you paid by the hour, whatever the result?'],
   keineMitarbeiter: ['Haben Sie eigene Angestellte?', 'Do you have employees of your own?'],
   keinAuftritt: ['Treten Sie mit eigener Website oder Werbung am Markt auf?', 'Do you market yourself with your own website or advertising?'],
@@ -24,7 +24,7 @@ export default (l: L): MiniSpec => ({
     const stufe = beide && s.stufe !== 'hoch' ? T(l, 'Erhöht', 'Elevated') : { gering: T(l, 'Gering', 'Low'), mittel: T(l, 'Mittel', 'Medium'), hoch: T(l, 'Hoch', 'High') }[s.stufe];
     return {
       head: [T(l, 'Risiko', 'Risk'), stufe],
-      rows: [[T(l, 'Antworten, die für eine Anstellung sprechen (alle 8 zählen)', 'Answers pointing to employment (all 8 count)'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)], [T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5', 'Low up to 2, medium 3 to 4, high from 5')]],
+      rows: [[T(l, 'Antworten, die für eine Anstellung sprechen (4 Fragen oben, 4 unter „Weitere Angaben“)', 'Answers pointing to employment (4 questions above, 4 under “more details”)'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)], [T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5; Erhöht, wenn Weisungen und Eingliederung beide Ja', 'Low up to 2, medium 3 to 4, high from 5; elevated if direction and integration are both yes')]],
       alert: beide ? T(l, 'Weisungen und Eingliederung wiegen am schwersten. Beide mit Ja: Lassen Sie den Status prüfen.', 'Instructions and integration weigh most. Both yes: have your status checked.') : undefined,
       note: s.stufe === 'gering' ? T(l, 'Entscheidend ist das Gesamtbild; Sicherheit gibt nur das Statusfeststellungsverfahren.', 'The overall picture decides; only the status procedure gives certainty.') : T(l, 'Statusfeststellung bei der Deutschen Rentenversicherung beantragen, bevor der Auftrag weiterläuft. Auch als echter Selbstständiger mit einem Hauptkunden kann Rentenversicherungspflicht bestehen.', 'Apply for a status ruling at the German pension insurance before the contract continues. Even genuinely self-employed people with one main client may owe pension contributions.'),
     };
