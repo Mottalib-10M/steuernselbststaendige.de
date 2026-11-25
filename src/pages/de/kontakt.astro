@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'de';
+---
+<PageLayout title={`Kontakt – ${SITE_NAMES[lang]}`} description="Dem Herausgeber von Steuern Selbstständige schreiben: einen geänderten Wert melden, eine falsch zusammengefasste Regel, eine Frage zur Methode, den Rechner einbinden." lang={lang} noindex={true} breadcrumbs={[{ label: 'Kontakt' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Kontakt</h1>
+    <p>Eine Adresse, jede Woche gelesen: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wir sind kein Steuerberater und keine Krankenkasse: Fragen zu Ihrem Bescheid richten Sie an Ihr Finanzamt oder Ihre Kasse.</p>
+    <h2>Einen Fehler melden</h2>
+    <p>Nennen Sie den Wert und die Fundstelle, die sich geändert hat, oder schicken Sie den Link des Rechners, der nur Ihre Eingaben enthält. Bitte keine Steuerbescheide, Steuernummern oder Gesundheitsdaten: die brauchen wir nicht. Das Vorgehen beschreiben die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a>.</p>
+    <h2>Was wir nicht tun können</h2>
+    <p>Wir beraten nicht im Einzelfall, prüfen keine Bescheide, erstellen keine Steuererklärungen und empfehlen keinen Steuerberater. Für Ihre persönliche Lage ist ein Steuerberater zuständig, für Beiträge Ihre Krankenkasse oder die Deutsche Rentenversicherung.</p>
+    <h2>Den Rechner einbinden</h2>
+    <p>Gründerzentren, Berufsverbände, Coworking-Spaces, Hochschulen: der Rechner lässt sich kostenlos per iframe einbinden. Den Code finden Sie unter <a href={route('widget', lang)}>Rechner einbinden</a>.</p>
+    <h2>Herausgeber</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} ist für die Inhalte von {SITE_NAMES[lang]} verantwortlich; die vollständigen Angaben stehen im <a href={route('terms', lang)}>Impressum</a>. Stand: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

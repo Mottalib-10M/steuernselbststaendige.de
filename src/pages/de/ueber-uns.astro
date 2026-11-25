@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'de';
+---
+<PageLayout title="Steuern Selbstständige: wer hinter dem Rechner steht" description="Wer Steuern Selbstständige herausgibt, woher die Werte zu Einkommensteuer, Gewerbesteuer, KV, PV und Rente kommen, was wir nicht sind, wie Sie Fehler melden." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Über uns' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über Steuern Selbstständige</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Steuern Selbstständige wird von {AUTHOR_NAME} herausgegeben. Die Website beantwortet die Frage, die sich jeder Selbstständige und Freiberufler stellt, bevor er einen Stundensatz festlegt oder eine Rücklage bildet: Wie viel bleibt von meinem Gewinn, wenn Einkommensteuer, Gewerbesteuer, Kranken-, Pflege- und Rentenversicherung bezahlt sind?</p>
+    <h2>Warum es diese Website gibt</h2>
+    <p>Die Antwort ist auf viele Stellen verteilt: den Einkommensteuertarif im EStG, die Mindestbemessung der Krankenkasse im SGB V, die Rentenversicherungspflicht im SGB VI, die Grenzen der Kleinunternehmerregelung im UStG. Viele Rechner im Netz kennen nur Arbeitnehmer oder vergessen, dass Vorsorgebeiträge das zu versteuernde Einkommen senken und die Gewerbesteuer zum großen Teil auf die Einkommensteuer angerechnet wird. Wir setzen diese Teile zusammen und zeigen jeden Schritt.</p>
+    <h2>Woher die Zahlen kommen</h2>
+    <p>Jeder Wert stammt aus dem Gesetzestext oder einer amtlichen Veröffentlichung (BMF, BMAS, BMG, Deutsche Rentenversicherung, Künstlersozialkasse), gelesen am {displayDate(P.retrieved_at, 'de-DE')} und auf jeder Seite mit Fundstelle zitiert. Für 2027 rechnen wir nur mit beschlossenen oder amtlich veröffentlichten Werten. Wie gerechnet wird, steht in der <a href={route('method', lang)}>Methode</a>.</p>
+    <h2>Was wir nicht sind</h2>
+    <p>{AUTHOR_NAME} ist kein Steuerberater und leistet keine Hilfe in Steuersachen im Sinne des Steuerberatungsgesetzes. Wir sind keine Behörde, keine Krankenkasse und keine Versicherung. Unsere Ergebnisse sind Berechnungen nach Ihren Angaben: verbindlich sind der Bescheid des Finanzamts und der Beitragsbescheid Ihrer Kasse. Für Ihren Einzelfall wenden Sie sich an einen Steuerberater oder einen Lohnsteuerhilfeverein, soweit dieser zuständig ist.</p>
+    <h2>Finanzierung und Daten</h2><p>Die Website ist kostenlos und ohne Anmeldung. Wir erhalten keine Provision, setzen keine Affiliate-Links und vermitteln weder Steuerberater noch Buchhaltungssoftware. Die Rechnung läuft in Ihrem Browser: nichts, was Sie eingeben, wird gesendet. Sollte hier je Werbung erscheinen, dann nie über dem Rechner und nie als Empfehlung.</p>
+    <h2>Auf Englisch</h2><p>Jede Seite gibt es auch auf Englisch, für Zugezogene, die sich in Deutschland selbstständig machen und mit Begriffen wie Vorauszahlung, Zusatzbeitrag oder Kleinunternehmer zum ersten Mal zu tun haben.</p>
+    <h2>Schreiben Sie uns</h2><p>Ein Wert hat sich geändert, eine Rechnung weicht von Ihrem Bescheid ab, eine Regel ist falsch zusammengefasst: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Siehe auch die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a> und das <a href={route('terms', lang)}>Impressum</a>.</p>
+    <p class="text-sm text-navy-700">Werte gelesen am <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'de-DE')}</time>.</p>
+  </div>
+</PageLayout>

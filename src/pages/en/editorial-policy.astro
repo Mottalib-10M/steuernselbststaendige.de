@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the German tax and contribution figures used here come from, who answers for them, how often they are checked, how 2027 is handled and what happens after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong value means too small a tax reserve or a badly priced day rate. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every value, every calculation and every rule summed up here. A figure that does not match its reference can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Official sources only</h2>
+    <ul>
+      <li><strong>The rules</strong> come from the statutes on gesetze-im-internet.de (EStG, UStG, GewStG, AO, Social Code books IV, V, VI and XI, KSVG) and from circulars of the Federal Ministry of Finance.</li>
+      <li><strong>The yearly figures</strong> (contribution ceilings, reference amount, additional contribution, Künstlersozialkasse values) come from the labour and health ministries, the Deutsche Rentenversicherung and the Künstlersozialkasse. Each is given with its link and the date it was read.</li>
+    </ul>
+    <p>No value comes from a forum, a blog or another calculator. What exists only as a draft is shown as a draft and never used in a calculation.</p>
+    <h2>No recommendation, no commission</h2><p>We recommend no tax adviser, health insurer or software, and no one has paid to be named here. There are no affiliate links.</p>
+    <h2>Checks before publication</h2><p>The tariff formula, limits, contribution calculations and depreciation are tests, some built on examples from official publications; an update that fails them is blocked.</p>
+    <h2>Update schedule</h2><p>Values are reread at every turn of the year, whenever the law changes and at least every {REVIEW_CYCLE_MONTHS} months; the date read is shown on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the reference.</li><li>Fix the parameter file, add a test.</li><li>New date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any tax adviser, health insurer, insurance company or software vendor. Any such link would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,20 @@
+{
+ "accent": "#B00000",
+ "symbol": "St",
+ "variants": [
+  {
+   "file": "og-de.png",
+   "title": "Steuern für Selbstständige 2026\nwas vom Gewinn wirklich bleibt",
+   "subtitle": "Einkommensteuer · Gewerbesteuer · KV · RV · KSK · Umsatzsteuer",
+   "badge": "Werte 2026 und 2027 aus Gesetz und BMAS, datiert",
+   "brand": "Steuern Selbstständige"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Self-employed tax in Germany 2026\nwhat you keep from your profit",
+   "subtitle": "Income tax · Trade tax · Health · Pension · KSK · VAT",
+   "badge": "2026 and 2027 figures from the statutes, dated",
+   "brand": "Steuern Selbstständige"
+  }
+ ]
+}

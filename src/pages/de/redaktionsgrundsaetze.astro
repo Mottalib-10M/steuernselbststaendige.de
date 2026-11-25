@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'de';
+---
+<PageLayout title={`Redaktionsgrundsätze – ${SITE_NAMES[lang]}`} description="Woher die Werte zu Steuern und Sozialbeiträgen stammen, wer dafür geradesteht, wie oft sie geprüft werden, wie 2027 behandelt wird und was bei einem Fehler passiert." lang={lang} noindex={true} breadcrumbs={[{ label: 'Redaktionsgrundsätze' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Redaktionsgrundsätze und Korrekturen</h1>
+    <p>Ein falscher Wert führt zu einer zu kleinen Rücklage oder zu einem falsch kalkulierten Stundensatz. Hier steht, woher unsere Zahlen kommen und was wir tun, wenn eine falsch ist.</p>
+    <h2>Verantwortung</h2><p>{AUTHOR_NAME} steht für jeden Wert, jede Rechnung und jede hier zusammengefasste Regel ein. Eine Zahl, die nicht zu ihrer Fundstelle passt, melden Sie an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Nur amtliche Quellen</h2>
+    <ul>
+      <li><strong>Die Regeln</strong> stammen aus den Gesetzestexten auf gesetze-im-internet.de (EStG, UStG, GewStG, AO, SGB IV, V, VI und XI, KSVG) und aus Schreiben des Bundesfinanzministeriums.</li>
+      <li><strong>Die Jahreswerte</strong> (Beitragsbemessungsgrenzen, Bezugsgröße, Zusatzbeitrag, Werte der Künstlersozialkasse) stammen von BMAS, BMG, Deutscher Rentenversicherung und Künstlersozialkasse. Jeder Wert steht mit Link und Lesedatum da.</li>
+    </ul>
+    <p>Kein Wert stammt aus einem Forum, einem Blog oder einem anderen Rechner. Was nur als Entwurf vorliegt, nennen wir als Entwurf und rechnen nicht damit.</p>
+    <h2>Keine Empfehlung, keine Provision</h2><p>Wir empfehlen keinen Steuerberater, keine Krankenkasse und keine Software, und niemand hat dafür bezahlt, hier genannt zu werden. Es gibt keine Affiliate-Links.</p>
+    <h2>Prüfungen vor der Veröffentlichung</h2><p>Tarifformel, Grenzwerte, Beitragsberechnungen und Abschreibungen sind Tests, zum Teil an Beispielen aus amtlichen Veröffentlichungen; eine Aktualisierung, die sie nicht besteht, wird blockiert.</p>
+    <h2>Aktualisierung</h2><p>Die Werte werden zu jedem Jahreswechsel, bei jeder Gesetzesänderung und mindestens alle {REVIEW_CYCLE_MONTHS} Monate neu gelesen; das Lesedatum steht auf jeder Seite.</p>
+    <h2>Umgang mit Fehlern</h2>
+    <ol><li>Prüfung an der Fundstelle.</li><li>Korrektur der Parameterdatei, neuer Test.</li><li>Neues Datum auf den betroffenen Seiten.</li></ol>
+    <h2>Unabhängigkeit</h2><p>Keine geschäftliche Verbindung zu einem Steuerberater, einer Krankenkasse, einer Versicherung oder einem Softwareanbieter. Eine solche Verbindung würde offen genannt.</p>
+    <p>Siehe auch die <a href={route('method', lang)}>Methode</a>. Stand: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

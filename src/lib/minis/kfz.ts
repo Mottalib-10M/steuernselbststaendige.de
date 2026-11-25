@@ -1,0 +1,30 @@
+import { kfz } from '../engine';
+import { T, eur, pct, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Fahrtenbuch oder 1-%-Regel?', 'Logbook or the 1% rule?'),
+  cta: T(l, 'Alle Abgaben im Detail', 'All charges in detail'),
+  exemple: (v) => T(l, `Beispiel: Listenpreis ${eur(v.listenpreis, l)}, ${eur(v.kosten, l)} Kosten im Jahr`, `Example: list price ${eur(v.listenpreis, l)}, ${eur(v.kosten, l)} costs a year`),
+  inputs: [
+    { id: 'listenpreis', label: T(l, 'Bruttolistenpreis bei Erstzulassung', 'Gross list price when first registered'), def: 45000, unit: '€', max: 1000000 },
+    { id: 'antrieb', label: T(l, 'Antrieb', 'Drive'), def: 0, options: [{ value: '0', label: T(l, 'Benzin oder Diesel', 'Petrol or diesel') }, { value: '1', label: T(l, 'Elektro', 'Electric') }, { value: '2', label: T(l, 'Plug-in-Hybrid', 'Plug-in hybrid') }] },
+    { id: 'kosten', label: T(l, 'Gesamtkosten im Jahr (mit AfA)', 'Total costs a year (incl. depreciation)'), def: 11000, unit: '€', max: 1000000 },
+    { id: 'km', label: T(l, 'Gefahrene km im Jahr', 'Km driven a year'), def: 20000, unit: 'km', max: 500000 },
+    { id: 'privat', label: T(l, 'Davon privat', 'Of which private'), def: 5000, unit: 'km', max: 500000 },
+    { id: 'weg', label: T(l, 'Entfernung Wohnung–Büro (einfach)', 'Distance home to office (one way)'), def: 0, unit: 'km', max: 300, avance: true },
+    { id: 'tage', label: T(l, 'Fahrten ins Büro pro Jahr', 'Trips to the office a year'), def: 0, max: 366, avance: true },
+  ],
+  run: (v) => {
+    const k = kfz({ listenpreis: v.listenpreis, antrieb: (['verbrenner', 'elektro', 'hybrid'] as const)[v.antrieb] ?? 'verbrenner', gesamtkosten: v.kosten, kmGesamt: v.km, kmPrivat: v.privat, kmWeg: v.weg, arbeitstage: v.tage });
+    return {
+      head: [T(l, 'Günstiger', 'Cheaper'), k.besser === 'fahrtenbuch' ? T(l, 'Fahrtenbuch', 'Logbook') : T(l, 'Pauschale (1-%-Regel)', 'Flat rate (1% rule)')],
+      rows: [
+        [T(l, 'Privatanteil mit Pauschale', 'Private share, flat rate'), k.pauschalErlaubt ? eur(k.einProzentGesamt, l) : T(l, 'Nicht zulässig', 'Not allowed')],
+        [T(l, 'Privatanteil mit Fahrtenbuch', 'Private share, logbook'), eur(k.fahrtenbuchPrivat, l)],
+        [T(l, 'Satz je Monat', 'Rate per month'), pct(k.satz, l, 2)],
+      ],
+      alert: k.pauschalErlaubt ? undefined : T(l, 'Betrieblich nicht über die Hälfte: Pauschale nicht erlaubt, Privatanteil nach Kosten.', 'Business use not above half: flat rate not allowed, private share at cost.'),
+      note: k.gedeckelt ? T(l, 'Pauschale auf die tatsächlichen Kosten gedeckelt.', 'Flat rate capped at actual costs.') : T(l, 'Privatanteil = Betrag, um den Ihr Gewinn steigt.', 'Private share = amount added to your profit.'),
+    };
+  },
+});

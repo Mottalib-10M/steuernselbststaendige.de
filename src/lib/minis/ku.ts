@@ -1,0 +1,30 @@
+import { kleinunternehmer, ustErspart } from '../engine';
+import { T, eur, type L, yesNoOpts } from './_kit';
+import { jahrFeld, jahrVon } from './_jahr';
+import type { MiniSpec } from '../mini-types';
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Bin ich Kleinunternehmer?', 'Do I qualify as a small business?'),
+  cta: T(l, 'Mehr zur Kleinunternehmerregelung', 'More on the small-business rule'),
+  exemple: (v) => T(l, `Beispiel: ${eur(v.vorjahr, l)} Umsatz im Vorjahr, ${eur(v.laufend, l)} bisher in diesem Jahr`, `Example: ${eur(v.vorjahr, l)} turnover last year, ${eur(v.laufend, l)} so far this year`),
+  inputs: [
+    { id: 'gruendung', label: T(l, 'Haben Sie dieses Jahr gegründet?', 'Did you start this year?'), def: 0, options: yesNoOpts(l) },
+    { id: 'vorjahr', label: T(l, 'Umsatz im Vorjahr (ohne Umsatzsteuer)', 'Turnover last year (excluding VAT)'), def: 18000, unit: '€', max: 10000000, showIf: (v) => v.gruendung === 0 },
+    { id: 'laufend', label: T(l, 'Umsatz in diesem Jahr bis heute und erwartet', 'Turnover this year so far and expected'), def: 22000, unit: '€', max: 10000000 },
+    jahrFeld(l),
+  ],
+  run: (v) => {
+    const k = kleinunternehmer(v.vorjahr, v.laufend, v.gruendung === 1, jahrVon(v));
+    const ja = k.status === 'ja';
+    const grund = { ja: T(l, 'Beide Grenzen eingehalten', 'Both limits met'), nein_vorjahr: T(l, 'Vorjahresumsatz über der Grenze', 'Last year above the limit'), nein_laufend: T(l, 'Laufender Umsatz über der Grenze', 'This year above the limit'), nein_gruendung: T(l, 'Im Gründungsjahr über der Grenze', 'Above the limit in the start-up year') }[k.status];
+    return {
+      head: [T(l, 'Kleinunternehmer', 'Small business'), ja ? T(l, 'Ja, ohne Umsatzsteuer', 'Yes, no VAT') : T(l, 'Nein, mit Umsatzsteuer', 'No, charge VAT')],
+      rows: [
+        [T(l, 'Begründung', 'Reason'), grund],
+        [T(l, 'Maßgebliche Grenze', 'Relevant limit'), eur(k.grenze, l)],
+        ...(ja ? [[T(l, 'Spielraum bis zur Grenze', 'Room left before the limit'), eur(k.spielraum, l)] as [string, string]] : []),
+        [T(l, 'Umsatzsteuer, die Sie nicht berechnen (19 %)', 'VAT you do not charge (19%)'), ja ? eur(ustErspart(v.laufend), l) : eur(0, l)],
+      ],
+      alert: ja ? undefined : T(l, 'Ab dem Umsatz, der die Grenze überschreitet, gilt die Umsatzsteuer.', 'VAT applies from the sale that crosses the limit.'),
+    };
+  },
+});

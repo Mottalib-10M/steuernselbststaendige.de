@@ -1,0 +1,124 @@
+---
+/** Methode und Quellen (Vertrauensseite, RECETTE §8.2): wie jede Rechnung gemacht wird, mit den Werten aus params-2026.json. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P, J } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatMoney, formatPercent, formatDecimal, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const tag = de ? 'de-DE' : 'en-GB';
+const $ = (n: number) => formatMoney(n, Number.isInteger(n) ? 0 : 2, lang);
+// Nachkommastellen nur so viele, wie der Wert hat (14,6 % · 0,25 % · 42 %).
+const pc = (x: number) => formatPercent(x, [0, 1, 2].find((k) => Math.abs(Math.round(x * 10 ** (k + 2)) - x * 10 ** (k + 2)) < 1e-6) ?? 2, lang);
+const n = (x: number) => formatDecimal(x, 2, lang);
+const d = (iso: string) => displayDate(iso, tag);
+const w = J(2026), w7 = J(2027);
+const rv = M.rvEckwerte(2026), rv7 = M.rvEckwerte(2027);
+const title = de ? 'Steuern Selbstständiger berechnen: Methode und Quellen' : 'Method: how we calculate tax for the self-employed';
+const description = de ? 'So rechnen wir: Tarif nach § 32a EStG, Soli, Gewerbesteuer mit § 35, freiwillige KV und PV, KSK, Rentenpflicht, Umsatzsteuer, AfA, 1-%-Regel, mit Fundstellen.' : 'How each figure is worked out: German income tax tariff, solidarity surcharge, trade tax credit, health, care and pension contributions, KSK, VAT, depreciation.';
+const h1 = de ? 'Methode und Quellen' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {de ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Jeder Wert, den die Rechner anwenden, steht in einer einzigen Datei, <code>src/data/params-2026.json</code>, mit seiner Fundstelle im Gesetz oder in der amtlichen Veröffentlichung, gelesen am {d(P.retrieved_at)}. Keine Seite tippt eine Zahl von Hand: die Beträge unten werden beim Bau der Seite aus dieser Datei eingesetzt. Gerechnet wird für 2026 (geltendes Recht) und 2027 (soweit beschlossen oder amtlich veröffentlicht).</p>
+    <h2>1. Einkommensteuer (§ 32a EStG)</h2>
+    <p>Ausgangspunkt ist Ihr Gewinn aus der Einnahmenüberschussrechnung (§ 4 Abs. 3 EStG). Davon ziehen wir die Vorsorgeaufwendungen ab (Abschnitt 7) und erhalten das zu versteuernde Einkommen, auf volle Euro abgerundet. Darauf wenden wir die Tarifformel des Gesetzes an: bis zum Grundfreibetrag von {$(w.est.gfb)} keine Steuer, bis {$(w.est.z1)} und bis {$(w.est.z2)} zwei Progressionszonen mit den Koeffizienten aus § 32a Abs. 1 EStG, darüber ein Grenzsteuersatz von {pc(w.est.m3)} und ab {$(w.est.z3 + 1)} von {pc(w.est.m4)}. Die Steuer wird auf volle Euro abgerundet. Bei Zusammenveranlagung rechnen wir mit dem Splittingverfahren: doppelte Steuer auf das halbe Einkommen.</p>
+    <h2>2. Solidaritätszuschlag und Kirchensteuer</h2>
+    <p>Der Solidaritätszuschlag beträgt {pc(w.soli.satz)} der Einkommensteuer, fällt aber erst an, wenn diese {$(w.soli.freigrenze)} übersteigt ({$(w.soli.freigrenze_split)} bei Zusammenveranlagung). Darüber greift die Milderungszone: höchstens {pc(w.soli.milderung)} des Betrags über der Freigrenze (§ 4 SolZG). Die Kirchensteuer rechnen wir, wenn Sie sie wählen, mit dem Satz Ihres Bundeslandes auf die Einkommensteuer vor Anrechnung der Gewerbesteuer, denn § 51a Abs. 2 EStG schließt diese Anrechnung für die Kirchensteuer aus.</p>
+    <h2>3. Gewerbesteuer und ihre Anrechnung (§ 11 GewStG, § 35 EStG)</h2>
+    <p>Gewerbesteuer zahlen nur Gewerbetreibende; Freiberufler nach § 18 EStG sind nicht gewerbesteuerpflichtig. Wir runden den Gewinn auf volle 100 € ab, ziehen den Freibetrag von {$(w.gewst.freibetrag)} ab, multiplizieren mit der Steuermesszahl von {pc(w.gewst.messzahl)} und dann mit dem Hebesatz Ihrer Gemeinde (mindestens {pc(w.gewst.hebesatz_min / 100)}). Auf die Einkommensteuer angerechnet wird das {n(w.gewst.anrechnung_faktor)}-Fache des Messbetrags, höchstens die tatsächlich gezahlte Gewerbesteuer und höchstens die Einkommensteuer. Bis zu einem Hebesatz von etwa {pc(w.gewst.anrechnung_faktor)} gleicht die Anrechnung die Gewerbesteuer daher weitgehend aus; darüber bleibt ein Rest.</p>
+    <h2>4. Freiwillige gesetzliche Kranken- und Pflegeversicherung (§ 240 SGB V, § 55 SGB XI)</h2>
+    <p>Der Beitrag wird auf den Monatsgewinn erhoben, mindestens auf die Mindestbemessungsgrundlage von {$(w.kv.mindest_monat)} und höchstens auf die Beitragsbemessungsgrenze von {$(w.bbg_kv_monat)} im Monat. Ohne Anspruch auf Krankengeld gilt der ermäßigte Satz von {pc(w.kv.ermaessigt)}, mit Anspruch der allgemeine Satz von {pc(w.kv.allgemein)}; dazu kommt der Zusatzbeitrag Ihrer Kasse (voreingestellt der Durchschnitt von {pc(w.kv.zusatz_durchschnitt)}, Sie können Ihren eigenen eintragen). In der Pflegeversicherung gelten {pc(w.pv.satz)}, für Kinderlose ab 23 Jahren {pc(w.pv.kinderlos_zuschlag)} mehr, und ab dem zweiten Kind unter 25 Jahren {pc(w.pv.abschlag_je_kind)} weniger je Kind, höchstens {w.pv.abschlag_max_kinder}-mal. Selbstständige tragen den ganzen Beitrag allein.</p>
+    <h2>5. Künstlersozialkasse (KSVG)</h2>
+    <p>Wer über die Künstlersozialkasse versichert ist, zahlt nur die Hälfte der Beiträge zur Renten- und Krankenversicherung, auf das voraussichtliche Jahreseinkommen; die andere Hälfte tragen Bund und abgabepflichtige Auftraggeber. In der Pflegeversicherung zahlt der Versicherte die Hälfte des Grundsatzes, den Kinderlosenzuschlag allein. Mindestbemessung: {$(w.ksk.rv_mindest_jahr)} im Jahr in der Rentenversicherung, {$(w.ksk.kv_mindest_jahr)} in der Kranken- und Pflegeversicherung. Unter {$(w.ksk.rv_mindest_jahr)} besteht außer für Berufsanfänger keine Versicherungspflicht. Die Künstlersozialabgabe der Auftraggeber beträgt {pc(w.ksk.abgabe)} der gezahlten Honorare 2026 und {pc(w7.ksk.abgabe)} 2027.</p>
+    <h2>6. Rentenversicherungspflicht (§ 2, § 165 SGB VI)</h2>
+    <p>Bestimmte Selbstständige sind pflichtversichert, etwa Lehrer, Pflegepersonen, Hebammen, eingetragene Handwerker und Selbstständige mit im Wesentlichen nur einem Auftraggeber. Der Satz beträgt {pc(w.rv.satz)}. Wir rechnen drei Varianten: den Regelbeitrag auf die Bezugsgröße von {$(w.bezugsgroesse_monat)} ({$(rv.regel)} im Monat), den halben Regelbeitrag, den Sie in den ersten drei Kalenderjahren beantragen können ({$(rv.halb)}), und den einkommensgerechten Beitrag auf den Gewinn, mindestens auf {$(w.geringfuegig_monat)} und höchstens auf die Beitragsbemessungsgrenze von {$(w.bbg_rv_monat)} ({$(rv.mindest)} bis {$(rv.hoechst)} im Monat). Wer höchstens {$(w.geringfuegig_monat)} im Monat verdient, ist versicherungsfrei.</p>
+    <h2>7. Vorsorgeaufwendungen (§ 10 EStG)</h2>
+    <p>Die Beiträge senken das zu versteuernde Einkommen. Die Beiträge zur Krankenversicherung ziehen wir voll ab, bei Anspruch auf Krankengeld um {pc(w.kv_krankengeld_nicht_abziehbar)} gekürzt; die Pflegeversicherung voll; die Rentenversicherung bis zum Höchstbetrag von {$(w.altersvorsorge_hoechst)} ({$(w7.altersvorsorge_hoechst)} für 2027); dazu der Sonderausgaben-Pauschbetrag von {$(w.sonderausgaben_pauschbetrag)}. Erst danach wird die Einkommensteuer berechnet. Deshalb kostet ein Euro Beitrag netto weniger als einen Euro.</p>
+    <h2>8. Umsatzsteuer (§§ 18, 19 UStG)</h2>
+    <p>Kleinunternehmer ist, wessen Umsatz im Vorjahr höchstens {$(w.kleinunternehmer.vorjahr)} betrug und im laufenden Jahr {$(w.kleinunternehmer.laufend)} nicht übersteigt. Im Gründungsjahr zählt allein der laufende Umsatz, mit der Grenze von {$(w.kleinunternehmer.vorjahr)}. Wird die laufende Grenze überschritten, ist schon der Umsatz steuerpflichtig, mit dem sie überschritten wird. Die Voranmeldung ist monatlich abzugeben, wenn die Steuer des Vorjahres {$(w.ustva.monatlich_ab)} überstieg, sonst vierteljährlich; bis {$(w.ustva.befreiung_bis)} kann das Finanzamt davon befreien. Neugründer melden im Gründungsjahr und im Folgejahr monatlich; für 2021 bis 2026 gilt stattdessen die voraussichtliche Steuer als Maßstab. Regelsatz {pc(w.ust.regel)}, ermäßigter Satz {pc(w.ust.ermaessigt)}; die Berechnung nach vereinnahmten Entgelten (§ 20 UStG) ist bis zu einem Vorjahresumsatz von {$(w.ist_grenze)} möglich.</p>
+    <h2>9. Abschreibung, GWG und Investitionsabzugsbetrag (§§ 6, 7, 7g EStG)</h2>
+    <p>Die lineare AfA verteilt die Anschaffungskosten gleichmäßig über die Nutzungsdauer aus der amtlichen AfA-Tabelle oder dem BMF-Schreiben zu Computern und Software, im ersten Jahr zeitanteilig nach Monaten. Die degressive AfA beträgt das {n(w.afa_degressiv.faktor)}-Fache des linearen Satzes, höchstens {pc(w.afa_degressiv.max)}, für Anschaffungen vom {d(w.afa_degressiv.von)} bis zum {d(w.afa_degressiv.bis)}. Geringwertige Wirtschaftsgüter bis {$(w.gwg.sofort_bis)} netto werden sofort abgeschrieben, ab {$(w.gwg.verzeichnis_ab)} mit Verzeichnis; wahlweise kommen Güter von {$(w.gwg.pool_von)} bis {$(w.gwg.pool_bis)} in einen Sammelposten, der über {w.gwg.pool_jahre} Jahre aufgelöst wird. Der Investitionsabzugsbetrag beträgt {pc(w.iab.quote)} der geplanten Kosten, wenn der Gewinn {$(w.iab.gewinngrenze)} nicht übersteigt, höchstens {$(w.iab.hoechst)} insgesamt; im Jahr der Anschaffung kommt eine Sonderabschreibung von {pc(w.iab.sonder_afa)} hinzu.</p>
+    <h2>10. Firmenwagen: 1-%-Regel oder Fahrtenbuch (§ 6 Abs. 1 Nr. 4 EStG)</h2>
+    <p>Pauschal versteuern Sie für die Privatnutzung {pc(w.kfz.listenpreis_monat)} des auf volle 100 € abgerundeten Bruttolistenpreises im Monat; bei Elektroautos bis {$(w.kfz.e_auto_bis)} Listenpreis {pc(w.kfz.e_auto)}, bei Plug-in-Hybriden und teureren Elektroautos {pc(w.kfz.hybrid)}. Für die Wege zur Betriebsstätte kommen {pc(w.kfz.weg_monat_km)} je Entfernungskilometer und Monat hinzu, gemindert um die Entfernungspauschale von {$(w.entfernungspauschale.je_km)} je Kilometer. Die Pauschale ist auf die tatsächlichen Kosten gedeckelt und nur zulässig, wenn das Fahrzeug zu mehr als {pc(w.kfz.betrieblich_min)} betrieblich genutzt wird. Beim Fahrtenbuch ist der private Anteil der tatsächlichen Kosten maßgeblich. Wir zeigen beide Wege und den günstigeren.</p>
+    <h2>11. Was nicht modelliert ist</h2>
+    <ul>
+      <li>Hinzurechnungen nach § 8 GewStG (Mieten, Pachten, Zinsen über dem Freibetrag) und Kürzungen nach § 9 GewStG.</li>
+      <li>Die Günstigerprüfung zwischen Kindergeld und Kinderfreibetrag: Kinder wirken nur in der Pflegeversicherung.</li>
+      <li>Private Krankenversicherung im Einzelnen: Sie tragen Ihren Monatsbeitrag ein, wir unterscheiden nicht zwischen Basisabsicherung und Wahlleistungen.</li>
+      <li>Verlustvortrag und Verlustrücktrag, andere Einkunftsarten, Kapitalerträge.</li>
+      <li>Die Kappung der Kirchensteuer, die einige Bundesländer auf Antrag gewähren.</li>
+    </ul>
+    <h2>12. Das Jahr 2027</h2>
+    <p>Für 2027 verwenden wir nur Werte, die beschlossen oder amtlich veröffentlicht sind: Bezugsgröße {$(w7.bezugsgroesse_monat)}, Beitragsbemessungsgrenze der Kranken- und Pflegeversicherung {$(w7.bbg_kv_monat)}, der Rentenversicherung {$(w7.bbg_rv_monat)}, Mindestbemessung freiwillig Versicherter {$(w7.kv.mindest_monat)}, Geringfügigkeitsgrenze {$(w7.geringfuegig_monat)}, alle im Monat; Regelbeitrag zur Rentenversicherung damit {$(rv7.regel)}. Die Rechengrößen beruhen auf dem Kabinettsbeschluss; die Zustimmung des Bundesrats stand am Lesetag noch aus. Der Einkommensteuertarif 2027 ist nicht verabschiedet: wir rechnen 2027 mit dem Tarif 2026. Der geplante Grundfreibetrag von {$(P.entwurf.est_gfb_2027)} und der geplante Kinderlosenzuschlag von {pc(P.entwurf.pv_kinderlos_2027)} sind Entwürfe; wir nennen sie, rechnen aber nicht damit.</p>
+    <h2>13. Tests</h2>
+    <p>Tarifformel, Solidaritätszuschlag, Gewerbesteuer und Anrechnung, Beitragsgrenzen, KSK, Rentenvarianten, Kleinunternehmergrenze, Voranmeldungsrhythmus, AfA und 1-%-Regel sind Tests in <code>src/lib/engine/engine.test.ts</code>, unter anderem an Beispielen aus den amtlichen Veröffentlichungen. Ein fehlgeschlagener Test blockiert die Veröffentlichung.</p>
+    <h2>Was die Website nicht ist</h2>
+    <ul>
+      <li>Kein Steuerberater: die Ergebnisse sind Berechnungen nach Ihren Angaben, keine Hilfeleistung in Steuersachen im Sinne des Steuerberatungsgesetzes.</li>
+      <li>Keine Behörde und keine Krankenkasse: verbindlich sind der Steuerbescheid des Finanzamts und der Beitragsbescheid Ihrer Kasse.</li>
+      <li>Ohne Provision und ohne Affiliate-Links. Die Rechnung läuft in Ihrem Browser; nichts, was Sie eingeben, wird gesendet.</li>
+    </ul>
+    <h2>Aktualisierung</h2>
+    <p>Die Werte werden zu jedem Jahreswechsel und bei jeder Gesetzesänderung neu gelesen. Ein gemeldeter Fehler an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> wird an der Fundstelle geprüft, korrigiert und zum Test. Siehe die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a>.</p>
+    <h2>Alle Quellen</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.de}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Werte gelesen am <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>Every value the calculators apply sits in one file, <code>src/data/params-2026.json</code>, with its reference in the statute or official publication, read on {d(P.retrieved_at)}. No page types a figure by hand: the amounts below are filled in from that file when the site is built. We calculate for 2026 (the law in force) and 2027 (where values have been adopted or officially published).</p>
+    <h2>1. Income tax (s. 32a EStG)</h2>
+    <p>The starting point is your profit from the cash-basis accounts (EÜR, s. 4(3) EStG). We deduct your pension and insurance contributions (section 7) to get taxable income, rounded down to whole euros, and apply the statutory tariff formula: no tax up to the basic allowance of {$(w.est.gfb)}, two progressive zones up to {$(w.est.z1)} and {$(w.est.z2)} using the coefficients in s. 32a(1) EStG, then a marginal rate of {pc(w.est.m3)}, and {pc(w.est.m4)} from {$(w.est.z3 + 1)}. Tax is rounded down to whole euros. For a married couple filing jointly we use income splitting: twice the tax on half the joint income.</p>
+    <h2>2. Solidarity surcharge and church tax</h2>
+    <p>The solidarity surcharge is {pc(w.soli.satz)} of income tax, but only once income tax exceeds {$(w.soli.freigrenze)} ({$(w.soli.freigrenze_split)} for joint filers). Above that a phase-in applies: at most {pc(w.soli.milderung)} of the amount over the threshold (s. 4 SolZG). Church tax, if you select it, is worked out at your federal state's rate on income tax before the trade tax credit, because s. 51a(2) EStG excludes that credit for church tax.</p>
+    <h2>3. Trade tax and the credit against income tax (s. 11 GewStG, s. 35 EStG)</h2>
+    <p>Only businesses (Gewerbe) pay trade tax; liberal professions under s. 18 EStG (Freiberufler) do not. We round profit down to the nearest 100 euros, subtract the allowance of {$(w.gewst.freibetrag)}, apply the base rate of {pc(w.gewst.messzahl)} and then your municipality's multiplier (at least {pc(w.gewst.hebesatz_min / 100)}). Income tax is reduced by {n(w.gewst.anrechnung_faktor)} times the base amount, capped at the trade tax actually paid and at the income tax itself. Up to a multiplier of about {pc(w.gewst.anrechnung_faktor)}, the credit therefore largely offsets the trade tax; above it, some remains.</p>
+    <h2>4. Voluntary public health and care insurance (s. 240 SGB V, s. 55 SGB XI)</h2>
+    <p>Contributions are charged on monthly profit, but on no less than the minimum assessment base of {$(w.kv.mindest_monat)} and no more than the contribution ceiling of {$(w.bbg_kv_monat)} a month. Without sick pay entitlement the reduced rate of {pc(w.kv.ermaessigt)} applies, with it the general rate of {pc(w.kv.allgemein)}, plus your insurer's additional contribution (by default the average of {pc(w.kv.zusatz_durchschnitt)}; you can enter your own). Care insurance is {pc(w.pv.satz)}, plus {pc(w.pv.kinderlos_zuschlag)} for childless members aged 23 or over, and {pc(w.pv.abschlag_je_kind)} less per child under 25 from the second child, at most {w.pv.abschlag_max_kinder} times. The self-employed pay the whole contribution themselves.</p>
+    <h2>5. Artists' social insurance fund (KSK)</h2>
+    <p>Members insured through the Künstlersozialkasse pay only half of the pension and health contributions, on their expected annual income; the federal government and liable clients pay the other half. In care insurance the member pays half the base rate and the childless surcharge in full. Minimum bases: {$(w.ksk.rv_mindest_jahr)} a year for pension, {$(w.ksk.kv_mindest_jahr)} for health and care. Below {$(w.ksk.rv_mindest_jahr)}, there is no compulsory cover except for career starters. The levy clients pay on fees is {pc(w.ksk.abgabe)} in 2026 and {pc(w7.ksk.abgabe)} in 2027.</p>
+    <h2>6. Compulsory pension insurance (s. 2 and s. 165 SGB VI)</h2>
+    <p>Some self-employed people must pay into the state pension, such as teachers, carers, midwives, registered craftspeople and those working essentially for a single client. The rate is {pc(w.rv.satz)}. We calculate three options: the standard contribution on the reference amount of {$(w.bezugsgroesse_monat)} ({$(rv.regel)} a month), half of it, which you can apply for in your first three calendar years ({$(rv.halb)}), and an income-based contribution on profit, on at least {$(w.geringfuegig_monat)} and at most the ceiling of {$(w.bbg_rv_monat)} ({$(rv.mindest)} to {$(rv.hoechst)} a month). Earning no more than {$(w.geringfuegig_monat)} a month means no compulsory cover.</p>
+    <h2>7. Deductible contributions (s. 10 EStG)</h2>
+    <p>Contributions reduce taxable income. Health insurance is deducted in full, cut by {pc(w.kv_krankengeld_nicht_abziehbar)} if you are entitled to sick pay; care insurance in full; pension contributions up to the cap of {$(w.altersvorsorge_hoechst)} ({$(w7.altersvorsorge_hoechst)} for 2027); plus the flat special expenses allowance of {$(w.sonderausgaben_pauschbetrag)}. Only then is income tax calculated, so one euro of contributions costs you less than one euro net.</p>
+    <h2>8. VAT (s. 18 and s. 19 UStG)</h2>
+    <p>You qualify for the small-business exemption if turnover was no more than {$(w.kleinunternehmer.vorjahr)} the previous year and does not exceed {$(w.kleinunternehmer.laufend)} in the current year. In your first year only current turnover counts, against the {$(w.kleinunternehmer.vorjahr)} limit. Once the current-year limit is crossed, the very sale that crosses it is taxable. Advance returns are monthly if the previous year's VAT exceeded {$(w.ustva.monatlich_ab)}, otherwise quarterly; up to {$(w.ustva.befreiung_bis)} the tax office can waive them. New businesses file monthly in their first and second year; for 2021 to 2026 the expected VAT is used instead. Standard rate {pc(w.ust.regel)}, reduced rate {pc(w.ust.ermaessigt)}; cash accounting (s. 20 UStG) is available up to prior-year turnover of {$(w.ist_grenze)}.</p>
+    <h2>9. Depreciation, low-value assets and the investment deduction (s. 6, 7, 7g EStG)</h2>
+    <p>Straight-line depreciation spreads the cost evenly over the useful life in the official depreciation table or the finance ministry's ruling on computers and software, pro rata by month in the first year. Declining-balance depreciation is {n(w.afa_degressiv.faktor)} times the straight-line rate, at most {pc(w.afa_degressiv.max)}, for assets acquired from {d(w.afa_degressiv.von)} to {d(w.afa_degressiv.bis)}. Low-value assets up to {$(w.gwg.sofort_bis)} net are written off at once, with a register from {$(w.gwg.verzeichnis_ab)}; alternatively, items from {$(w.gwg.pool_von)} to {$(w.gwg.pool_bis)} go into a pool written off over {w.gwg.pool_jahre} years. The investment deduction is {pc(w.iab.quote)} of planned costs if profit does not exceed {$(w.iab.gewinngrenze)}, capped at {$(w.iab.hoechst)} in total; in the year of purchase a special depreciation of {pc(w.iab.sonder_afa)} can be added.</p>
+    <h2>10. Company car: 1 % rule or logbook (s. 6(1) no. 4 EStG)</h2>
+    <p>Under the flat-rate method, private use is taxed at {pc(w.kfz.listenpreis_monat)} a month of the gross list price rounded down to 100 euros; {pc(w.kfz.e_auto)} for electric cars with a list price up to {$(w.kfz.e_auto_bis)}, {pc(w.kfz.hybrid)} for plug-in hybrids and dearer electric cars. Trips to your place of business add {pc(w.kfz.weg_monat_km)} per kilometre of distance per month, less the commuting allowance of {$(w.entfernungspauschale.je_km)} per kilometre. The flat rate is capped at the actual costs and only allowed if business use exceeds {pc(w.kfz.betrieblich_min)}. With a logbook, the private share of actual costs counts. We show both and which is cheaper.</p>
+    <h2>11. What is not modelled</h2>
+    <ul>
+      <li>Trade tax add-backs under s. 8 GewStG (rents, leases, interest above the allowance) and reductions under s. 9 GewStG.</li>
+      <li>The comparison between child benefit and the child allowance: children only affect care insurance.</li>
+      <li>Private health insurance in detail: you enter your monthly premium, and we do not split basic cover from optional extras.</li>
+      <li>Loss carry-forward and carry-back, other types of income, investment income.</li>
+      <li>The church tax cap some federal states grant on request.</li>
+    </ul>
+    <h2>12. The year 2027</h2>
+    <p>For 2027 we only use values that have been adopted or officially published: reference amount {$(w7.bezugsgroesse_monat)}, health and care contribution ceiling {$(w7.bbg_kv_monat)}, pension ceiling {$(w7.bbg_rv_monat)}, minimum base for voluntary members {$(w7.kv.mindest_monat)}, marginal employment limit {$(w7.geringfuegig_monat)}, all per month; the standard pension contribution is therefore {$(rv7.regel)}. These figures rest on the cabinet decision; the upper house's approval was still pending on the date read. The 2027 income tax tariff has not been passed, so we use the 2026 tariff for 2027. The planned basic allowance of {$(P.entwurf.est_gfb_2027)} and the planned childless surcharge of {pc(P.entwurf.pv_kinderlos_2027)} are drafts: we mention them but do not calculate with them.</p>
+    <h2>13. Tests</h2>
+    <p>The tariff formula, solidarity surcharge, trade tax and its credit, contribution ceilings, KSK, pension options, the small-business limit, the VAT return rhythm, depreciation and the 1 % rule are tests in <code>src/lib/engine/engine.test.ts</code>, including examples from official publications. A failing test blocks publication.</p>
+    <h2>What the site is not</h2>
+    <ul>
+      <li>Not a tax adviser: results are calculations from your inputs, not tax advice within the meaning of the German Tax Advisers Act (StBerG).</li>
+      <li>Not a public authority and not a health insurer: only the tax office's assessment and your insurer's notice are binding.</li>
+      <li>No commission and no affiliate links. The calculation runs in your browser; nothing you type is sent.</li>
+    </ul>
+    <h2>Updates</h2>
+    <p>Values are reread at every turn of the year and whenever the law changes. An error reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is checked against the reference, fixed and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  )}
+</PageLayout>

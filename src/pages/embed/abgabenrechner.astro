@@ -1,0 +1,23 @@
+---
+/** Einbettbare Seite (iframe): der Abgabenrechner ohne Navigation. noindex, nicht in der Sitemap (astro.config). */
+import '../../styles/global.css';
+import AbgabenRechner from '../../components/calc/AbgabenRechner';
+import { SITE_URL } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abgabenrechner für Selbstständige – Widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/de/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <AbgabenRechner client:load lang="de" id="embed" />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/de/`} target="_blank" rel="noopener" class="underline">Steuern Selbstständige · Werte</a> {displayDate(P.retrieved_at, 'de-DE')}</p>
+  </body>
+</html>
