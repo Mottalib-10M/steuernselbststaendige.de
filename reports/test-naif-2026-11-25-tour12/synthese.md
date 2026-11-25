@@ -1,0 +1,3 @@
+# Synthèse tour 12 (4e7f708)
+Holger 7/6/7 · Mia 7/6/8 · Kai 7/7/8 → seuil non atteint (Facilité 6 ×2).
+Corrections (tour 13) : bandeau « zurücklegen » avec le net si Rentenpflicht (calcul moteur) ; Regelbeitrag vs 18,6 % avec seuil chiffré ; « Abgaben im Jahr (ohne Rentenversicherung) » ; « Die Krankenkasse bucht … selbst ab » ; Gewerbesteuer en deux lignes (payée / coûte unterm Strich, avec l'imputation dans le libellé) ; caisse « Gesetzlich, auch freiwillig » et aide KSK pour freiwillig Versicherte ; KSK : Hälfte = Kranken+Pflege, Rente en plus, UX/UI, « Neu bei der KSK? Keine Frist » en tête.
