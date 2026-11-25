@@ -1,7 +1,7 @@
 import { defineGuide, type Helpers } from '../lib/guide-types';
 
 // Zwei Annahmen, Arbeit vom Büro zu Hause (keine Wege zur Betriebsstätte).
-const A = { listenpreis: 45_000, gesamtkosten: 9_000, kmGesamt: 20_000, kmPrivat: 4_000, kmWeg: 0, arbeitstage: 0 };
+const A = { listenpreis: 45_000, gesamtkosten: 11_000, kmGesamt: 20_000, kmPrivat: 5_000, kmWeg: 0, arbeitstage: 0 };
 const B = { listenpreis: 25_000, gesamtkosten: 8_000, kmGesamt: 20_000, kmPrivat: 8_000, kmWeg: 0, arbeitstage: 0 };
 const k = (H: Helpers) => H.M.J(2026).kfz;
 const bsp = (H: Helpers) => ({

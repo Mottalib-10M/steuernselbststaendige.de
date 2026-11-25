@@ -1,0 +1,8 @@
+# RAPPORT-CONSTRUCTION — steuernselbststaendige.de (état intermédiaire)
+
+- Tour 1 (2ffe93b) : Sabine 6/6/7, Jonas 6/6/7, Günter 5/4/7 → seuil non atteint. Synthèse : test-naif-2026-11-25/synthese.md.
+- Corrections du tour 1 appliquées, `npm run check` exit 0, commit local 5e27ce3.
+- Tour 2 : captures dans test-naif-2026-11-25-tour2/captures (version.txt = 5e27ce3), puis 3 testeurs neufs.
+- Commande suivante : `python3 ~/Documents/GitHub/_trame/check-test-naif.py <site> --moyenne-min=7`.
+- Tour 2 (5e27ce3) : Petra 6/6/7, Mehmet 6/6/7, Ursula 6/6/7 → seuil non atteint. Synthèse : test-naif-2026-11-25-tour2/synthese.md.
+- Corrections du tour 2 appliquées ; tour 3 en cours (dossier test-naif-2026-11-25-tour3).

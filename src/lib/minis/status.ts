@@ -17,13 +17,13 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Scheinselbstständig? Die Indizien', 'False self-employment? The signs'),
   cta: T(l, 'Rentenversicherungspflicht prüfen', 'Check compulsory pension cover'),
   exemple: T(l, 'Beispiel eines Entwicklers bei einem Hauptkunden', 'Example of a developer with one main client'),
-  inputs: STATUS_KRITERIEN.map((k, i) => ({ id: k, label: FRAGEN[k][l === 'en' ? 1 : 0], def: i < 3 ? 1 : 0, options: UMGEKEHRT.has(k) ? [{ value: '1', label: l === 'en' ? 'No' : 'Nein' }, { value: '0', label: l === 'en' ? 'Yes' : 'Ja' }] : yesNoOpts(l), avance: i >= 4 })),
+  inputs: STATUS_KRITERIEN.map((k, i) => ({ id: k, label: FRAGEN[k][l === 'en' ? 1 : 0], def: i < 3 || k === 'keineMitarbeiter' ? 1 : 0, options: UMGEKEHRT.has(k) ? [{ value: '1', label: l === 'en' ? 'No' : 'Nein' }, { value: '0', label: l === 'en' ? 'Yes' : 'Ja' }] : yesNoOpts(l), avance: i >= 4 })),
   run: (v) => {
     const s = statusIndizien(Object.fromEntries(STATUS_KRITERIEN.map((k) => [k, v[k] === 1])));
     const stufe = { gering: T(l, 'Gering', 'Low'), mittel: T(l, 'Mittel', 'Medium'), hoch: T(l, 'Hoch', 'High') }[s.stufe];
     return {
       head: [T(l, 'Risiko', 'Risk'), stufe],
-      rows: [[T(l, 'Indizien für eine Anstellung', 'Signs of employment'), `${s.zahl} / ${STATUS_KRITERIEN.length}`]],
+      rows: [[T(l, 'Antworten, die für eine Anstellung sprechen', 'Answers pointing to employment'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length} Fragen`, `${s.zahl} of ${STATUS_KRITERIEN.length} questions`)]],
       note: s.stufe === 'gering' ? T(l, 'Entscheidend ist das Gesamtbild; Sicherheit gibt nur das Statusfeststellungsverfahren.', 'The overall picture decides; only the status procedure gives certainty.') : T(l, 'Statusfeststellung bei der Deutschen Rentenversicherung beantragen, bevor der Auftrag weiterläuft.', 'Apply for a status ruling at the German pension insurance before the contract continues.'),
     };
   },

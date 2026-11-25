@@ -17,14 +17,14 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const k = kfz({ listenpreis: v.listenpreis, antrieb: (['verbrenner', 'elektro', 'hybrid'] as const)[v.antrieb] ?? 'verbrenner', gesamtkosten: v.kosten, kmGesamt: v.km, kmPrivat: v.privat, kmWeg: v.weg, arbeitstage: v.tage });
     return {
-      head: [T(l, 'Günstiger', 'Cheaper'), k.besser === 'fahrtenbuch' ? T(l, 'Fahrtenbuch', 'Logbook') : T(l, 'Pauschale (1-%-Regel)', 'Flat rate (1% rule)')],
+      head: [T(l, 'Günstiger', 'Cheaper'), k.besser === 'fahrtenbuch' ? T(l, 'Fahrtenbuch', 'Logbook') : T(l, '1-%-Regel', '1% rule')],
       rows: [
-        [T(l, 'Privatanteil mit Pauschale', 'Private share, flat rate'), k.pauschalErlaubt ? eur(k.einProzentGesamt, l) : T(l, 'Nicht zulässig', 'Not allowed')],
+        [T(l, 'Privatanteil mit 1-%-Regel', 'Private share, 1% rule'), k.pauschalErlaubt ? eur(k.einProzentGesamt, l) : T(l, 'Nicht zulässig', 'Not allowed')],
         [T(l, 'Privatanteil mit Fahrtenbuch', 'Private share, logbook'), eur(k.fahrtenbuchPrivat, l)],
-        [T(l, 'Satz je Monat', 'Rate per month'), pct(k.satz, l, 2)],
+        [T(l, 'Privatanteil je Monat in % vom Listenpreis', 'Private share per month, % of list price'), pct(k.satz, l, 2)],
       ],
-      alert: k.pauschalErlaubt ? undefined : T(l, 'Betrieblich nicht über die Hälfte: Pauschale nicht erlaubt, Privatanteil nach Kosten.', 'Business use not above half: flat rate not allowed, private share at cost.'),
-      note: k.gedeckelt ? T(l, 'Pauschale auf die tatsächlichen Kosten gedeckelt.', 'Flat rate capped at actual costs.') : T(l, 'Privatanteil = Betrag, um den Ihr Gewinn steigt.', 'Private share = amount added to your profit.'),
+      alert: k.pauschalErlaubt ? undefined : T(l, 'Betrieblich nicht über die Hälfte: 1-%-Regel nicht erlaubt, Privatanteil nach Kosten.', 'Business use not above half: flat rate not allowed, private share at cost.'),
+      note: k.gedeckelt ? T(l, '1-%-Regel auf die tatsächlichen Kosten gedeckelt.', 'Flat rate capped at actual costs.') : T(l, 'Privatanteil = Betrag, um den Ihr Gewinn steigt.', 'Private share = amount added to your profit.'),
     };
   },
 });

@@ -7,7 +7,7 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Alle Abgaben im Detail', 'All charges in detail'),
   exemple: (v) => T(l, `Beispiel: ${eur(v.einkommen, l)} Arbeitseinkommen im Jahr, kinderlos`, `Example: ${eur(v.einkommen, l)} earnings a year, no children`),
   inputs: [
-    { id: 'einkommen', label: T(l, 'Voraussichtliches Arbeitseinkommen im Jahr (Gewinn)', 'Expected annual earnings (profit)'), def: 24000, unit: '€', max: 1000000 },
+    { id: 'einkommen', label: T(l, 'Erwarteter Gewinn im Jahr (Einnahmen minus Ausgaben, nicht der Umsatz)', 'Expected profit a year (income minus expenses, not turnover)'), def: 24000, unit: '€', max: 1000000 },
     { id: 'kinder', label: T(l, 'Kinder', 'Children'), def: 0, options: ['0', '1', '2', '3', '4', '5'].map((x) => ({ value: x, label: x === '5' ? '5+' : x })) },
     { id: 'zusatz', label: T(l, 'Zusatzbeitrag Ihrer Kasse', 'Your fund’s additional rate'), def: 2.9, unit: '%', max: 6, decimals: 2, avance: true },
     jahrFeld(l),
