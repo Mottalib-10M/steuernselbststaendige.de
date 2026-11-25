@@ -14,7 +14,7 @@ export default (l: L): MiniSpec => ({
     const z = zahllast(v.u19, v.u7, v.vst);
     return {
       head: z.zahllast >= 0 ? [T(l, 'An das Finanzamt zahlen', 'Pay to the tax office'), eur(z.zahllast, l, 2)] : [T(l, 'Erstattung vom Finanzamt', 'Refund from the tax office'), eur(-z.zahllast, l, 2)],
-      alert: T(l, 'Kleinunternehmer? Dann betrifft Sie das nicht: Sie geben keine Voranmeldung ab.', 'Small business (Kleinunternehmer)? Then this does not apply: you file no VAT returns.'),
+      alert: T(l, 'Kleinunternehmer oder nur steuerfreie Heilbehandlungen (Arzt, Hebamme, Physiotherapeut)? Dann betrifft Sie das nicht: Sie geben keine Voranmeldung ab.', 'Small business (Kleinunternehmer)? Then this does not apply: you file no VAT returns.'),
       rows: [[T(l, 'Umsatzsteuer auf Ihre Umsätze', 'VAT on your sales'), eur(z.ust, l, 2)], [T(l, 'minus Vorsteuer', 'minus input VAT'), eur(z.vorsteuer, l, 2)]],
     };
   },
