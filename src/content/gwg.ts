@@ -40,12 +40,12 @@ export default defineGuide({
   sources: ['estg6'],
   de: {
     slug: 'geringwertige-wirtschaftsgueter',
-    nav: 'GWG',
+    nav: 'Kleine Anschaffungen sofort absetzen (GWG)',
     card: 'Bis zu welchem Betrag Sie Anschaffungen sofort absetzen dürfen.',
     title: 'Geringwertiges Wirtschaftsgut 2026: Grenzen und Sammelposten',
     description: 'Geringwertiges Wirtschaftsgut 2026: Sofortabzug, GWG-Grenze, Sammelposten, netto oder brutto als Kleinunternehmer und Verzeichnis. Mit Rechner und Beispiel.',
     h1: 'Geringwertiges Wirtschaftsgut 2026: sofort absetzen oder verteilen',
-    intro: 'Ein geringwertiges Wirtschaftsgut (GWG) setzen Sie im Kaufjahr voll ab, statt es über Jahre abzuschreiben. Geben Sie oben den Preis ein, der Rechner zeigt den günstigsten Weg.',
+    intro: 'Ein geringwertiges Wirtschaftsgut (GWG) setzen Sie im Kaufjahr voll ab, statt es über Jahre abzuschreiben. Geben Sie unten den Preis ein, der Rechner zeigt den günstigsten Weg.',
     resume: (H) => {
       const x = g(H); const b = bsp(H);
       return `Für bewegliche Anschaffungen gibt es nach § 6 Abs. 2 und 2a EStG drei Wege. Bis ${H.eur(x.verzeichnis_ab)} ohne Umsatzsteuer ziehen Sie die Kosten sofort ab, ohne weitere Pflichten. Bis ${H.eur(x.sofort_bis)} ist das Gut ein geringwertiges Wirtschaftsgut: ebenfalls Sofortabzug, aber mit Eintrag in ein Verzeichnis oder erkennbar in der Buchführung. Zwischen ${H.eur(x.pool_von)} und ${H.eur(x.pool_bis)} dürfen Sie stattdessen einen Sammelposten bilden und ihn über ${H.num(x.pool_jahre)} Jahre zu gleichen Teilen auflösen, einheitlich für alle Güter dieser Spanne im Wirtschaftsjahr. Das Gut muss selbständig nutzbar sein. Die Grenzen gelten immer für den Betrag ohne Umsatzsteuer, auch für Kleinunternehmer. Abziehen darf der Kleinunternehmer aber den Bruttopreis: Ein Stuhl für ${H.eur(STUHL)} netto kostet ihn ${H.eur(b.brutto, 2)} und ist im Kaufjahr voll absetzbar. Wer Vorsteuer abzieht, setzt dagegen nur den Nettobetrag an. Der Rechner oben prüft alle Wege für Ihren Betrag.`;
@@ -76,7 +76,7 @@ ${wege(H)}
     title: 'Geringwertiges Wirtschaftsgut 2026: low-value assets (GWG)',
     description: 'Geringwertiges Wirtschaftsgut (GWG) 2026 in Germany: immediate write-off limits, the five-year pool, net vs gross for Kleinunternehmer, and the asset register.',
     h1: 'Geringwertiges Wirtschaftsgut 2026: low-value assets explained',
-    intro: 'A geringwertiges Wirtschaftsgut (GWG, low-value asset) can be expensed in full in the year you buy it instead of being depreciated. Enter the price above to see which route applies.',
+    intro: 'A geringwertiges Wirtschaftsgut (GWG, low-value asset) can be expensed in full in the year you buy it instead of being depreciated. Enter the price below to see which route applies.',
     resume: (H) => {
       const x = g(H); const b = bsp(H);
       return `German tax law (s. 6(2) and (2a) Income Tax Act, EStG) gives the self-employed three routes for movable business assets. Up to ${H.eur(x.verzeichnis_ab)} excluding VAT, you expense the cost at once with no paperwork. Up to ${H.eur(x.sofort_bis)}, the item is a low-value asset (<em>geringwertiges Wirtschaftsgut</em>): still expensed at once, but listed in a register or visible in your books. Between ${H.eur(x.pool_von)} and ${H.eur(x.pool_bis)}, you may instead put items into a pool (<em>Sammelposten</em>) written off in equal parts over ${H.num(x.pool_jahre)} years, a choice that covers every item in that band for the whole year. The item must be usable on its own. The limits are always tested excluding VAT, even for a <em>Kleinunternehmer</em> (VAT-exempt small business). What that business deducts is the gross price: a chair at ${H.eur(STUHL)} net costs ${H.eur(b.brutto, 2)} and is fully deductible.`;

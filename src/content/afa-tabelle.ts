@@ -32,12 +32,12 @@ export default defineGuide({
   sources: ['estg7', 'afaAv', 'bmfDigital'],
   de: {
     slug: 'afa-tabelle',
-    nav: 'AfA-Tabelle',
+    nav: 'Abschreibung (AfA-Tabelle)',
     card: 'Nutzungsdauer nachschlagen und die Abschreibung für 2026 berechnen.',
     title: 'AfA-Tabelle 2026: Nutzungsdauer, lineare und degressive AfA',
     description: 'AfA-Tabelle 2026 für Selbstständige: Nutzungsdauer von Pkw, Möbeln, Kamera und Co., lineare und degressive AfA, Computer in einem Jahr. Mit AfA-Rechner.',
     h1: 'AfA-Tabelle 2026: Nutzungsdauer und Abschreibung berechnen',
-    intro: 'Die AfA-Tabelle sagt Ihnen, über wie viele Jahre Sie ein Wirtschaftsgut abschreiben. Wählen Sie oben das Gut und den Kaufmonat, der Rechner zeigt die Abschreibung je Jahr.',
+    intro: 'Die AfA-Tabelle sagt Ihnen, über wie viele Jahre Sie ein Wirtschaftsgut abschreiben. Wählen Sie unten das Gut und den Kaufmonat, der Rechner zeigt die Abschreibung je Jahr.',
     resume: (H) => {
       const b = bsp(H);
       return `Wer als Selbstständiger ein Wirtschaftsgut über ${H.eur(H.M.J(2026).gwg.pool_bis)} netto kauft, verteilt die Kosten über die Nutzungsdauer (§ 7 EStG). Die Dauer steht in der amtlichen AfA-Tabelle für allgemein verwendbare Anlagegüter: Pkw ${H.num(b.n)} Jahre, Büromöbel ${H.num(H.M.nutzungsdauer('moebel'))} Jahre, Smartphone ${H.num(H.M.nutzungsdauer('handy'))} Jahre. Computer und Software dürfen Sie nach dem BMF-Schreiben vom 22.02.2022 mit einem Jahr ansetzen. Im Kaufjahr zählt nur der Anteil ab dem Kaufmonat. Für Käufe vom ${H.date(d(H).von)} bis ${H.date(d(H).bis)} ist die degressive AfA wieder erlaubt: das Dreifache des linearen Satzes, höchstens ${H.pct(d(H).max, 0)} vom Restwert. Beispiel: Ein Pkw für ${H.eur(KOSTEN)}, gekauft im Oktober 2026, bringt linear ${H.eur(b.lin[0].afa)} im ersten Jahr, degressiv ${H.eur(b.deg[0].afa)}. Später wechseln Sie zur linearen AfA, sobald sie höher ist. Über die ganze Laufzeit bleibt die Summe gleich, nur der Zeitpunkt verschiebt sich.`;
@@ -68,7 +68,7 @@ ${vergleich(H)}
     title: 'AfA-Tabelle 2026: German depreciation table for assets',
     description: 'AfA-Tabelle 2026 for the self-employed in Germany: useful life of cars, furniture and cameras, straight-line and declining depreciation, laptops in one year.',
     h1: 'AfA-Tabelle 2026: useful lives and depreciation in Germany',
-    intro: 'The AfA-Tabelle (official depreciation table) tells you over how many years you write off a business asset in Germany. Pick the asset and the month you bought it above to see the yearly amount.',
+    intro: 'The AfA-Tabelle (official depreciation table) tells you over how many years you write off a business asset in Germany. Pick the asset and the month you bought it below to see the yearly amount.',
     resume: (H) => {
       const b = bsp(H);
       return `If you are self-employed in Germany and buy an asset costing more than ${H.eur(H.M.J(2026).gwg.pool_bis)} net, you spread its cost over its useful life (s. 7 Income Tax Act, EStG). That life comes from the official AfA-Tabelle for general-purpose assets: ${H.num(b.n)} years for a car, ${H.num(H.M.nutzungsdauer('moebel'))} for office furniture, ${H.num(H.M.nutzungsdauer('handy'))} for a smartphone. Under a Federal Ministry of Finance (BMF) letter of 22 February 2022, computers and software may be written off over one year. In the year of purchase, only the months from the purchase month onwards count. For assets bought between ${H.date(d(H).von)} and ${H.date(d(H).bis)}, declining-balance depreciation is back: three times the straight-line rate, capped at ${H.pct(d(H).max, 0)} of the remaining value. A car costing ${H.eur(KOSTEN)} bought in October 2026 gives ${H.eur(b.lin[0].afa)} straight-line in year one, or ${H.eur(b.deg[0].afa)} declining.`;

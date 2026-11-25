@@ -15,7 +15,7 @@ import { readParams, updateURL, num, str } from '../../lib/url-state';
 
 type L = 'de' | 'en';
 const T = <A,>(l: L, de: A, en: A) => (l === 'en' ? en : de);
-const D = { gewinn: 50000, art: 'gewerbe', hebesatz: 400, kranken: 'gkv', kg: '0', zusatz: 2.9, kinder: 0, pkv: 650, rente: 'keine', rvf: 0, split: '0', kirche: '0', jahr: '2026' };
+const D = { gewinn: 50000, art: 'freiberuf', hebesatz: 400, kranken: 'gkv', kg: '0', zusatz: 2.9, kinder: 0, pkv: 650, rente: 'keine', rvf: 0, split: '0', kirche: '0', jahr: '2026' };
 
 export default function AbgabenRechner({ lang = 'de', id = 'rechner' }: { lang?: L; id?: string }) {
   const l = lang;
@@ -48,13 +48,14 @@ export default function AbgabenRechner({ lang = 'de', id = 'rechner' }: { lang?:
 
   const form = (
     <>
-      <NumberField id={`${id}-g`} label={T(l, 'Gewinn im Jahr (Einnahmen minus Betriebsausgaben)', 'Profit per year (income minus business expenses)')} value={s.gewinn} onChange={set('gewinn')} unit="€" max={5_000_000} help={T(l, 'Der Gewinn aus Ihrer EÜR, nicht der Umsatz.', 'The profit from your accounts, not turnover.')} />
+      <NumberField id={`${id}-g`} label={T(l, 'Gewinn im Jahr (Einnahmen minus Betriebsausgaben)', 'Profit per year (income minus business expenses)')} value={s.gewinn} onChange={set('gewinn')} unit="€" max={5_000_000} help={T(l, 'Einnahmen minus Ausgaben im Jahr, nicht der Umsatz.', 'Income minus expenses for the year, not turnover.')} />
       <Toggle id={`${id}-a`} label={T(l, 'Tätigkeit', 'Activity')} value={s.art} onChange={set('art')} options={[opt('gewerbe', 'Gewerbe', 'Trade'), opt('freiberuf', 'Freier Beruf', 'Profession')]} />
-      {s.art === 'gewerbe' && <NumberField id={`${id}-h`} label={T(l, 'Hebesatz Ihrer Gemeinde', 'Your municipality’s multiplier')} value={s.hebesatz} onChange={set('hebesatz')} unit="%" max={1000} help={T(l, 'Auf der Website der Gemeinde. Ohne Angabe: 400 %.', 'On the municipality’s website. If unsure: 400%.')} />}
+      <p className="-mt-2 text-xs text-navy-700">{T(l, 'Unsicher? Designer, Texter, Berater, Ärzte, Ingenieure: meist Freier Beruf (keine Gewerbesteuer). Händler, Handwerker, Agenturen, viele IT-Dienstleister: Gewerbe.', 'Not sure? Designers, writers, consultants, doctors, engineers: usually a profession (no trade tax). Retailers, tradespeople, agencies, many IT service providers: trade.')} <a href={l === 'de' ? '/de/freiberufler-steuern/' : '/en/freelancer-taxes-germany/'} className="underline">{T(l, 'Mehr dazu', 'More')}</a></p>
+      {s.art === 'gewerbe' && <NumberField id={`${id}-h`} label={T(l, 'Gewerbesteuer-Satz Ihrer Stadt (Hebesatz)', 'Your town’s trade tax multiplier (Hebesatz)')} value={s.hebesatz} onChange={set('hebesatz')} unit="%" max={1000} help={T(l, 'Steht auf der Website Ihrer Stadt. Wenn Sie es nicht wissen: 400 % lassen.', 'On your town’s website. If unsure, leave 400%.')} />}
       <SelectField id={`${id}-k`} label={T(l, 'Krankenversicherung', 'Health insurance')} value={s.kranken} onChange={set('kranken')} options={[opt('gkv', 'Gesetzlich, freiwillig versichert', 'Statutory, voluntary member'), opt('ksk', 'Über die Künstlersozialkasse', 'Through the artists’ fund (KSK)'), opt('pkv', 'Privat', 'Private')]} />
       {s.kranken === 'pkv' && <NumberField id={`${id}-p`} label={T(l, 'PKV-Beitrag im Monat (Basisanteil)', 'Private premium per month (basic cover)')} value={s.pkv} onChange={set('pkv')} unit="€" max={5000} />}
-      {s.kranken !== 'pkv' && <NumberField id={`${id}-z`} label={T(l, 'Zusatzbeitrag Ihrer Kasse', 'Your fund’s additional rate')} value={s.zusatz} onChange={set('zusatz')} unit="%" max={6} decimals={2} />}
-      {s.kranken === 'gkv' && <Toggle id={`${id}-kg`} label={T(l, 'Mit Krankengeld ab der 7. Woche?', 'With sick pay from week 7?')} value={s.kg} onChange={set('kg')} options={[opt('0', 'Nein', 'No'), opt('1', 'Ja', 'Yes')]} />}
+      {s.kranken !== 'pkv' && <NumberField id={`${id}-z`} label={T(l, 'Zusatzbeitrag Ihrer Krankenkasse', 'Your health fund’s additional rate')} value={s.zusatz} onChange={set('zusatz')} unit="%" max={6} decimals={2} help={T(l, 'Steht auf der Website Ihrer Kasse. Wenn Sie es nicht wissen: Wert lassen.', 'On your fund’s website. If unsure, leave it.')} />}
+      {s.kranken === 'gkv' && <Toggle id={`${id}-kg`} label={T(l, 'Mit Krankengeld (Geld von der Kasse, wenn Sie länger als 6 Wochen krank sind)?', 'With sick pay (money from the fund if you are ill for more than 6 weeks)?')} value={s.kg} onChange={set('kg')} options={[opt('0', 'Nein', 'No'), opt('1', 'Ja', 'Yes')]} />}
       {s.kranken !== 'ksk' && <SelectField id={`${id}-r`} label={T(l, 'Rentenversicherung', 'Pension insurance')} value={s.rente} onChange={set('rente')} options={[opt('keine', 'Keine Pflicht', 'Not compulsory'), opt('einkommen', 'Pflicht, einkommensgerecht', 'Compulsory, income-based'), opt('regel', 'Pflicht, Regelbeitrag', 'Compulsory, standard'), opt('halb', 'Pflicht, halber Regelbeitrag (Gründer)', 'Compulsory, half (founders)'), opt('freiwillig', 'Freiwillig, eigener Betrag', 'Voluntary, own amount')]} />}
       {s.kranken !== 'ksk' && s.rente === 'freiwillig' && <NumberField id={`${id}-rf`} label={T(l, 'Freiwilliger Beitrag im Monat', 'Voluntary contribution per month')} value={s.rvf} onChange={set('rvf')} unit="€" max={3000} />}
       <details className="rounded-lg border border-navy-200 px-3 py-2">
@@ -73,20 +74,22 @@ export default function AbgabenRechner({ lang = 'de', id = 'rechner' }: { lang?:
     [T(l, 'Einkommensteuer', 'Income tax'), e(a.est)],
     [T(l, 'Solidaritätszuschlag', 'Solidarity surcharge'), e(a.soli)],
     ...(a.kist > 0 ? [[T(l, 'Kirchensteuer', 'Church tax'), e(a.kist)] as [string, string]] : []),
-    ...(a.gewst > 0 ? [[T(l, 'Gewerbesteuer', 'Trade tax'), e(a.gewst)] as [string, string], [T(l, 'davon auf die Einkommensteuer angerechnet', 'of which credited against income tax'), e(a.gewstAnrechnung)] as [string, string]] : []),
+    ...(a.gewst > 0 ? [[T(l, 'Gewerbesteuer', 'Trade tax'), e(a.gewst)] as [string, string], [T(l, 'davon bekommen Sie über eine niedrigere Einkommensteuer zurück', 'of which you get back through lower income tax'), e(a.gewstAnrechnung)] as [string, string]] : []),
     [T(l, 'Krankenversicherung', 'Health insurance'), e(a.kv)],
     [T(l, 'Pflegeversicherung', 'Long-term care'), e(a.pv)],
     [T(l, 'Rentenversicherung', 'Pension insurance'), e(a.rv)],
     [T(l, 'Abgaben im Jahr', 'Charges per year'), `${e(a.summe)} (${formatPercent(a.quote, 0, l)})`, true],
-    [T(l, 'Vorauszahlung Einkommensteuer je Quartal', 'Quarterly income tax prepayment'), vz.festgesetzt ? e(vz.quartal) : T(l, 'keine', 'none')],
-    [T(l, 'Grenzsteuersatz (nächster Euro)', 'Marginal tax rate (next euro)'), formatPercent(a.grenzsatz, 0, l)],
+    [T(l, 'Für Steuern monatlich zurücklegen', 'Set aside for tax each month'), e(a.steuern / 12)],
+    [T(l, 'Vorauszahlung Einkommensteuer je Quartal (10. März, Juni, September, Dezember)', 'Quarterly income tax prepayment (10 March, June, September, December)'), vz.festgesetzt ? e(vz.quartal) : T(l, 'keine', 'none')],
+    [T(l, 'Von jedem weiteren Euro Gewinn gehen an Steuern', 'Tax taken from each extra euro of profit'), formatPercent(a.grenzsatz, 0, l)],
   ];
   const result = (
     <>
-      <MentionExemple lang={l} touched={touched} modifiables={8} suppose={T(l, `Beispiel: ${e(D.gewinn)} Gewinn, Gewerbe, gesetzlich versichert, ledig, ohne Kinder`, `Example: ${e(D.gewinn)} profit, trade, statutory health insurance, single, no children`)} />
+      <MentionExemple lang={l} touched={touched} modifiables={8} suppose={T(l, `Beispiel: ${e(D.gewinn)} Gewinn, Freier Beruf, gesetzlich versichert, ledig, ohne Kinder`, `Example: ${e(D.gewinn)} profit, profession, statutory health insurance, single, no children`)} />
       <Head label={T(l, 'Bleibt Ihnen im Monat', 'Left for you per month')} value={e(a.nettoMonat)} sub={T(l, `${e(a.netto)} im Jahr nach Steuern und Versicherung`, `${e(a.netto)} a year after tax and insurance`)} />
       <Rows rows={rows} />
       {a.hinweise.map((h) => <Note key={h}>{hinweis[h]}</Note>)}
+      <Note>{T(l, 'Achtung im zweiten Jahr: Mit dem ersten Steuerbescheid kommen oft Nachzahlung und Vorauszahlungen gleichzeitig. Legen Sie deshalb von Anfang an monatlich zurück.', 'Watch out in year two: the first tax assessment often brings a back payment and prepayments at the same time. Set money aside every month from the start.')}</Note>
     </>
   );
   return <Shell id={id} form={form} result={result} />;

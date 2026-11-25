@@ -37,7 +37,7 @@ export default defineGuide({
     title: 'Künstlersozialkasse 2026: Beiträge, Mindestbeitrag, Abgabe',
     description: 'Künstlersozialkasse 2026: Beiträge für Künstler und Publizisten berechnen, Mindest- und Höchstbeitrag, Regeln für Berufsanfänger und die Abgabe 2026/2027.',
     h1: 'Künstlersozialkasse: Ihr Beitrag 2026',
-    intro: 'Die Künstlersozialkasse versichert selbstständige Künstler und Publizisten in der Renten-, Kranken- und Pflegeversicherung. Sie zahlen ungefähr die Hälfte der Beiträge, wie ein Angestellter.',
+    intro: 'Die Künstlersozialkasse versichert selbstständige Künstler und Publizisten in der Renten-, Kranken- und Pflegeversicherung. Auch Grafikdesigner, Illustratoren, Fotodesigner und Texter gehören dazu. Sie zahlen ungefähr die Hälfte der Beiträge, wie ein Angestellter.',
     resume: (H) => {
       const { w, bsp } = werte(H);
       return `Über die Künstlersozialkasse (KSK) sind selbstständige Künstler und Publizisten pflichtversichert, die ihre Tätigkeit erwerbsmäßig und nicht nur vorübergehend ausüben. Grundlage ist das voraussichtliche Arbeitseinkommen, also der Gewinn aus der künstlerischen oder publizistischen Arbeit, den Sie bis zum 1. Dezember für das Folgejahr melden. Sie zahlen die Hälfte des Rentenbeitrags von ${H.pct(w.rv.satz, 1)} und die Hälfte des Krankenbeitrags von ${H.pct(w.kv.allgemein, 1)} plus Zusatzbeitrag. In der Pflegeversicherung tragen Sie den halben Grundbeitrag und den Kinderlosenzuschlag allein. Bei ${H.eur(EINKOMMEN[0])} Jahreseinkommen sind das 2026 rund ${H.eur(bsp[0].summe, 2)} im Monat. Wer voraussichtlich nicht mehr als ${H.eur(w.ksk.rv_mindest_jahr)} im Jahr verdient, ist versicherungsfrei, außer in den ersten drei Jahren als Berufsanfänger. Den Rest der Beiträge finanzieren der Bund und die Auftraggeber über die Künstlersozialabgabe von ${H.pct(w.ksk.abgabe, 1)} der Honorare 2026 und ${H.pct(H.M.J(2027).ksk.abgabe, 1)} ab 2027.`;
@@ -52,7 +52,7 @@ export default defineGuide({
       const { w, abg26, abg27 } = werte(H);
       const kopf = ['', 'Mindest', ...EINKOMMEN.map((e) => H.eur(e)), 'Höchst'];
       return `<h2>Wer über die Künstlersozialkasse versichert ist</h2>
-<p>Das ${H.src('ksvg', 'Künstlersozialversicherungsgesetz')} erfasst Künstler (Musik, darstellende und bildende Kunst) und Publizisten (Schreiben, Journalismus, Lektorat). Die Tätigkeit muss selbstständig, erwerbsmäßig und nicht nur vorübergehend sein. Mehr als ein Arbeitnehmer ist schädlich, Azubis und Minijobber ausgenommen. Die KSK prüft die Aufnahme anhand von Fragebogen, Rechnungen und Verträgen.</p>
+<p>Das ${H.src('ksvg', 'Künstlersozialversicherungsgesetz')} erfasst Künstler (Musik, darstellende und bildende Kunst einschließlich Design, etwa Grafik-, Kommunikations- und Fotodesign) und Publizisten (Schreiben, Journalismus, Lektorat, Werbetext). Die Tätigkeit muss selbstständig, erwerbsmäßig und nicht nur vorübergehend sein. Mehr als ein Arbeitnehmer ist schädlich, Azubis und Minijobber ausgenommen. Die KSK prüft die Aufnahme anhand von Fragebogen, Rechnungen und Verträgen.</p>
 <h2>Was Sie zahlen</h2>
 <p>Die Tabelle zeigt Monatsbeiträge 2026 bei verschiedenen Jahreseinkommen, ohne Kinder, mit dem durchschnittlichen Zusatzbeitrag von ${H.pct(w.kv.zusatz_durchschnitt, 1)}. Der Mindestbeitrag gilt ab einem Einkommen von ${H.eur(w.ksk.rv_mindest_jahr)} im Jahr. In der Kranken- und Pflegeversicherung rechnet die KSK mindestens mit ${H.eur(w.ksk.kv_mindest_jahr)}. Der Höchstbeitrag greift an den Beitragsbemessungsgrenzen.</p>
 ${tabelle(H, kopf, 'KSK-Beitrag pro Monat 2026')}
@@ -71,7 +71,7 @@ ${tabelle(H, kopf, 'KSK-Beitrag pro Monat 2026')}
     title: 'Künstlersozialkasse 2026: KSK Contributions and Artist Levy',
     description: 'Künstlersozialkasse (KSK) 2026: calculate contributions for self-employed artists and writers, minimum and maximum, newcomer rules and the levy for 2026/2027.',
     h1: 'Künstlersozialkasse: your KSK contribution in 2026',
-    intro: 'The <em>Künstlersozialkasse</em> (KSK) covers self-employed artists and writers for pension, health and long-term care insurance. You pay roughly half the contributions, much like an employee.',
+    intro: 'The <em>Künstlersozialkasse</em> (KSK) covers self-employed artists and writers for pension, health and long-term care insurance. Graphic designers, illustrators, photo designers and copywriters qualify too. You pay roughly half the contributions, much like an employee.',
     resume: (H) => {
       const { w, bsp } = werte(H);
       return `The Künstlersozialkasse (KSK) is the compulsory social insurance for self-employed artists and writers who work professionally and not just occasionally. Contributions are based on expected earnings, meaning the profit from artistic or journalistic work, which you report by 1 December for the following year. You pay half of the pension contribution of ${H.pct(w.rv.satz, 1)} and half of the health contribution of ${H.pct(w.kv.allgemein, 1)} plus the insurer’s add-on. For long-term care you pay half the base rate and the whole surcharge for childless members. On ${H.eur(EINKOMMEN[0])} a year that comes to about ${H.eur(bsp[0].summe, 2)} a month in 2026. If you expect to earn no more than ${H.eur(w.ksk.rv_mindest_jahr)} a year you are exempt, except during your first three years as a newcomer. The federal government and clients fund the rest, the latter through the artists’ social levy of ${H.pct(w.ksk.abgabe, 1)} of fees in 2026 and ${H.pct(H.M.J(2027).ksk.abgabe, 1)} from 2027.`;
@@ -86,7 +86,7 @@ ${tabelle(H, kopf, 'KSK-Beitrag pro Monat 2026')}
       const { w, abg26, abg27 } = werte(H);
       const kopf = ['', 'Minimum', ...EINKOMMEN.map((e) => H.eur(e)), 'Maximum'];
       return `<h2>Who the Künstlersozialkasse covers</h2>
-<p>The ${H.src('ksvg', 'Artists’ Social Insurance Act (KSVG)')} covers artists (music, performing and visual arts) and writers (<em>Publizisten</em>: authors, journalists, editors). The work must be self-employed, professional and not merely temporary. Employing more than one employee rules you out, apart from trainees and mini-jobbers. The KSK reviews your application using a questionnaire, invoices and contracts.</p>
+<p>The ${H.src('ksvg', 'Artists’ Social Insurance Act (KSVG)')} covers artists (music, performing and visual arts, including graphic, communication and photo design) and writers (<em>Publizisten</em>: authors, journalists, editors). The work must be self-employed, professional and not merely temporary. Employing more than one employee rules you out, apart from trainees and mini-jobbers. The KSK reviews your application using a questionnaire, invoices and contracts.</p>
 <h2>What you pay</h2>
 <p>The table shows monthly contributions in 2026 at different annual incomes, without children and with the average health add-on of ${H.pct(w.kv.zusatz_durchschnitt, 1)}. The minimum applies from ${H.eur(w.ksk.rv_mindest_jahr)} a year. For health and care the KSK uses at least ${H.eur(w.ksk.kv_mindest_jahr)}. The maximum applies at the contribution ceilings.</p>
 ${tabelle(H, kopf, 'KSK contribution per month, 2026')}

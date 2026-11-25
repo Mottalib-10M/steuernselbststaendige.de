@@ -33,7 +33,7 @@ import { deuxPoints, exempleSuppose, libellesTrame } from '../../lib/libelles-tr
 import { formatNumber } from '../../lib/format';
 import type { MiniInput } from '../../lib/mini-types';
 
-interface Props { kind: string; lang?: string; href?: string; title?: string; idPrefix?: string; defaults?: Record<string, number>; saisiParLeLecteur?: boolean;
+interface Props { kind: string; lang?: string; href?: string; cta?: string; title?: string; idPrefix?: string; defaults?: Record<string, number>; saisiParLeLecteur?: boolean;
   /** Champs fixés par la page : gardés à `defaults[id]` (sinon `def`), non affichés comme champs, nommés sous le formulaire. */
   locked?: string[];
   /** Ce que suppose l'exemple sur cette page ; remplace `spec.exemple`. */
@@ -42,7 +42,7 @@ interface Props { kind: string; lang?: string; href?: string; title?: string; id
 /** Une valeur en mots longue (« Not eligible: 150 hours needed ») passe sous son libellé au lieu d'être coincée à droite. */
 export const valeurEnMots = (x: string) => x.length > 12 && /\p{L}{3}/u.test(x);
 
-export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
+export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
   const spec = getSpec(kind, lang);
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(spec.inputs.map((i) => [i.id, defaults[i.id] ?? i.def])));
   const [touched, setTouched] = useState<Record<string, boolean>>(() => (saisiParLeLecteur ? Object.fromEntries(spec.inputs.map((i) => [i.id, true])) : {}));
@@ -57,7 +57,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   const visibles = spec.inputs.filter((i) => !locked.includes(i.id) && (!i.showIf || i.showIf(v)));
   const fixes = spec.inputs.filter((i) => locked.includes(i.id));
   const avances = visibles.filter((i) => i.avance);
-  const lien: [string, string] | undefined = out.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
+  const lien: [string, string] | undefined = out.go ?? (href && (cta ?? spec.cta) ? [`${cta ?? spec.cta} →`, href] : undefined);
   return (
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
@@ -81,7 +81,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
         <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
           <MentionExemple lang={lang} touched={touched} modifiables={visibles.length} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />
           <p className="text-sm font-medium text-navy-700">{out.head[0]}</p>
-          <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900 [overflow-wrap:anywhere]">{out.head[1]}</p>
+          <p data-verdict={/\d/.test(String(out.head[1])) ? undefined : ''} className="tabular-nums mt-1 text-3xl font-bold text-navy-900 [overflow-wrap:anywhere]">{out.head[1]}</p>
           {out.alert && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
           <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-navy-200">
             {out.rows.map(([l, x]) => (valeurEnMots(x)

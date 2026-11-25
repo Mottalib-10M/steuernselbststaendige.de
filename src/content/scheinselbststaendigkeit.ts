@@ -16,7 +16,7 @@ export default defineGuide({
   sources: ['sgb4_7', 'sgb4_7a', 'sgb4_25', 'sgb6_2'],
   de: {
     slug: 'scheinselbststaendigkeit',
-    nav: 'Scheinselbstständigkeit',
+    nav: 'Nur ein Kunde? (Scheinselbstständigkeit)',
     card: 'Woran die Rentenversicherung eine verdeckte Anstellung erkennt und was sie kostet.',
     title: 'Scheinselbstständigkeit 2026: Kriterien, Statusfeststellung',
     description: 'Scheinselbstständigkeit 2026: Kriterien nach § 7 SGB IV, Statusfeststellung nach § 7a, rückwirkende Beiträge für Auftraggeber und wie Sie das Risiko senken.',

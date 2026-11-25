@@ -9,7 +9,7 @@ export default defineGuide({
   sources: ['ustg13b', 'ustg15', 'ustg18', 'ustg27a', 'bzstUstid', 'elster'],
   de: {
     slug: 'reverse-charge',
-    nav: 'Reverse Charge',
+    nav: 'Kunden im Ausland (Reverse Charge)',
     card: 'Wann Sie als Kunde die Umsatzsteuer schulden und was auf Ihre EU-Rechnungen gehört.',
     title: 'Reverse Charge 2026: § 13b UStG, Rechnung und Voranmeldung',
     description: 'Reverse Charge nach § 13b UStG für Selbstständige: ausländische Anbieter, Bauleistungen, Rechnungshinweis, Voranmeldung, Kleinunternehmer und EU-Kunden.',

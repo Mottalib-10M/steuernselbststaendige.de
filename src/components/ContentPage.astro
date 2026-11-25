@@ -24,9 +24,9 @@ const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang);
 // Ordre d'affichage : outil ou résumé, corps, FAQ.
-const resume = x.resume(H);
+const resume = x.resume(H).replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
-const faqs = x.faqs(H);
+const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
 if (page.tool) jsonLd.push(webApplicationSchema({ name: x.h1, description: x.description, path, lang }));
 if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
@@ -36,16 +36,17 @@ const methodHref = route('method', lang);
 /** Cible du bouton des mini-simulateurs : le calculateur de l'accueil, sauf indication de la page. */
 const cible = page.miniHref ?? 'home';
 const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
+const miniCta = cible === 'home' ? (lang === 'de' ? 'Alle Steuern und Abgaben berechnen' : 'Work out all your taxes and charges') : undefined;
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
   <article>
     <div class="hero">
     <header class="mb-4">
       <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
-      <p class="mt-2 text-base text-navy-700 sm:text-lg">{typeof x.intro === 'function' ? x.intro(H) : x.intro}</p>
+      <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
     </header>
     {page.tool && page.mini && <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" defaults={page.outil as Record<string, number> | undefined} /></div>}
-    {!page.tool && page.mini && <MiniSim client:load kind={page.mini} lang={lang} href={miniHref} defaults={page.outil as Record<string, number> | undefined} />}
+    {!page.tool && page.mini && <MiniSim client:load kind={page.mini} lang={lang} href={miniHref} cta={miniCta} defaults={page.outil as Record<string, number> | undefined} />}
     </div>
     {page.tool && page.mini ? (
       <>
@@ -60,7 +61,7 @@ const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route
       </>
     )}
     <div class="prose prose-slate max-w-none">
-      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={miniHref} idPrefix={`b${i}`} /></div>)}
+      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={miniHref} cta={miniCta} idPrefix={`b${i}`} /></div>)}
     </div>
   </article>
 </PageLayout>

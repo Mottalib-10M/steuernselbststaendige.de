@@ -18,9 +18,9 @@ const { lang } = Astro.props;
 const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
-const resume = x.resume(H);
+const resume = x.resume(H).replace(/<[^>]+>/g, '');
 const body = x.body(H);
-const faqs = x.faqs(H);
+const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const sources = HOME.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 const de = lang === 'de';
@@ -30,7 +30,7 @@ const cats = navCategories(lang);
   <div class="hero">
   <header class="mb-4">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
-    <p class="mt-2 text-base text-navy-700 sm:text-lg">{typeof x.intro === 'function' ? x.intro(H) : x.intro}</p>
+    <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
   </header>
   <div id="rechner" data-outil class="scroll-mt-24"><AbgabenRechner client:load lang={lang} id="abgaben" /></div>
   </div>

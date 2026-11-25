@@ -34,12 +34,12 @@ export default defineGuide({
   sources: ['estg7g'],
   de: {
     slug: 'investitionsabzugsbetrag',
-    nav: 'Investitionsabzugsbetrag',
+    nav: 'Vor dem Kauf Steuern sparen (IAB)',
     card: 'Eine geplante Anschaffung schon heute vom Gewinn abziehen.',
     title: 'Investitionsabzugsbetrag 2026: § 7g EStG mit Sonder-AfA',
     description: 'Investitionsabzugsbetrag nach § 7g EStG 2026: Gewinngrenze, Höchstbetrag, Nutzung, Hinzurechnung, Sonder-AfA und was ohne Kauf passiert. Mit IAB-Rechner.',
     h1: 'Investitionsabzugsbetrag 2026: Abschreibung vor dem Kauf',
-    intro: 'Mit dem Investitionsabzugsbetrag nach § 7g EStG ziehen Sie bis zur Hälfte einer geplanten Anschaffung schon vor dem Kauf vom Gewinn ab. Der Rechner oben zeigt die Wirkung für Ihr Vorhaben.',
+    intro: 'Mit dem Investitionsabzugsbetrag nach § 7g EStG ziehen Sie bis zur Hälfte einer geplanten Anschaffung schon vor dem Kauf vom Gewinn ab. Der Rechner unten zeigt die Wirkung für Ihr Vorhaben.',
     resume: (H) => {
       const x = i(H); const { r } = bsp(H);
       return `Der Investitionsabzugsbetrag (IAB, § 7g EStG) erlaubt kleinen Betrieben, bis zu ${H.pct(x.quote, 0)} der voraussichtlichen Kosten eines beweglichen Wirtschaftsguts schon in einem Jahr vor dem Kauf als Aufwand abzuziehen. Voraussetzungen: Ihr Gewinn im Abzugsjahr liegt bei höchstens ${H.eur(x.gewinngrenze)}, alle offenen Abzüge zusammen übersteigen ${H.eur(x.hoechst)} nicht, und Sie nutzen das Gut im Kaufjahr und im Folgejahr zu mindestens 90 % betrieblich. Gekauft werden muss innerhalb von 3 Jahren. Im Kaufjahr wird der Betrag dem Gewinn wieder hinzugerechnet, die Anschaffungskosten werden um denselben Betrag gekürzt. Dazu kommt eine Sonderabschreibung von bis zu ${H.pct(x.sonder_afa, 0)}, frei verteilbar auf 5 Jahre. Beispiel: Für Kameratechnik zu ${H.eur(KOSTEN)} sinkt der Gewinn im Planungsjahr um ${H.eur(r.abzug)}. Kaufen Sie nicht, wird der Abzug rückwirkend gestrichen und die Nachzahlung verzinst. Der IAB verschiebt Steuer also nur zeitlich, er schenkt sie nicht.`;
@@ -75,7 +75,7 @@ ${schritte(H)}
     title: 'Investitionsabzugsbetrag 2026: s. 7g EStG investment relief',
     description: 'Investitionsabzugsbetrag (s. 7g EStG) in 2026: profit limit, cap, 90 % business use, add-back, special depreciation and what happens if you never buy.',
     h1: 'Investitionsabzugsbetrag 2026: deduct before you buy',
-    intro: 'The Investitionsabzugsbetrag (investment deduction under s. 7g EStG) lets you deduct up to half of a planned purchase from your profit before you buy. The calculator above shows the effect for your plan.',
+    intro: 'The Investitionsabzugsbetrag (investment deduction under s. 7g EStG) lets you deduct up to half of a planned purchase from your profit before you buy. The calculator below shows the effect for your plan.',
     resume: (H) => {
       const x = i(H); const { r } = bsp(H);
       return `Germany's investment deduction (<em>Investitionsabzugsbetrag</em>, s. 7g Income Tax Act) lets small businesses claim up to ${H.pct(x.quote, 0)} of the expected cost of a movable asset as an expense in a year before they buy it. Conditions: profit in the year of the claim of no more than ${H.eur(x.gewinngrenze)}, total open deductions of no more than ${H.eur(x.hoechst)}, and business use of at least 90 % in the year of purchase and the year after. You must buy within 3 years. In the purchase year the deduction is added back to profit and the asset's cost basis is cut by the same amount. On top, special depreciation (<em>Sonder-AfA</em>) of up to ${H.pct(x.sonder_afa, 0)} can be spread freely over 5 years. Example: camera equipment planned at ${H.eur(KOSTEN)} lowers this year's profit by ${H.eur(r.abzug)}. If you never buy, the deduction is reversed retroactively and interest is charged on the extra tax.`;

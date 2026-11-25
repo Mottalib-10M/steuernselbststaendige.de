@@ -15,7 +15,7 @@ const vergleich = (H: Helpers) => {
   const zeile = (lp: number, priv: number, kost: number, x: ReturnType<Helpers['M']['kfz']>) =>
     [`${H.eur(lp)} / ${H.pct(priv, 0)} / ${H.eur(kost)}`, H.eur(x.einProzentGesamt), H.eur(x.fahrtenbuchPrivat), besser(x)];
   return H.table(
-    de ? ['Listenpreis / privat / Kosten', '1-%-Regel', 'Fahrtenbuch', 'Günstiger'] : ['List price / private / costs', '1 % rule', 'Logbook', 'Lower'],
+    de ? ['Listenpreis des Autos / Anteil privat gefahren / Autokosten im Jahr', '1-%-Regel', 'Fahrtenbuch', 'Günstiger'] : ['Car list price / share of private km / car costs per year', '1 % rule', 'Logbook', 'Lower'],
     [zeile(A.listenpreis, A.kmPrivat / A.kmGesamt, A.gesamtkosten, a), zeile(B.listenpreis, B.kmPrivat / B.kmGesamt, B.gesamtkosten, b)],
     de ? 'Privatanteil pro Jahr, der Ihren Gewinn erhöht' : 'Private-use amount per year added to your profit',
     ['l', 'r', 'r', 'l'],
@@ -37,7 +37,7 @@ export default defineGuide({
     title: 'Fahrtenbuch 2026: Pflichtangaben und Vergleich zur 1-%-Regel',
     description: 'Fahrtenbuch 2026 für Selbstständige: Pflichtangaben, elektronisch führen, typische Fehler, Vergleich mit der 1-%-Regel, E-Auto und Hybrid. Mit Rechner.',
     h1: 'Fahrtenbuch 2026: richtig führen und mit der 1-%-Regel vergleichen',
-    intro: 'Ein Fahrtenbuch weist den echten Privatanteil Ihres Firmenwagens nach. Ob es sich gegenüber der 1-%-Regel lohnt, zeigt der Rechner oben mit Ihren Kilometern und Kosten.',
+    intro: 'Ein Fahrtenbuch weist den echten Privatanteil Ihres Firmenwagens nach. Ob es sich gegenüber der 1-%-Regel lohnt, zeigt der Rechner unten mit Ihren Kilometern und Kosten.',
     resume: (H) => {
       const x = k(H); const { a } = bsp(H);
       return `Nutzen Sie einen betrieblichen Pkw auch privat, erhöht der Privatanteil Ihren Gewinn (§ 6 Abs. 1 Nr. 4 EStG). Zwei Methoden stehen zur Wahl. Die 1-%-Regel setzt pro Monat ${H.pct(x.listenpreis_monat, 0)} des auf volle hundert Euro abgerundeten Bruttolistenpreises an, für reine Elektroautos (angeschafft bis 2030) bis ${H.eur(x.e_auto_bis)} Listenpreis ${H.pct(x.e_auto, 2)}, für teurere Elektroautos und begünstigte Plug-in-Hybride ${H.pct(x.hybrid, 1)}. Sie ist nur erlaubt, wenn der Wagen zu mehr als ${H.pct(x.betrieblich_min, 0)} betrieblich fährt. Das Fahrtenbuch setzt stattdessen die tatsächlichen Kosten im Verhältnis der Privatkilometer an. Es muss zeitnah, lückenlos und unveränderbar geführt sein, mit Datum, Kilometerständen, Ziel, Zweck und Geschäftspartner. Beispiel: Listenpreis ${H.eur(A.listenpreis)}, Kosten ${H.eur(A.gesamtkosten)}, ${H.pct(A.kmPrivat / A.kmGesamt, 0)} privat. Pauschal wären es ${H.eur(a.einProzentGesamt)} im Jahr, mit Fahrtenbuch ${H.eur(a.fahrtenbuchPrivat)}. Je teurer das Auto und je weniger privat, desto eher gewinnt das Fahrtenbuch.`;
@@ -73,7 +73,7 @@ ${vergleich(H)}
     title: 'Fahrtenbuch 2026: German car logbook vs the 1 % rule',
     description: 'Fahrtenbuch 2026: what a German car logbook must record, digital logbooks, common mistakes, logbook vs the 1 % rule, electric and hybrid cars. With calculator.',
     h1: 'Fahrtenbuch 2026: keeping a car logbook in Germany',
-    intro: 'A Fahrtenbuch (car logbook) proves the real private share of your business car in Germany. The calculator above compares it with the flat 1 % rule using your mileage and costs.',
+    intro: 'A Fahrtenbuch (car logbook) proves the real private share of your business car in Germany. The calculator below compares it with the flat 1 % rule using your mileage and costs.',
     resume: (H) => {
       const x = k(H); const { a } = bsp(H);
       return `If you use a business car privately in Germany, the private share is added to your profit (s. 6(1) no. 4 Income Tax Act). You have two methods. The 1 % rule (<em>1-%-Regel</em>) adds ${H.pct(x.listenpreis_monat, 0)} a month of the gross list price, rounded down to the nearest hundred euros. For fully electric cars bought by 2030 with a list price up to ${H.eur(x.e_auto_bis)} the rate is ${H.pct(x.e_auto, 2)}. Pricier electric cars and qualifying plug-in hybrids pay ${H.pct(x.hybrid, 1)}. It is only allowed if business use exceeds ${H.pct(x.betrieblich_min, 0)}. A logbook (<em>Fahrtenbuch</em>) instead applies your actual costs in proportion to private kilometres. It must be kept as you go, complete and tamper-proof, with dates, odometer readings, destination, purpose and client. Example: list price ${H.eur(A.listenpreis)}, costs ${H.eur(A.gesamtkosten)}, ${H.pct(A.kmPrivat / A.kmGesamt, 0)} private. The flat rate comes to ${H.eur(a.einProzentGesamt)} a year, the logbook to ${H.eur(a.fahrtenbuchPrivat)}.`;

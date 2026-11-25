@@ -1,4 +1,4 @@
-import { kleinunternehmer, ustErspart } from '../engine';
+import { kleinunternehmer, ustErspart, J } from '../engine';
 import { T, eur, type L, yesNoOpts } from './_kit';
 import { jahrFeld, jahrVon } from './_jahr';
 import type { MiniSpec } from '../mini-types';
@@ -15,16 +15,18 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const k = kleinunternehmer(v.vorjahr, v.laufend, v.gruendung === 1, jahrVon(v));
     const ja = k.status === 'ja';
+    const g = J(jahrVon(v)).kleinunternehmer;
     const grund = { ja: T(l, 'Beide Grenzen eingehalten', 'Both limits met'), nein_vorjahr: T(l, 'Vorjahresumsatz über der Grenze', 'Last year above the limit'), nein_laufend: T(l, 'Laufender Umsatz über der Grenze', 'This year above the limit'), nein_gruendung: T(l, 'Im Gründungsjahr über der Grenze', 'Above the limit in the start-up year') }[k.status];
     return {
       head: [T(l, 'Kleinunternehmer', 'Small business'), ja ? T(l, 'Ja, ohne Umsatzsteuer', 'Yes, no VAT') : T(l, 'Nein, mit Umsatzsteuer', 'No, charge VAT')],
       rows: [
         [T(l, 'Begründung', 'Reason'), grund],
         [T(l, 'Maßgebliche Grenze', 'Relevant limit'), eur(k.grenze, l)],
-        ...(ja ? [[T(l, 'Spielraum bis zur Grenze', 'Room left before the limit'), eur(k.spielraum, l)] as [string, string]] : []),
+        ...(ja && v.gruendung !== 1 ? [[T(l, `Spielraum, um auch nächstes Jahr Kleinunternehmer zu bleiben (bis ${eur(g.vorjahr, l)})`, `Room to stay a small business next year too (up to ${eur(g.vorjahr, l)})`), eur(Math.max(0, g.vorjahr - v.laufend), l)] as [string, string]] : []),
+        ...(ja ? [[v.gruendung === 1 ? T(l, 'Spielraum in diesem Jahr', 'Room left this year') : T(l, `Spielraum in diesem Jahr (bis ${eur(g.laufend, l)})`, `Room left this year (up to ${eur(g.laufend, l)})`), eur(k.spielraum, l)] as [string, string]] : []),
         [T(l, 'Umsatzsteuer, die Sie nicht berechnen (19 %)', 'VAT you do not charge (19%)'), ja ? eur(ustErspart(v.laufend), l) : eur(0, l)],
       ],
-      alert: ja ? undefined : T(l, 'Ab dem Umsatz, der die Grenze überschreitet, gilt die Umsatzsteuer.', 'VAT applies from the sale that crosses the limit.'),
+      alert: ja ? (v.gruendung !== 1 && v.laufend > g.vorjahr ? T(l, `Dieses Jahr noch ohne Umsatzsteuer. Weil Ihr Umsatz über ${eur(g.vorjahr, l)} liegt, berechnen Sie ab 1. Januar Umsatzsteuer.`, `No VAT this year. Because your turnover is above ${eur(g.vorjahr, l)}, you charge VAT from 1 January.`) : undefined) : T(l, 'Ab dem Umsatz, der die Grenze überschreitet, gilt die Umsatzsteuer.', 'VAT applies from the sale that crosses the limit.'),
     };
   },
 });

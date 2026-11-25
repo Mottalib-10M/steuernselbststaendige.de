@@ -9,7 +9,7 @@ export default defineGuide({
   sources: ['ustg15', 'ustg14', 'ustdv33', 'estg4'],
   de: {
     slug: 'vorsteuerabzug',
-    nav: 'Vorsteuerabzug',
+    nav: 'Umsatzsteuer zurückholen (Vorsteuer)',
     card: 'Wann Sie die Umsatzsteuer aus Eingangsrechnungen zurückholen und wann nicht.',
     title: 'Vorsteuerabzug 2026: Voraussetzungen, Rechnung, Beispiele',
     description: 'Vorsteuerabzug für Selbstständige: Rechnung nach § 14 UStG, Zeitpunkt, gemischte Nutzung, Bewirtung, Kleinbetragsrechnung, Auto und ein Rechenbeispiel.',

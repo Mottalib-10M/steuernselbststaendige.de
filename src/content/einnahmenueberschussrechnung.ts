@@ -21,7 +21,7 @@ export default defineGuide({
   sources: ['estg4', 'ao141', 'estg6', 'estg7', 'elster'],
   de: {
     slug: 'einnahmenueberschussrechnung',
-    nav: 'EÜR',
+    nav: 'Gewinn ermitteln (EÜR)',
     card: 'Wer die EÜR nutzen darf, was wann zählt und ein durchgerechnetes Jahresbeispiel mit Umsatzsteuer.',
     title: 'Einnahmenüberschussrechnung 2026: Regeln und Beispiel',
     description: 'Einnahmenüberschussrechnung 2026: wer sie machen darf, Zufluss und 10-Tage-Regel, Anlage EÜR, AfA, Privatanteile, Umsatzsteuer und ein Beispiel mit Zahlen.',

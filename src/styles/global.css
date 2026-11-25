@@ -149,6 +149,7 @@ summary::-webkit-details-marker { display: none; }
 .hero > header p, .hero > header p * { color: #f2f2f2; }
 .hero [data-calc], .hero .rechner-mini { border-top: 6px solid #FFCE00; }
 main [data-resultat] p.text-4xl, main .rechner-mini p.text-3xl { color: #B00000; }
+main .rechner-mini p.text-3xl[data-verdict] { color: #111111; } /* verdict en mots : neutre, le rouge reste aux montants */
 main .prose h2 { padding-bottom: .3rem; border-bottom: 4px solid #FFCE00; }
 main section#faq { background: #FFF8D9; box-shadow: 0 0 0 100vmax #FFF8D9; clip-path: inset(0 -100vmax); padding: 1.5rem 0; }
 footer.pied .text-navy-700, footer.pied .text-navy-800, footer.pied .text-navy-900, footer.pied h2, footer.pied a, footer.pied p, footer.pied summary { color: #f2f2f2; }
