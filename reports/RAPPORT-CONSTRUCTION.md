@@ -22,3 +22,5 @@
 - Tour 11 (57c5957) : Dirk 7/7/8, Eva 7/6/8, Sven 8/7/8 → seuil non atteint de peu. Corrections appliquées ; tour 12.
 - Tour 12 (4e7f708) : check exit 0, captures OK ; testeurs Holger (plombier), Mia (designer), Kai (développeur) en cours.
 - Tour 12 (4e7f708) : Holger 7/6/7, Mia 7/6/8, Kai 7/7/8 → seuil non atteint. Corrections appliquées ; tour 13.
+- Tour 13 (9a77135) : check exit 0, captures OK ; testeurs Jürgen (carreleur), Sarah (journaliste), Paul (ingénieur) en cours.
+- Tour 13 (9a77135) : Jürgen 7/6/8, Sarah 7/6/8, Paul 7/6/8 → Facilité 6. Simplification appliquée ; tour 14.
