@@ -69,13 +69,13 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
               <summary className="cursor-pointer text-sm font-medium text-navy-700">{lib.plusDeReglages}
                 <span data-actuellement className="mt-1 block text-xs font-normal text-navy-700">
                   <span className="block">{lib.actuellement}{dp}</span>
-                  {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{i.label}{dp} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}
+                  {avances.map((i) => <span key={i.id} data-suppose className="block pl-2">{i.label}{/[?!]$/.test(i.label) ? '' : dp} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}
                 </span></summary>
               <div className="mt-3 space-y-3">{avances.map(champ)}</div>
             </details>
           )}
           {fixes.length > 0 && (
-            <p data-fixe className="text-xs text-navy-700">{lib.fixeParLaPage}{dp} {fixes.map((i, n) => <span key={i.id}>{n > 0 && ' · '}{i.label}{dp} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}</p>
+            <p data-fixe className="text-xs text-navy-700">{lib.fixeParLaPage}{dp} {fixes.map((i, n) => <span key={i.id}>{n > 0 && ' · '}{i.label}{/[?!]$/.test(i.label) ? '' : dp} <span className="font-semibold text-navy-900">{valeurAffichee(i, v[i.id], lang)}</span></span>)}</p>
           )}
         </form>
         <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">

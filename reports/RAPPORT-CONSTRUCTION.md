@@ -18,3 +18,5 @@
 - Tour 9 (2c91438) : Uwe 8/7/6, Hanna 7/7/8, Jan 8/7/8 → seuil non atteint (artisan). Corrections appliquées ; tour 10 : check, commit, captures tour10, 3 testeurs.
 - Tour 10 (d093edb) : check exit 0, captures OK (0 erreur JS) ; testeurs Frank (peintre), Lisa (rédactrice), Murat (développeur) en cours.
 - Tour 10 (d093edb) : Frank 7/6/8, Lisa 8/6/8, Murat 7/7/8 → seuil non atteint (Facilité). Corrections appliquées ; tour 11 en préparation.
+- Tour 11 (57c5957) : check exit 0, captures OK ; testeurs Dirk (électricien), Eva (graphiste), Sven (consultant) en cours.
+- Tour 11 (57c5957) : Dirk 7/7/8, Eva 7/6/8, Sven 8/7/8 → seuil non atteint de peu. Corrections appliquées ; tour 12.
