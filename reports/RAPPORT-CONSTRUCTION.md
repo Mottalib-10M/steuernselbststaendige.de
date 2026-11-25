@@ -6,3 +6,4 @@
 - Commande suivante : `python3 ~/Documents/GitHub/_trame/check-test-naif.py <site> --moyenne-min=7`.
 - Tour 2 (5e27ce3) : Petra 6/6/7, Mehmet 6/6/7, Ursula 6/6/7 → seuil non atteint. Synthèse : test-naif-2026-11-25-tour2/synthese.md.
 - Corrections du tour 2 appliquées ; tour 3 en cours (dossier test-naif-2026-11-25-tour3).
+- Tour 3 (ce383a5) : Lena 7/6/6, Thomas 7/7/6, Hannelore 5/4/3 → seuil non atteint. Corrections appliquées ; tour 4 en cours (test-naif-2026-11-25-tour4).

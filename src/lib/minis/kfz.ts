@@ -21,7 +21,7 @@ export default (l: L): MiniSpec => ({
       rows: [
         [T(l, 'Privatanteil mit 1-%-Regel', 'Private share, 1% rule'), k.pauschalErlaubt ? eur(k.einProzentGesamt, l) : T(l, 'Nicht zulässig', 'Not allowed')],
         [T(l, 'Privatanteil mit Fahrtenbuch', 'Private share, logbook'), eur(k.fahrtenbuchPrivat, l)],
-        [T(l, 'Privatanteil je Monat in % vom Listenpreis', 'Private share per month, % of list price'), pct(k.satz, l, 2)],
+        [T(l, '1-%-Regel: Anteil vom Listenpreis je Monat', '1% rule: share of list price per month'), pct(k.satz, l, 2)],
       ],
       alert: k.pauschalErlaubt ? undefined : T(l, 'Betrieblich nicht über die Hälfte: 1-%-Regel nicht erlaubt, Privatanteil nach Kosten.', 'Business use not above half: flat rate not allowed, private share at cost.'),
       note: k.gedeckelt ? T(l, '1-%-Regel auf die tatsächlichen Kosten gedeckelt.', 'Flat rate capped at actual costs.') : T(l, 'Privatanteil = Betrag, um den Ihr Gewinn steigt.', 'Private share = amount added to your profit.'),
