@@ -16,3 +16,5 @@
 - Tour 8 (7f4c18f) : Ralf 7/6/7, Clara 7/6/7, Ahmet 7/7/7 → seuil non atteint. Corrections (RV Ja/Nein visible, bandeau à mettre de côté, Gewerbesteuer unterm Strich). Tour 9 : check, commit, captures tour9.
 - Tour 9 (2c91438) : check exit 0, 51 captures (0 erreur JS) ; testeurs Uwe (couvreur), Hanna (illustratrice) lancés ; 3e testeur (Jan, marketing) à lancer dès qu'un créneau d'agent se libère (limite de 20 agents simultanés).
 - Tour 9 (2c91438) : Uwe 8/7/6, Hanna 7/7/8, Jan 8/7/8 → seuil non atteint (artisan). Corrections appliquées ; tour 10 : check, commit, captures tour10, 3 testeurs.
+- Tour 10 (d093edb) : check exit 0, captures OK (0 erreur JS) ; testeurs Frank (peintre), Lisa (rédactrice), Murat (développeur) en cours.
+- Tour 10 (d093edb) : Frank 7/6/8, Lisa 8/6/8, Murat 7/7/8 → seuil non atteint (Facilité). Corrections appliquées ; tour 11 en préparation.

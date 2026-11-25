@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     { id: 'listenpreis', label: T(l, 'Bruttolistenpreis bei Erstzulassung', 'Gross list price when first registered'), def: 45000, unit: '€', max: 1000000 },
     { id: 'antrieb', label: T(l, 'Antrieb', 'Drive'), def: 0, options: [{ value: '0', label: T(l, 'Benzin oder Diesel', 'Petrol or diesel') }, { value: '1', label: T(l, 'Elektro', 'Electric') }, { value: '2', label: T(l, 'Plug-in-Hybrid', 'Plug-in hybrid') }] },
-    { id: 'kosten', label: T(l, 'Gesamtkosten im Jahr (mit AfA)', 'Total costs a year (incl. depreciation)'), def: 11000, unit: '€', max: 1000000 },
+    { id: 'kosten', label: T(l, 'Alle Autokosten im Jahr (inkl. Abschreibung)', 'Total costs a year (incl. depreciation)'), def: 11000, unit: '€', max: 1000000 },
     { id: 'km', label: T(l, 'Gefahrene km im Jahr', 'Km driven a year'), def: 20000, unit: 'km', max: 500000 },
     { id: 'privat', label: T(l, 'Davon privat (geschätzt)', 'Of which private (estimate)'), def: 5000, unit: 'km', max: 500000 },
     { id: 'weg', label: T(l, 'Entfernung Wohnung–Betrieb (Werkstatt, Büro; einfach)', 'Distance home to workplace (one way)'), def: 0, unit: 'km', max: 300, avance: true },
