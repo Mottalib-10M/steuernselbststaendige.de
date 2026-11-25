@@ -1,0 +1,3 @@
+# Synthèse tour 9 (2c91438)
+Uwe 8/7/6 · Hanna 7/7/8 · Jan 8/7/8 → seuil non atteint (Utilité 6 pour l'artisan : aucun montant de retraite affiché).
+Corrections (tour 10) : montant RV « mit Pflicht X € im Monat » dans le résultat et l'alerte (moteur, Regelbeitrag), règle des 18 ans ; seuil unique « über 80 % » ; « Künstler: oben KSK wählen » ; Illustratoren en Freier Beruf ; ligne Stadt « dafür sinkt die Einkommensteuer » ; avance trimestrielle de Gewerbesteuer ; Schein : « Hoch » si Weisungen + Eingliederung ; KSK : anmelden, pas de rétroactif, seuil 3.900 € reformulé ; 7 % : illustrations et photos.

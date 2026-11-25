@@ -14,3 +14,5 @@
 - Tour 7 (0b5ab94) : Bernd 7/6/7, Nadine 7/7/6, Tobias 7/6/7 → seuil non atteint. Corrections appliquées (alerte RV sous le champ, Gewerbesteuer/Anrechnung, 7.024 vs 3.456, TVA chiffrée, KSK qui). Prochaine étape : check, commit, captures tour8, 3 testeurs.
 - Tour 8 (7f4c18f) : check exit 0, 51 captures (0 erreur JS) ; testeurs Ralf (installateur), Clara (photographe), Ahmet (coursier) en cours.
 - Tour 8 (7f4c18f) : Ralf 7/6/7, Clara 7/6/7, Ahmet 7/7/7 → seuil non atteint. Corrections (RV Ja/Nein visible, bandeau à mettre de côté, Gewerbesteuer unterm Strich). Tour 9 : check, commit, captures tour9.
+- Tour 9 (2c91438) : check exit 0, 51 captures (0 erreur JS) ; testeurs Uwe (couvreur), Hanna (illustratrice) lancés ; 3e testeur (Jan, marketing) à lancer dès qu'un créneau d'agent se libère (limite de 20 agents simultanés).
+- Tour 9 (2c91438) : Uwe 8/7/6, Hanna 7/7/8, Jan 8/7/8 → seuil non atteint (artisan). Corrections appliquées ; tour 10 : check, commit, captures tour10, 3 testeurs.

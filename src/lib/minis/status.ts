@@ -21,10 +21,10 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const s = statusIndizien(Object.fromEntries(STATUS_KRITERIEN.map((k) => [k, v[k] === 1])));
     const beide = v.weisung === 1 && v.eingliederung === 1;
-    const stufe = beide && s.stufe !== 'hoch' ? T(l, 'Erhöht', 'Elevated') : { gering: T(l, 'Gering', 'Low'), mittel: T(l, 'Mittel', 'Medium'), hoch: T(l, 'Hoch', 'High') }[s.stufe];
+    const stufe = beide && s.stufe !== 'hoch' ? T(l, 'Hoch', 'High') : { gering: T(l, 'Gering', 'Low'), mittel: T(l, 'Mittel', 'Medium'), hoch: T(l, 'Hoch', 'High') }[s.stufe];
     return {
       head: [T(l, 'Risiko', 'Risk'), stufe],
-      rows: [[T(l, 'Antworten, die für eine Anstellung sprechen (4 Fragen oben, 4 unter „Weitere Angaben“)', 'Answers pointing to employment (4 questions above, 4 under “more details”)'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)], [T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5; Erhöht, wenn Weisungen und Eingliederung beide Ja', 'Low up to 2, medium 3 to 4, high from 5; elevated if direction and integration are both yes')]],
+      rows: [[T(l, 'Antworten, die für eine Anstellung sprechen (4 Fragen oben, 4 unter „Weitere Angaben“)', 'Answers pointing to employment (4 questions above, 4 under “more details”)'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)], [T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5; Hoch auch, wenn Weisungen und Eingliederung beide Ja', 'Low up to 2, medium 3 to 4, high from 5; also high if direction and integration are both yes')]],
       alert: beide ? T(l, 'Weisungen und Eingliederung wiegen am schwersten. Beide mit Ja: Lassen Sie den Status prüfen.', 'Instructions and integration weigh most. Both yes: have your status checked.') : undefined,
       note: s.stufe === 'gering' ? T(l, 'Entscheidend ist das Gesamtbild; Sicherheit gibt nur das Statusfeststellungsverfahren.', 'The overall picture decides; only the status procedure gives certainty.') : T(l, 'Statusfeststellung bei der Deutschen Rentenversicherung beantragen, bevor der Auftrag weiterläuft. Auch als echter Selbstständiger mit einem Hauptkunden kann Rentenversicherungspflicht bestehen.', 'Apply for a status ruling at the German pension insurance before the contract continues. Even genuinely self-employed people with one main client may owe pension contributions.'),
     };
