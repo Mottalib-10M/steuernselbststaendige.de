@@ -1,4 +1,70 @@
-# RAPPORT-CONSTRUCTION — steuernselbststaendige.de (état intermédiaire)
+# RAPPORT-CONSTRUCTION : steuernselbststaendige.de
+
+## Recommandation
+Le site est construit et propre : `npm run check` sort en 0. Le seuil du test naïf (toutes les notes ≥ 7) n'est **pas atteint** après 17 tours.
+
+La Clarté et l'Utilité sont à 7-8 pour la plupart des profils. La Facilité reste à 6 chez 1 ou 2 testeurs par tour, chaque fois sur un métier particulier : artisan, kiné, sage-femme, débutant.
+
+Prochaine étape : un tour 18 sur le commit 80b0d97, qui corrige les points du tour 17. Il n'a pas encore été testé.
+
+## Domaines
+1. steuernselbststaendige.de (préféré)
+2. kleinunternehmerrechner.de
+3. freelancersteuern.de
+
+Aucun achat. Le détail est dans DOMAINES.md.
+
+## Chiffres
+- 42 pages indexables (38 pages de contenu DE+EN, 58 fichiers construits).
+- `npm run check` (80b0d97) sort en 0 :
+  - check-code 0 défaut ;
+  - 149 tests vitest OK ;
+  - check-layout 42 pages × 4 largeurs, 0 défaut ;
+  - check-saisie 20 calculateurs, 0 défaut ;
+  - check-regles 0 KO ;
+  - check-motcle 0/38 ;
+  - portefeuille : aucun lien, aucun doublon (rien sur la Gründung, laissée au site n° 14).
+
+## Dernier tour (17, version 2cae7be)
+- Katrin (Hebamme) : Clarté 7, Facilité 6, Utilité 6.
+- Jonas (électricien qui débute) : Clarté 7, Facilité 6, Utilité 7.
+- Ahmet (consultant) : Clarté 8, Facilité 7, Utilité 8.
+- Moyennes : 7,3 / 6,3 / 7,0.
+
+Les corrections qui en découlent sont dans 80b0d97 et n'ont pas été testées (voir synthese.md du tour 17).
+
+## Volume
+Non mesuré page par page. Selon les fourchettes KP de l'étude, environ 230 846 recherches par mois sur 19 requêtes (DE).
+
+## Ce qui reste
+- Tour 18 du test naïf, puis `check-test-naif.py <site> --moyenne-min=7`.
+- SERP géolocalisée et KP exact par page.
+- Achat du domaine et déploiement, par l'éditeur.
+- Confirmer les Rechengrößen 2027 et le JStG 2026.
+- Revue juridique :
+  - éligibilité KSK ;
+  - 7 % sur les droits d'utilisation ;
+  - seuil du Regelbeitrag RV ;
+  - Rentenpflicht des professions de santé (§ 2 SGB VI) ;
+  - exonération § 4 Nr. 14 ;
+  - demi-cotisation des artisans qui débutent ;
+  - § 13b pour les prestations de construction (non traité).
+- Icône à copier dans `_trame/icones-propres/` par l'éditeur.
+
+## Défauts de la trame
+- Verrou mkdir ou verrou fichier pour Playwright.
+- MiniSim : valeurAffichee ignorait lang.
+- LANG_TAGS en-DE affiche « 35 % ».
+- La regex des tests force `30_000`.
+- Clamp ne rend que du texte, donc le HTML est échappé.
+- MentionExemple écrit « Zahl » pour Ja/Nein.
+- Boîte « Weitere Angaben » avec une seule ligne, et pas perçue comme cliquable.
+- URL des sources BMF instables.
+- Ponctuation « ?: » dans les hypothèses de MiniSim (corrigée côté site).
+- Le check de layout ne détecte un Toggle à 3 options trop large qu'après le build.
+- Les testeurs naïfs ne voient que les valeurs d'exemple : chaque métier non prévu par défaut retombe à Facilité 6.
+
+## Historique des tours
 
 - Tour 1 (2ffe93b) : Sabine 6/6/7, Jonas 6/6/7, Günter 5/4/7 → seuil non atteint. Synthèse : test-naif-2026-11-25/synthese.md.
 - Corrections du tour 1 appliquées, `npm run check` exit 0, commit local 5e27ce3.
