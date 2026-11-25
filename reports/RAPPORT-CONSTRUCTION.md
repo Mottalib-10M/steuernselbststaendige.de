@@ -40,3 +40,10 @@ Tour 15 (d5dfcd4) :
 Il reste l'artisan : retraite sur Nein par défaut, et un écart à expliquer. Correctifs du tour 16 :
 - choix « Handwerk », qui active la Rentenpflicht ;
 - total avec retraite affiché dans le bandeau.
+
+Tour 16 (c4fd60a) :
+- Uwe : 7/7/8 ;
+- Tobias : 7/7/8 ;
+- Petra (kiné) : 7/6/5.
+
+Corrections : professions de santé (RV et TVA), bandeau découpé, Mehrkosten 0 masqué. Tour 17.
