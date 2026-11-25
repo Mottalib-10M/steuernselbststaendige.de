@@ -52,7 +52,7 @@ ${H.table(['Prüfung', 'Grenze', 'Folge beim Überschreiten'], [
 <li>Im Folgejahr sind Sie ohnehin regelbesteuert, weil der Vorjahresumsatz über ${H.eur(g(H).vorjahr)} liegt.</li>
 </ul>
 <p>Wer absehen kann, dass ein großer Auftrag die Grenze reißt, vereinbart Nettopreise zuzüglich gesetzlicher Umsatzsteuer. Das schützt den eigenen Erlös. Den Stand prüfen Sie mit dem Rechner oben.</p>
-<p>Zwischen den beiden Grenzen liegt ein häufiger Fall: Sie bleiben im laufenden Jahr unter ${H.eur(g(H).laufend)}, aber über ${H.eur(g(H).vorjahr)}. Dann ändert sich in diesem Jahr nichts. Ab dem 1. Januar des Folgejahres berechnen Sie jedoch Umsatzsteuer, weil die Vorjahresgrenze nicht mehr eingehalten ist.</p>
+<p>Zwischen den beiden Grenzen liegt ein häufiger Fall: Sie bleiben im laufenden Jahr unter ${H.eur(g(H).laufend)}, aber über ${H.eur(g(H).vorjahr)}. Dann ändert sich in diesem Jahr nichts (außer im Gründungsjahr: dort gilt nur die Grenze von ${H.eur(g(H).vorjahr)}). Ab dem 1. Januar des Folgejahres berechnen Sie jedoch Umsatzsteuer, weil die Vorjahresgrenze nicht mehr eingehalten ist.</p>
 <h2>Der Verzicht auf die Kleinunternehmerregelung und die fünf Jahre</h2>
 <p>Die Befreiung ist ein Angebot, keine Pflicht. Sie können gegenüber dem Finanzamt erklären, dass Sie darauf verzichten. Die Erklärung ist bis zum letzten Februartag des zweiten Kalenderjahres nach dem betroffenen Jahr möglich und wirkt ab Beginn dieses Jahres. Danach sind Sie mindestens fünf Kalenderjahre gebunden. Erst dann können Sie den Verzicht mit Wirkung ab Beginn eines Kalenderjahres widerrufen (${H.src('ustg19', '§ 19 Abs. 3 UStG')}).</p>
 <h3>Wann der Verzicht sich rechnen kann</h3>
