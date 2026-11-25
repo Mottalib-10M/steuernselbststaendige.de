@@ -22,7 +22,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Pflegeversicherung', 'Long-term care'), eur(k.pv, l, 2)],
       ],
       alert: k.unterMindest ? T(l, `Unter ${eur(J(jahrVon(v)).ksk.rv_mindest_jahr, l)} im Jahr: keine Versicherungspflicht über die KSK (außer in den ersten drei Jahren).`, `Below ${eur(J(jahrVon(v)).ksk.rv_mindest_jahr, l)} a year: no KSK cover (except in the first three years).`) : undefined,
-      note: T(l, 'Die andere Hälfte zahlen KSK und Auftraggeber.', 'The other half is paid by the KSK and your clients.'),
+      note: T(l, 'Die andere Hälfte zahlen KSK und Auftraggeber. Dazu kommt die Einkommensteuer: beides zusammen zeigt der Rechner auf der Startseite.', 'The other half is paid by the KSK and your clients. Income tax comes on top: the calculator on the home page shows both together.'),
     };
   },
 });

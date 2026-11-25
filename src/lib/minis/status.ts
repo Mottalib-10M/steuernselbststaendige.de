@@ -24,6 +24,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Risiko', 'Risk'), stufe],
       rows: [[T(l, 'Antworten, die für eine Anstellung sprechen (alle 8 zählen)', 'Answers pointing to employment (all 8 count)'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)], [T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5', 'Low up to 2, medium 3 to 4, high from 5')]],
+      alert: v.weisung === 1 && v.eingliederung === 1 ? T(l, 'Weisungen und Eingliederung wiegen am schwersten. Beide mit Ja: Lassen Sie den Status prüfen.', 'Instructions and integration weigh most. Both yes: have your status checked.') : undefined,
       note: s.stufe === 'gering' ? T(l, 'Entscheidend ist das Gesamtbild; Sicherheit gibt nur das Statusfeststellungsverfahren.', 'The overall picture decides; only the status procedure gives certainty.') : T(l, 'Statusfeststellung bei der Deutschen Rentenversicherung beantragen, bevor der Auftrag weiterläuft. Auch als echter Selbstständiger mit einem Hauptkunden kann Rentenversicherungspflicht bestehen.', 'Apply for a status ruling at the German pension insurance before the contract continues. Even genuinely self-employed people with one main client may owe pension contributions.'),
     };
   },

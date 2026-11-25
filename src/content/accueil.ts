@@ -95,7 +95,7 @@ function kalender(H: Helpers, jahr: number): string {
 
 const de: PageText = {
   slug: '',
-  nav: 'Start',
+  nav: 'Abgabenrechner',
   card: 'Alle Steuern und Beiträge von Selbstständigen in einem Rechner, mit Vorauszahlung und Werten 2027.',
   title: 'Steuern Selbstständige 2026: Abgaben, Vorauszahlung, Netto',
   description: 'Steuern Selbstständige 2026: Einkommensteuer, Soli, Gewerbesteuer mit Anrechnung, Kranken-, Pflege- und Rentenversicherung in einem Rechner. Mit Werten 2027.',
