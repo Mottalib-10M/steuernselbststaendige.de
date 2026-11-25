@@ -7,7 +7,7 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Mehr zur Kleinunternehmerregelung', 'More on the small-business rule'),
   exemple: (v) => T(l, `Beispiel: ${eur(v.vorjahr, l)} Umsatz im Vorjahr, ${eur(v.laufend, l)} bisher in diesem Jahr`, `Example: ${eur(v.vorjahr, l)} turnover last year, ${eur(v.laufend, l)} so far this year`),
   inputs: [
-    { id: 'gruendung', label: T(l, 'Haben Sie dieses Jahr gegründet?', 'Did you start this year?'), def: 0, options: yesNoOpts(l) },
+    { id: 'gruendung', label: T(l, 'Haben Sie dieses Jahr gegründet? (Dann zählt nur dieses Jahr)', 'Did you start this year? (Then only this year counts)'), def: 0, options: yesNoOpts(l) },
     { id: 'vorjahr', label: T(l, 'Umsatz im Vorjahr (ohne Umsatzsteuer)', 'Turnover last year (excluding VAT)'), def: 18000, unit: '€', max: 10000000, showIf: (v) => v.gruendung === 0 },
     { id: 'laufend', label: T(l, 'Umsatz in diesem Jahr bis heute und erwartet', 'Turnover this year so far and expected'), def: 22000, unit: '€', max: 10000000 },
     jahrFeld(l),

@@ -10,8 +10,8 @@ export default (l: L): MiniSpec => ({
     { id: 'antrieb', label: T(l, 'Antrieb', 'Drive'), def: 0, options: [{ value: '0', label: T(l, 'Benzin oder Diesel', 'Petrol or diesel') }, { value: '1', label: T(l, 'Elektro', 'Electric') }, { value: '2', label: T(l, 'Plug-in-Hybrid', 'Plug-in hybrid') }] },
     { id: 'kosten', label: T(l, 'Gesamtkosten im Jahr (mit AfA)', 'Total costs a year (incl. depreciation)'), def: 11000, unit: '€', max: 1000000 },
     { id: 'km', label: T(l, 'Gefahrene km im Jahr', 'Km driven a year'), def: 20000, unit: 'km', max: 500000 },
-    { id: 'privat', label: T(l, 'Davon privat', 'Of which private'), def: 5000, unit: 'km', max: 500000 },
-    { id: 'weg', label: T(l, 'Entfernung Wohnung–Büro (einfach)', 'Distance home to office (one way)'), def: 0, unit: 'km', max: 300, avance: true },
+    { id: 'privat', label: T(l, 'Davon privat (geschätzt)', 'Of which private (estimate)'), def: 5000, unit: 'km', max: 500000 },
+    { id: 'weg', label: T(l, 'Entfernung Wohnung–Betrieb (Werkstatt, Büro; einfach)', 'Distance home to workplace (one way)'), def: 0, unit: 'km', max: 300, avance: true },
     { id: 'tage', label: T(l, 'Fahrten ins Büro pro Jahr', 'Trips to the office a year'), def: 0, max: 366, avance: true },
   ],
   run: (v) => {

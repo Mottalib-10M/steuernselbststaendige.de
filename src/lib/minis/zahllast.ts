@@ -7,7 +7,7 @@ export default (l: L): MiniSpec => ({
   exemple: T(l, 'Beispiel eines Quartals mit Nettoumsatz und Einkäufen', 'Example of a quarter with net sales and purchases'),
   inputs: [
     { id: 'u19', label: T(l, 'Ihre Einnahmen ohne Umsatzsteuer, 19-%-Satz (Kz 81)', 'Your sales excluding VAT, 19% rate (box 81)'), def: 15000, unit: '€', max: 100000000 },
-    { id: 'u7', label: T(l, 'Ihre Einnahmen ohne Umsatzsteuer, 7-%-Satz (Kz 86)', 'Your sales excluding VAT, 7% rate (box 86)'), def: 2000, unit: '€', max: 100000000, help: T(l, 'Nur für ermäßigt besteuerte Leistungen, etwa Bücher oder Kunst, sonst 0.', 'Only for reduced-rate sales, such as books or art; otherwise 0.') },
+    { id: 'u7', label: T(l, 'Ihre Einnahmen ohne Umsatzsteuer, 7-%-Satz (Kz 86)', 'Your sales excluding VAT, 7% rate (box 86)'), def: 0, unit: '€', max: 100000000, help: T(l, 'Nur für ermäßigt besteuerte Leistungen, etwa Bücher. Handwerk, Texte, Webdesign, Beratung: 0.', 'Only for reduced-rate sales, such as books. Trades, copywriting, web design, consulting: 0.') },
     { id: 'vst', label: T(l, 'Umsatzsteuer auf Ihren Einkaufsrechnungen (Vorsteuer, Kz 66)', 'VAT on your purchase invoices (input VAT, box 66)'), def: 950, unit: '€', max: 100000000, decimals: 2 },
   ],
   run: (v) => {

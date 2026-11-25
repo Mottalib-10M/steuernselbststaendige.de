@@ -45,7 +45,7 @@ const miniCta = cible === 'home' ? (lang === 'de' ? 'Alle Steuern und Abgaben be
       <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
     </header>
-    {page.tool && page.mini && <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" defaults={page.outil as Record<string, number> | undefined} /></div>}
+    {page.tool && page.mini && <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={route('home', lang)} cta={lang === 'de' ? 'Alle Steuern und Abgaben berechnen' : 'Work out all your taxes and charges'} defaults={page.outil as Record<string, number> | undefined} /></div>}
     {!page.tool && page.mini && <MiniSim client:load kind={page.mini} lang={lang} href={miniHref} cta={miniCta} defaults={page.outil as Record<string, number> | undefined} />}
     </div>
     {page.tool && page.mini ? (

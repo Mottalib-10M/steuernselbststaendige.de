@@ -2,7 +2,7 @@ import { defineGuide } from '../lib/guide-types';
 import type { Helpers } from '../lib/guide-types';
 
 // Beispielquartal (Annahmen des Beispiels, keine Gesetzeswerte).
-const U19 = 15_000, U7 = 2_000, VST = 9.5e2, VJ_VORAUSZ = 13_200;
+const U19 = 15_000, U7 = 0, VST = 9.5e2, VJ_VORAUSZ = 13_200;
 const bsp = (H: Helpers) => H.M.zahllast(U19, U7, VST);
 
 export default defineGuide({
