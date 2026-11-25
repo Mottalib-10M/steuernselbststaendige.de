@@ -8,8 +8,8 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Beispiel: ${eur(v.vorjahr, l)} Umsatz im Vorjahr, ${eur(v.laufend, l)} bisher in diesem Jahr`, `Example: ${eur(v.vorjahr, l)} turnover last year, ${eur(v.laufend, l)} so far this year`),
   inputs: [
     { id: 'gruendung', label: T(l, 'Haben Sie dieses Jahr gegründet? (Dann zählt nur dieses Jahr)', 'Did you start this year? (Then only this year counts)'), def: 0, options: yesNoOpts(l) },
-    { id: 'vorjahr', label: T(l, 'Umsatz im Vorjahr (ohne Umsatzsteuer)', 'Turnover last year (excluding VAT)'), def: 18000, unit: '€', max: 10000000, showIf: (v) => v.gruendung === 0 },
-    { id: 'laufend', label: T(l, 'Umsatz in diesem Jahr bis heute und erwartet', 'Turnover this year so far and expected'), def: 22000, unit: '€', max: 10000000 },
+    { id: 'vorjahr', label: T(l, 'Umsatz im Vorjahr (ohne Umsatzsteuer)', 'Turnover last year (excluding VAT)'), help: T(l, 'Umsatz = alle Einnahmen vor Abzug der Ausgaben, nicht der Gewinn.', 'Turnover = all income before expenses, not profit.'), def: 18000, unit: '€', max: 10000000, showIf: (v) => v.gruendung === 0 },
+    { id: 'laufend', label: T(l, 'Umsatz in diesem Jahr: bisher plus bis 31. Dezember erwartet', 'Turnover this year: so far plus expected to 31 December'), def: 22000, unit: '€', max: 10000000 },
     jahrFeld(l),
   ],
   run: (v) => {
