@@ -5,7 +5,17 @@ Le site est construit et propre : `npm run check` sort en 0. Le seuil du test na
 
 La Clarté et l'Utilité sont à 7-8 pour la plupart des profils. La Facilité reste à 6 chez 1 ou 2 testeurs par tour, chaque fois sur un métier particulier : artisan, kiné, sage-femme, débutant.
 
-Prochaine étape : un tour 18 sur le commit 80b0d97, qui corrige les points du tour 17. Il n'a pas encore été testé.
+**En pause à la demande du coordinateur.** Une refonte de la trame est validée : menu court, pays vide par défaut, texte de fond et sources repliés sous le résultat. Elle sera portée dans ce site, puis on refera un tour de test. Aucun tour 18 n'a été lancé. Le commit 80b0d97, qui corrige les points du tour 17, n'a pas été testé.
+
+### Ce que les testeurs reprochent encore (tours 15 à 17)
+- Le chiffre phare est calculé sans retraite. Les métiers soumis d'office (artisan, kiné, sage-femme, coach) doivent cliquer eux-mêmes.
+- Le Hebesatz est à chercher hors du site.
+- Le résultat est long et mélange mois, trimestre et année. Le texte juridique sous le calculateur est trop dense, ce que la refonte de la trame doit régler.
+- La famille et l'église sont repliées. Le Splitting n'est pas clair quand le conjoint travaille.
+- Le menu n'a pas d'entrée « Rechner », « Gewerbesteuer » ni « Vorauszahlung ».
+- Le Fahrtenbuch ne donne pas l'économie d'impôt en euros, et la distance vers l'atelier est cachée.
+- Le § 13b pour les prestations de construction n'est pas traité.
+- Les exemples par défaut des pages KU et UStVA ne correspondent pas à quelqu'un qui vient de se lancer.
 
 ## Domaines
 1. steuernselbststaendige.de (préféré)
