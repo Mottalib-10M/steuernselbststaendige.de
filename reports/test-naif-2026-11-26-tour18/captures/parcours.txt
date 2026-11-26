@@ -1,0 +1,7 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+03 /de/ → /de/?g=50000&a=heil&h=400&k=gkv&kg=0&z=2.9&c=0&p=650&r=regel&rf=0&s=0&ki=0&j=2026 (gestes : choisir=#abgaben-a=heil)
+04 /de/rentenversicherung-selbststaendige/
+05 /de/kleinunternehmerregelung/
+06 /de/umsatzsteuervoranmeldung/
+07 /de/freiberufler-steuern/

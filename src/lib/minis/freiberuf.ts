@@ -14,7 +14,7 @@ export default (l: L): MiniSpec => ({
     const f = abgaben({ gewinn: v.gewinn, taetigkeit: 'freiberuf' });
     return {
       head: [T(l, 'Mehrbelastung als Gewerbe', 'Extra cost as a trade'), eur(g.summe - f.summe, l)],
-      rows: [[T(l, 'Gewerbesteuer', 'Trade tax'), eur(g.gewst, l)], [T(l, 'davon auf die Einkommensteuer angerechnet', 'of which credited against income tax'), eur(g.gewstAnrechnung, l)], [T(l, 'Abgaben als Freiberufler', 'Charges as a liberal profession'), eur(f.summe, l)]],
+      rows: [[T(l, 'Gewerbesteuer', 'Trade tax'), eur(g.gewst, l)], [T(l, 'davon auf die Einkommensteuer angerechnet', 'of which credited against income tax'), eur(g.gewstAnrechnung, l)], [T(l, 'Zum Vergleich: alle Steuern und Beiträge im Jahr als Freiberufler', 'For comparison: all taxes and contributions per year as a profession'), eur(f.summe, l)]],
       note: T(l, `Bis zu einem Hebesatz von ${J(2026).gewst.anrechnung_faktor * 100} % gleicht die Anrechnung die Gewerbesteuer fast aus.`, `Up to a multiplier of ${J(2026).gewst.anrechnung_faktor * 100}%, the credit almost offsets the trade tax.`),
     };
   },

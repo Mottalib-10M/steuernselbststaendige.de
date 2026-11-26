@@ -10,7 +10,7 @@ const SITUATIONS: Array<{ de: [string, string]; en: [string, string]; ids: strin
   { de: ['Ich fange an', 'Kleinunternehmer, Freier Beruf, erste Rechnung'], en: ['Getting started', 'Small business, profession, first invoice'], ids: ['kleinunternehmerregelung', 'freiberufler', 'rechnung-kleinunternehmer', 'umsatzsteuer-id', 'scheinselbststaendigkeit'] },
   { de: ['Umsatzsteuer', 'Voranmeldung, Vorsteuer, Kunden im Ausland'], en: ['VAT', 'Returns, input VAT, foreign clients'], ids: ['umsatzsteuervoranmeldung', 'umsatzsteuererklaerung', 'vorsteuerabzug', 'ist-versteuerung', 'reverse-charge'] },
   { de: ['Steuern und Kosten', 'Steuererklärung, Gewinn, Abschreibung, Auto'], en: ['Tax return and costs', 'Profit, depreciation, car'], ids: ['steuererklaerung', 'einnahmenueberschussrechnung', 'gwg', 'afa-tabelle', 'iab', 'fahrtenbuch'] },
-  { de: ['Versicherung', 'Rente, Krankenkasse, KSK'], en: ['Insurance', 'Pension, health, artists’ fund'], ids: ['rentenversicherung', 'kuenstlersozialkasse'] },
+  { de: ['Versicherung', 'Rente, Künstlersozialkasse'], en: ['Insurance', 'Pension, artists’ fund'], ids: ['rentenversicherung', 'kuenstlersozialkasse'] },
 ];
 export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? id;
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
