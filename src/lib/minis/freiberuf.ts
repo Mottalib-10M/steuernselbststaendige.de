@@ -1,3 +1,5 @@
+import { P } from '../engine/params';
+const EX = P.exemple.valeurs; // un seul personnage d'exemple pour tout le site (2026-11-26)
 import { abgaben, J } from '../engine';
 import { T, eur, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
@@ -6,8 +8,8 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Alle Abgaben im Detail', 'All charges in detail'),
   exemple: (v) => T(l, `Beispiel: ${eur(v.gewinn, l)} Gewinn, Hebesatz ${v.hebesatz} %`, `Example: ${eur(v.gewinn, l)} profit, multiplier ${v.hebesatz}%`),
   inputs: [
-    { id: 'gewinn', label: T(l, 'Gewinn im Jahr', 'Profit per year'), def: 80000, unit: '€', max: 10000000 },
-    { id: 'hebesatz', label: T(l, 'Hebesatz der Gemeinde', 'Municipal multiplier'), def: 450, unit: '%', max: 1000 },
+    { id: 'gewinn', label: T(l, 'Gewinn im Jahr', 'Profit per year'), def: EX.gewinn, unit: '€', max: 10000000 },
+    { id: 'hebesatz', label: T(l, 'Hebesatz der Gemeinde', 'Municipal multiplier'), def: EX.hebesatz, unit: '%', max: 1000 },
   ],
   run: (v) => {
     const g = abgaben({ gewinn: v.gewinn, taetigkeit: 'gewerbe', hebesatz: v.hebesatz });

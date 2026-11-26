@@ -13,13 +13,15 @@ export default (l: L): MiniSpec => ({
     const klein = v.betrag <= J(2026).kleinbetrag;
     const ust = v.ku === 1 ? 0 : steuerAusBrutto(v.betrag);
     return {
+      verdict: true,
       head: [T(l, 'Rechnungsart', 'Invoice type'), klein ? T(l, 'Kleinbetragsrechnung', 'Small-amount invoice') : v.ku === 1 ? T(l, 'Kleinunternehmer-Rechnung', 'Small-business invoice') : T(l, 'Vollständige Rechnung', 'Full invoice')],
       rows: [
         [T(l, 'Umsatzsteuer im Betrag', 'VAT included'), eur(ust, l, 2)],
         [T(l, 'Nettobetrag', 'Net amount'), eur(v.betrag - ust, l, 2)],
-        [T(l, 'Pflichtangaben', 'Mandatory details'), klein ? T(l, 'Name und Anschrift des Ausstellers, Datum, Leistung, Endbetrag, Hinweis auf die Steuerbefreiung', 'Issuer name and address, date, service, total, note on the exemption') : v.ku === 1 ? T(l, 'Ihr Name und Ihre Anschrift, Anschrift des Kunden, Steuernummer oder USt-IdNr., Datum, Leistung, Betrag, Hinweis auf die Steuerbefreiung', 'Your name and address, customer address, tax number or VAT ID, date, service, amount, note on the exemption') : klein ? T(l, 'Name und Anschrift des Ausstellers, Datum, Leistung, Endbetrag, Hinweis auf die Steuerbefreiung', 'Issuer name and address, date, service, total, note on the exemption') : T(l, 'Volle Liste: Kunde, Steuernummer, Rechnungsnummer, Leistungsdatum, Hinweis …', 'Full list: customer, tax number, invoice number, date of supply, note …')],
+        [T(l, 'Pflichtangaben', 'Mandatory details'), klein && v.ku !== 1 ? T(l, 'Name und Anschrift des Ausstellers, Datum, Leistung, Endbetrag mit Steuer und Steuersatz (z. B. 19 %)', 'Issuer name and address, date, service, total including VAT and the VAT rate (e.g. 19%)') : klein ? T(l, 'Name und Anschrift des Ausstellers, Datum, Leistung, Endbetrag, Hinweis auf die Steuerbefreiung', 'Issuer name and address, date, service, total, note on the exemption') : v.ku === 1 ? T(l, 'Ihr Name und Ihre Anschrift, Anschrift des Kunden, Steuernummer oder USt-IdNr., Datum, Leistung, Betrag, Hinweis auf die Steuerbefreiung', 'Your name and address, customer address, tax number or VAT ID, date, service, amount, note on the exemption') : klein ? T(l, 'Name und Anschrift des Ausstellers, Datum, Leistung, Endbetrag, Hinweis auf die Steuerbefreiung', 'Issuer name and address, date, service, total, note on the exemption') : T(l, 'Volle Liste: Kunde, Steuernummer, Rechnungsnummer, Leistungsdatum, Hinweis …', 'Full list: customer, tax number, invoice number, date of supply, note …')],
       ],
-      note: v.ku === 1 ? T(l, 'Hinweis nicht vergessen: « Steuerbefreiung nach § 19 UStG ».', 'Do not forget the note: “exempt under s. 19 UStG”.') : undefined,
+      note: v.ku === 1 ? T(l, 'Hinweis auf die Steuerbefreiung als Kleinunternehmer nicht vergessen.', 'Do not forget the note on the small-business exemption.') : undefined,
+      sources: v.ku === 1 ? T(l, 'Üblicher Hinweis: « Steuerbefreiung nach § 19 UStG » (Pflichtangabe nach § 34a UStDV).', 'Usual wording: “Steuerbefreiung nach § 19 UStG” (required by s. 34a UStDV).') : T(l, `Kleinbetragsrechnung bis ${eur(J(2026).kleinbetrag, l)}: § 33 UStDV. Vollständige Rechnung: § 14 Abs. 4 UStG.`, `Small-amount invoice up to ${eur(J(2026).kleinbetrag, l)}: s. 33 UStDV. Full invoice: s. 14(4) UStG.`),
     };
   },
 });

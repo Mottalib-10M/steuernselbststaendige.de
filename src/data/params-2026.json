@@ -142,5 +142,10 @@
     "bmfDigital": { "url": "https://www.gesetze-im-internet.de/estg/__7.html", "label": { "de": "§ 7 EStG; Nutzungsdauer von Computerhardware und Software ein Jahr nach BMF-Schreiben vom 22.02.2022", "en": "s. 7 EStG; one-year useful life of computer hardware and software per finance ministry letter of 22 Feb 2022" }, "published": "2022-02-22" },
     "elster": { "url": "https://www.elster.de/eportal/start", "label": { "de": "ELSTER, Mein ELSTER (Abgabe der Erklärungen)", "en": "ELSTER, the tax authorities' online filing portal" } },
     "gesetzeEstg": { "url": "https://www.gesetze-im-internet.de/estg/", "label": { "de": "Einkommensteuergesetz (EStG), Gesamttext", "en": "Income Tax Act (EStG), full text" } }
+  },
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : 50 000 € de bénéfice par an, Hebesatz 400 %.",
+    "description": { "de": "Beispiel: 50.000 € Gewinn im Jahr, ledig, ohne Kinder, gesetzlich versichert", "en": "Example: €50,000 profit a year, single, no children, statutory health insurance" },
+    "valeurs": { "gewinn": 50000, "hebesatz": 400 }
   }
 }

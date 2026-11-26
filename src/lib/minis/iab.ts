@@ -1,3 +1,5 @@
+import { P } from '../engine/params';
+const EX = P.exemple.valeurs; // un seul personnage d'exemple pour tout le site (2026-11-26)
 import { iab, est, J } from '../engine';
 import { T, eur, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
@@ -7,7 +9,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Beispiel: Kauf für ${eur(v.kosten, l)} geplant, ${eur(v.gewinn, l)} Gewinn`, `Example: ${eur(v.kosten, l)} purchase planned, ${eur(v.gewinn, l)} profit`),
   inputs: [
     { id: 'kosten', label: T(l, 'Geplante Anschaffungskosten (netto)', 'Planned purchase cost (net)'), def: 30000, unit: '€', max: 10000000 },
-    { id: 'gewinn', label: T(l, 'Gewinn in diesem Jahr (vor dem Abzug)', 'Profit this year (before the deduction)'), def: 70000, unit: '€', max: 10000000 },
+    { id: 'gewinn', label: T(l, 'Gewinn in diesem Jahr (vor dem Abzug)', 'Profit this year (before the deduction)'), def: EX.gewinn, unit: '€', max: 10000000 },
     { id: 'jahre', label: T(l, 'Nutzungsdauer', 'Useful life'), def: 6, unit: T(l, 'Jahre', 'years'), max: 50, avance: true },
   ],
   run: (v) => {

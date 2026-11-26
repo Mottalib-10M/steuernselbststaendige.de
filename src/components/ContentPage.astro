@@ -38,7 +38,7 @@ const cible = page.miniHref ?? 'home';
 const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
 const miniCta = cible === 'home' ? (lang === 'de' ? 'Alle Steuern und Abgaben berechnen' : 'Work out all your taxes and charges') : undefined;
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} dateEnHaut={!page.mini}>
   <article>
     <div class="hero">
     <header class="mb-4">

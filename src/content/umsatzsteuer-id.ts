@@ -4,12 +4,13 @@ import type { Helpers } from '../lib/guide-types';
 // Annahme des Beispiels (kein Gesetzeswert): Rechnung eines Softwareanbieters aus Irland, netto.
 const ABO = 1_500;
 const rc = (H: Helpers, ku: boolean) => H.M.reverseCharge(ABO, ku, H.M.J(2026).ust.regel);
+/** Lien vers l'outil Reverse Charge avec le montant de l'exemple (le mini en double est retiré, §9.3). */
+const lienRc = (H: Helpers, text: string) => `<p>${H.a('reverse-charge', text).replace('<a ', '<a data-lien-outil ').replace(/href="([^"]*)"/, `href="$1?netto=${ABO}"`)}</p>`;
 
 export default defineGuide({
   id: 'umsatzsteuer-id',
   group: 'ust',
   order: 30,
-  mini: 'rc',
   related: ['reverse-charge', 'kleinunternehmerregelung', 'rechnung-kleinunternehmer', 'umsatzsteuervoranmeldung', 'home'],
   sources: ['ustg27a', 'bzstUstid', 'ustg13b', 'ustg19', 'ustdv34a'],
   de: {
@@ -23,7 +24,8 @@ export default defineGuide({
     resume: (H) => `Die Umsatzsteuer-Identifikationsnummer (USt-IdNr) vergibt das Bundeszentralamt für Steuern (BZSt) nach § 27a UStG. Sie besteht aus DE und neun Ziffern und dient dem Handel mit Unternehmen in anderen EU-Staaten: Leistungen an EU-Geschäftskunden, Einkäufe bei EU-Lieferanten ohne deren Umsatzsteuer, Warenlieferungen über die Grenze. Gründer kreuzen den Antrag im Fragebogen zur steuerlichen Erfassung an, das Finanzamt leitet ihn automatisch weiter. Wer schon eine Steuernummer hat, beantragt online beim BZSt. Die Nummer kommt ausschließlich per Post, und bis das Finanzamt die Daten übermittelt hat, können einige Wochen vergehen. Sie ersetzt nicht die Steuernummer, die Sie für Ihre Erklärungen beim Finanzamt verwenden. Die Nummern Ihrer EU-Kunden prüfen Sie über das Bestätigungsverfahren des BZSt, am besten qualifiziert mit Name und Anschrift. Auch Kleinunternehmer können eine USt-IdNr bekommen. Eine Zusammenfassende Meldung geben sie aber nicht ab.`,
     body: (H) => {
       const r0 = rc(H, false), r1 = rc(H, true);
-      return `<h2>Wann Sie eine Umsatzsteuer-ID beantragen sollten</h2>
+      return `${lienRc(H, `Rechner: Was kostet Sie eine Rechnung über ${H.eur(ABO)} aus dem EU-Ausland? →`)}
+<h2>Wann Sie eine Umsatzsteuer-ID beantragen sollten</h2>
 <p>Für Geschäfte nur im Inland reicht die Steuernummer. Die USt-IdNr wird nötig, sobald Sie mit Unternehmen in anderen EU-Staaten zu tun haben (${H.src('bzstUstid', 'BZSt, Umsatzsteuer-Identifikationsnummer')}):</p>
 <ul>
 <li><strong>Sie erbringen Leistungen an Geschäftskunden in der EU.</strong> Eine Webdesignerin aus Köln programmiert für eine Agentur in Lyon. Der Leistungsort liegt in der Regel in Frankreich, die Agentur schuldet die Steuer dort. Dafür braucht die Rechnung Ihre und die Nummer des Kunden.</li>
@@ -91,7 +93,8 @@ ${H.table(['Nummer', 'Vergibt', 'Wofür'], [
     resume: (H) => `The German VAT ID number (USt-IdNr) is issued by the Federal Central Tax Office (Bundeszentralamt für Steuern, BZSt) under s. 27a of the VAT Act. It consists of DE followed by nine digits and is used for business with companies in other EU countries: services to EU business clients, purchases from EU suppliers without their VAT, and cross-border supplies of goods. If you are just registering, tick the VAT ID box on the tax registration questionnaire and your tax office (Finanzamt) forwards the request automatically. If you already have a tax number, apply online with the BZSt. The number is sent by post only, and it can take several weeks before the tax office passes on your data. It does not replace the tax number you use for returns. You can check EU clients' numbers through the BZSt confirmation service, ideally the qualified version that also matches name and address. Small businesses can get a VAT ID too, but they never file an EC Sales List.`,
     body: (H) => {
       const r0 = rc(H, false), r1 = rc(H, true);
-      return `<h2>When you need a German VAT ID number</h2>
+      return `${lienRc(H, `Calculator: what does a ${H.eur(ABO)} invoice from another EU country cost you? →`)}
+<h2>When you need a German VAT ID number</h2>
 <p>For purely domestic business your tax number (<em>Steuernummer</em>) is enough. The VAT ID becomes necessary once you deal with businesses in other EU countries (${H.src('bzstUstid', 'BZSt, VAT identification number')}):</p>
 <ul>
 <li><strong>You provide services to EU business clients.</strong> A web designer in Cologne builds a site for an agency in Lyon. The place of supply is normally France, and the agency accounts for the VAT there. The invoice needs both your number and the client's.</li>

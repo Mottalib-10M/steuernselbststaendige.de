@@ -29,3 +29,13 @@ describe('Abgabenrechner', () => {
     expect(h).toMatch(/data-hebesatz[^>]*>München 490/);
   });
 });
+
+describe('portage factory 2026-11-26', () => {
+  it('Tätigkeit : aucun bouton coché d’avance, mention d’exemple posée par Shell, sources repliées', () => {
+    const h = renderToStaticMarkup(createElement(AbgabenRechner, { lang: 'de', id: 'abgaben' }));
+    expect(h).not.toContain('aria-checked="true"');
+    expect(h).toContain('data-exemple');
+    expect(h).toContain('Noch nichts gewählt');
+    expect(h.split('data-sources')[0]).not.toMatch(/§\s*\d/);
+  });
+});

@@ -17,6 +17,7 @@ export default (l: L): MiniSpec => ({
     const g = gwg(v.netto, kosten, a.jahre, v.pool === 1 ? 'pool' : 'gwg');
     const weg = { sofort: T(l, 'Sofort absetzen', 'Deduct at once'), gwg: T(l, 'Sofort als GWG', 'At once as low-value asset'), pool: T(l, 'Sammelposten über 5 Jahre', 'Pool over 5 years'), afa: T(l, `Abschreiben über ${a.jahre} Jahre`, `Depreciate over ${a.jahre} years`) }[g.weg];
     return {
+      verdict: true,
       head: [T(l, 'Behandlung', 'Treatment'), weg],
       rows: [
         [T(l, 'Betriebsausgabe im ersten Jahr', 'Expense in the first year'), eur(g.ersterJahr, l, 2)],

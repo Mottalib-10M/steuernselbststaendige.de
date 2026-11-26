@@ -1,3 +1,5 @@
+import { P } from '../engine/params';
+const EX = P.exemple.valeurs; // un seul personnage d'exemple pour tout le site (2026-11-26)
 import { abgaben } from '../engine';
 import { T, eur, pct, type L } from './_kit';
 import { jahrFeld, jahrVon } from './_jahr';
@@ -7,9 +9,9 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Alle Abgaben im Detail', 'All charges in detail'),
   exemple: (v) => T(l, `Beispiel: ${eur(v.gewinn, l)} Gewinn im Jahr, gesetzlich versichert, ohne Kinder, ohne Kirche`, `Example: ${eur(v.gewinn, l)} profit a year, statutory health insurance, no children, no church tax`),
   inputs: [
-    { id: 'gewinn', label: T(l, 'Gewinn im Jahr (Einnahmen minus Ausgaben)', 'Profit per year (income minus expenses)'), def: 50000, unit: '€', max: 2000000 },
+    { id: 'gewinn', label: T(l, 'Gewinn im Jahr (Einnahmen minus Ausgaben)', 'Profit per year (income minus expenses)'), def: EX.gewinn, unit: '€', max: 2000000 },
     { id: 'art', label: T(l, 'Tätigkeit', 'Activity'), def: 0, options: [{ value: '0', label: T(l, 'Gewerbe (Händler, Handwerk, Agentur …)', 'Trade (retail, crafts, agency …)') }, { value: '1', label: T(l, 'Freier Beruf (Arzt, Designer, Entwickler …)', 'Liberal profession (doctor, designer, developer …)') }] },
-    { id: 'hebesatz', label: T(l, 'Hebesatz der Gemeinde', 'Municipal trade tax multiplier'), def: 400, unit: '%', max: 1000, avance: true, showIf: (v) => v.art === 0, help: T(l, 'Steht auf der Website Ihrer Gemeinde; Großstädte meist 400 bis 490 %.', 'Published by your municipality; large cities mostly 400 to 490%.') },
+    { id: 'hebesatz', label: T(l, 'Hebesatz der Gemeinde', 'Municipal trade tax multiplier'), def: EX.hebesatz, unit: '%', max: 1000, avance: true, showIf: (v) => v.art === 0, help: T(l, 'Steht auf der Website Ihrer Gemeinde; Großstädte meist 400 bis 490 %.', 'Published by your municipality; large cities mostly 400 to 490%.') },
     jahrFeld(l),
   ],
   run: (v) => {

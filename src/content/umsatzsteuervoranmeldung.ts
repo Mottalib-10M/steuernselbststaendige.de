@@ -39,7 +39,7 @@ ${H.table(['Kennzahl', 'Inhalt', 'Beispiel'], [
 <h2>Monatlich oder vierteljährlich</h2>
 <p>Maßgeblich ist die Umsatzsteuer des Vorjahres. Über ${H.eur(j26.monatlich_ab)} ist der Monat Pflicht, bis ${H.eur(j26.befreiung_bis)} kann das Finanzamt von Voranmeldungen befreien, dazwischen gilt das Quartal. Bei einem Erstattungsüberschuss von mehr als ${H.eur(j26.monatlich_ab)} dürfen Sie den Monat wählen (Abs. 2a).</p>
 <p>Gründer melden nach dem Gesetz im Gründungsjahr und im Folgejahr monatlich. Für die Jahre 2021 bis 2026 setzt § 18 Abs. 2 Satz 6 UStG das aus: Im Gründungsjahr zählt die voraussichtliche Steuer, im Folgejahr die auf ein volles Jahr hochgerechnete Steuer. Diese Ausnahme endet nach heutigem Gesetzestext mit 2026. Wer 2026 oder 2027 gründet, meldet 2027 daher monatlich.</p>
-<!--mini:va-->
+<p>${H.a('umsatzsteuererklaerung', 'Rechner: monatlich oder vierteljährlich? →')}</p>
 <h2>Dauerfristverlängerung und Sondervorauszahlung</h2>
 <p>Auf Antrag verlängert das Finanzamt Abgabe- und Zahlungsfrist um einen Monat (§ 46 UStDV). Quartalszahler bekommen das ohne Gegenleistung. Monatszahler leisten jedes Jahr eine Sondervorauszahlung von einem Elftel der Vorauszahlungen des Vorjahres (§ 47 UStDV): bei ${H.eur(VJ_VORAUSZ)} sind das ${H.eur(H.M.sondervorauszahlung(VJ_VORAUSZ))}. Sie wird mit der Voranmeldung für Dezember verrechnet (§ 48 Abs. 4 UStDV). Der Antrag läuft über ${H.src('elster', 'ELSTER')} bis zur Frist der ersten Voranmeldung, für die er gelten soll.</p>
 <h2>Zahlung und Säumniszuschlag</h2>
@@ -79,7 +79,7 @@ ${H.table(['Box', 'Content', 'Example'], [
 <h2>Monthly or quarterly</h2>
 <p>Last year's VAT decides. Above ${H.eur(j26.monatlich_ab)} you must file monthly, up to ${H.eur(j26.befreiung_bis)} the office may release you from advance returns, in between the quarter applies. A refund surplus above ${H.eur(j26.monatlich_ab)} lets you opt for monthly returns.</p>
 <p>By statute new businesses file monthly in their first two calendar years. For 2021 to 2026, s. 18(2) sentence 6 suspends this: the start year follows expected VAT, the second year actual VAT scaled to a full year. On the current wording that ends with 2026, so a business started in 2026 or 2027 files monthly in 2027.</p>
-<!--mini:va-->
+<p>${H.a('umsatzsteuererklaerung', 'Calculator: monthly or quarterly? →')}</p>
 <h2>Permanent extension and special prepayment</h2>
 <p>On request the office extends both filing and payment by one month (s. 46 VAT Implementing Ordinance). Monthly filers pay a special prepayment (Sondervorauszahlung) each year of one eleventh of last year's advance payments (s. 47): on ${H.eur(VJ_VORAUSZ)} that is ${H.eur(H.M.sondervorauszahlung(VJ_VORAUSZ))}. It is credited in the December return (s. 48(4)). You apply via ${H.src('elster', 'ELSTER')} by the deadline of the first return it should cover.</p>
 <h2>Payment and late-payment surcharge</h2>

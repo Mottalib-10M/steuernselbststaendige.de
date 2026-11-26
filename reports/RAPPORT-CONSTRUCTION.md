@@ -1,5 +1,35 @@
 # RAPPORT-CONSTRUCTION : steuernselbststaendige.de
 
+## 2026-11-26 (suite) : factory corrigée portée (BRIEF-PORTAGE-26), tour 19
+- Fusion trois voies (base banc-A c78775f, `git merge-file`) : copiés libelles-trame, mini-etat, mini-types,
+  MiniSimAutonome, MentionExemple, Clamp, LegalIdentity, Fond, tests 11-25/11-26/testeurs-naifs, check-trame,
+  check-simulateurs, check-cookies, gen-flag-icon, check-layout ; fusionnés à la main : MiniSim (garde `cta`,
+  `data-verdict` des verdicts en mots, gris navy-700), kit (carte sans fond tant qu'il n'y a pas de résultat ; `rappel`
+  retiré, inutilisé), NumberField (`placeholder` + `groupe`), Sources/PageLayout (sources en <details>, navy-700),
+  BaseLayout (en-tête noir et jaune gardé ; `data-nav-liens text-white`), test 11-14 (signe selon la locale).
+- package.json : `check` = `check:statique` + `check:navigateur` (sous verrou), `preview --host 127.0.0.1`.
+- Personnage d'exemple unique : params-2026.json `exemple` (50 000 € Gewinn, Hebesatz 400) lu par l'Abgabenrechner
+  et les minis abgaben, freiberuf, iab, rv (mois = 50 000 / 12).
+- Abgabenrechner : mention d'exemple posée par `Shell` ; Tätigkeit sans bouton coché d'avance (calcul « Gewerbe » en
+  attendant, dit sous les boutons) ; choisir le métier ne retire pas la mention ; citations de loi du résultat
+  déplacées dans un repli « Rechtsgrundlagen ».
+- Verdicts tus pendant l'exemple (`verdict: true`) : ist, ku, status, gwg, kfz, rechnung.
+- check-simulateurs : doublon rc (USt-ID) remplacé par un lien `data-lien-outil` vers Reverse Charge `?netto=1500`
+  (MiniSim lit désormais une valeur de l'adresse, ajout du site) ; doublon va (Voranmeldung) remplacé par un lien ;
+  page sans mini : date en haut (`dateEnHaut`).
+- Libellés sans position : status (« 4 Fragen oben… »), « unten Künstlersozialkasse wählen ».
+- Juridique (sources officielles lues le 2026-11-26) :
+  - § 4 Nr. 21 UStG (gesetze-im-internet.de, texte en vigueur) : exonération pour l'enseignement dans des écoles
+    approuvées ou certifiées par le Land, pour les enseignants indépendants dans les hautes écoles, les écoles publiques
+    ou ces établissements, et pour les cours scolaires ou universitaires des Privatlehrer. Le texte « Aus- und
+    Fortbildung, § 4 Nr. 21 » était trop large : réécrit (coaching et séminaires propres : en général imposables).
+  - § 19 UStG et BMF 18.03.2025 (UStAE 19.1) : 19.1 Abs. 3 = début d'activité, seul le chiffre de l'année en cours,
+    seuil de 25 000 € ; 19.1 Abs. 5 = entreprise reçue par succession : principes de l'entreprise unique, les seuils
+    valent pour l'ensemble. Aide ajoutée au mini KU. L'achat d'une entreprise (Geschäftsveräußerung) n'est pas traité
+    expressément par le texte lu : rien d'affirmé sur le site.
+  - Mini Rechnung : la Kleinbetragsrechnung d'un assujetti normal demande le taux de TVA (§ 33 UStDV), pas une
+    mention d'exonération : corrigé.
+
 ## État au 2026-11-26 (arrêt demandé par l'éditeur, commit 9ff90d9)
 **En pause** : la factory est corrigée à la source, les tours actuels sont faussés. Aucun tour 19 lancé, aucun serveur actif.
 

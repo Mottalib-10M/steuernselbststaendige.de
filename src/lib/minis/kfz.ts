@@ -17,6 +17,7 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const k = kfz({ listenpreis: v.listenpreis, antrieb: (['verbrenner', 'elektro', 'hybrid'] as const)[v.antrieb] ?? 'verbrenner', gesamtkosten: v.kosten, kmGesamt: v.km, kmPrivat: v.privat, kmWeg: v.weg, arbeitstage: v.tage });
     return {
+      verdict: true,
       head: [T(l, 'Günstiger', 'Cheaper'), k.besser === 'fahrtenbuch' ? T(l, 'Fahrtenbuch', 'Logbook') : T(l, '1-%-Regel', '1% rule')],
       rows: [
         [T(l, 'Privatanteil mit 1-%-Regel', 'Private share, 1% rule'), k.pauschalErlaubt ? eur(k.einProzentGesamt, l) : T(l, 'Nicht zulässig', 'Not allowed')],
