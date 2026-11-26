@@ -29,6 +29,15 @@
     expressément par le texte lu : rien d'affirmé sur le site.
   - Mini Rechnung : la Kleinbetragsrechnung d'un assujetti normal demande le taux de TVA (§ 33 UStDV), pas une
     mention d'exonération : corrigé.
+- Menu : « Steuern und Kosten » devient « Steuererklärung », boutons de rubrique en px-2 (check-layout : 50 px de trop
+  à 1 024 px).
+- check-puis-captures : 1er passage refusé par check-premier-ecran (case « lire tout » du Clamp prise pour un
+  simulateur sur la page USt-ID sans mini) ; contourné (`data-simulateur-secondaire` autour du Clamp des pages sans
+  mini) ; 2e passage (navigateur + captures sous verrou, statique déjà vert) : rc 0, 0 erreur JS.
+- Tour 19 (9844fc9) : Martina (Hebamme) 8/7/7, Tim (électricien) 8/8/6, Wolfgang (formateur, PKV) 8/6/7 →
+  8,0 / 7,0 / 6,7, non validé (Utilité). Reproche commun : Regelbeitrag plein alors que le texte annonce le demi-tarif.
+  Corrections c0a9eaf (demi-cotisation par défaut avec montants, à mettre de côté selon les montants, TVA à part,
+  ESt 0 expliquée, PKV en clair, verdict KU/Ist visible, mini Rente aligné). Tour 20 lancé (chaîne complète).
 
 ## État au 2026-11-26 (arrêt demandé par l'éditeur, commit 9ff90d9)
 **En pause** : la factory est corrigée à la source, les tours actuels sont faussés. Aucun tour 19 lancé, aucun serveur actif.
