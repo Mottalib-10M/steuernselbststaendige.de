@@ -8,10 +8,12 @@ import AbgabenRechner, { FREI, RV_PFLICHT } from '../src/components/calc/Abgaben
 
 describe('menu par situation', () => {
   it('chaque page est dans une rubrique, et Rechner, Gewerbesteuer, Vorauszahlung sont en tête', () => {
-    const ids = navCategories('de').flatMap((c) => c.links.map((l) => l.href));
-    expect(ids).toHaveLength(PAGES.length);
-    expect(navDirect('de').map((l) => l.label)).toEqual(['Rechner', 'Gewerbesteuer', 'Vorauszahlung']);
-    expect(navDirect('de')[1].href).toMatch(/#gewerbesteuer$/);
+    const [rechner, ...cats] = navCategories('de');
+    expect(cats.flatMap((c) => c.links)).toHaveLength(PAGES.length);
+    expect(rechner.label).toBe('Rechner');
+    expect(rechner.links.map((l) => l.label).slice(1)).toEqual(['Gewerbesteuer', 'Vorauszahlung']);
+    expect(rechner.links[1].href).toMatch(/#gewerbesteuer$/);
+    expect(navDirect('de')).toEqual([]);
   });
 });
 

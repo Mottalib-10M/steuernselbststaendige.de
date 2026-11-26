@@ -1,5 +1,17 @@
 # RAPPORT-CONSTRUCTION : steuernselbststaendige.de
 
+## État au 2026-11-26 (portage de la trame, commit 964ade6)
+- Trame 2026-11-25 portée (REPORT-SITES.md) : fichiers copiés ; fusions faites en gardant les ajouts du site (NumberField `help` ReactNode et `placeholder`, Toggle ✓, MiniSim `cta` et `data-verdict`, couleurs navy-700, en-tête noir et jaune, `LANG_TAGS` en → en-GB dans `localeDe`).
+- Menu par situation : Rechner, Gewerbesteuer, Vorauszahlung (ancres de l'accueil) + 4 rubriques (Ich fange an, Umsatzsteuer, Steuererklärung und Kosten, Versicherung).
+- Texte de fond de l'accueil et des pages replié sous l'outil (`<details data-fond>`), ouvert par une ancre.
+- Abgabenrechner :
+  - Tätigkeit avec Handwerk, Hebamme/Physio, Lehrer/Coach ; la Rentenversicherung est cochée d'office pour eux (§ 2 Satz 1 Nr. 1, 2, 3, 8 SGB VI), Hebamme/Physio/Lehre sans Gewerbesteuer (§ 18 EStG) ;
+  - « Hauptkunde » corrigé en « rund fünf Sechstel » (§ 2 Satz 1 Nr. 9 SGB VI) ;
+  - Hebesatz : 10 grandes villes en un appui, et le lien vers la liste DIHK (Stand 01.07.2026, vérifiée sur la page DIHK le 2026-11-26) ;
+  - résultat sur une seule période (im Monat / im Jahr) ; Vorauszahlungen, Mehrkosten, notes repliées dans « Details ».
+- Contrôles sans navigateur : tous à 0, vitest 168 OK. Contrôles navigateur (`npm run check` complet) en attente du verrou Playwright, très encombré (dizaines d'agents en file).
+- Tour 18 : dossier `reports/test-naif-2026-11-26-tour18` ; script `scratchpad/tout18.sh` (check puis captures sous un seul verrou).
+
 ## Recommandation
 Le site est construit et propre : `npm run check` sort en 0. Le seuil du test naïf (toutes les notes ≥ 7) n'est **pas atteint** après 17 tours.
 
