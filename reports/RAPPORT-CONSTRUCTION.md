@@ -1,16 +1,39 @@
 # RAPPORT-CONSTRUCTION : steuernselbststaendige.de
 
-## État au 2026-11-26 (portage de la trame, commit 964ade6)
-- Trame 2026-11-25 portée (REPORT-SITES.md) : fichiers copiés ; fusions faites en gardant les ajouts du site (NumberField `help` ReactNode et `placeholder`, Toggle ✓, MiniSim `cta` et `data-verdict`, couleurs navy-700, en-tête noir et jaune, `LANG_TAGS` en → en-GB dans `localeDe`).
-- Menu par situation : Rechner, Gewerbesteuer, Vorauszahlung (ancres de l'accueil) + 4 rubriques (Ich fange an, Umsatzsteuer, Steuererklärung und Kosten, Versicherung).
-- Texte de fond de l'accueil et des pages replié sous l'outil (`<details data-fond>`), ouvert par une ancre.
+## État au 2026-11-26 (arrêt demandé par l'éditeur, commit 9ff90d9)
+**En pause** : la factory est corrigée à la source, les tours actuels sont faussés. Aucun tour 19 lancé, aucun serveur actif.
+
+Fait :
+- Trame 2026-11-25 portée (REPORT-SITES.md) : fichiers copiés, fusions qui gardent les ajouts du site (NumberField `help` ReactNode et `placeholder`, Toggle ✓, MiniSim `cta` et `data-verdict`, couleurs navy-700, en-tête noir et jaune, `LANG_TAGS` en → en-GB dans `localeDe`). Texte de fond replié sous l'outil (`<details data-fond>`), ouvert par une ancre.
+- Menu par situation (5 rubriques) : Rechner (Abgabenrechner, Gewerbesteuer, Vorauszahlung, ancres de l'accueil), Ich fange an, Umsatzsteuer, Steuern und Kosten, Versicherung. Avec 3 liens directs en plus, l'en-tête allemand débordait à 1440 px (check-contraste).
 - Abgabenrechner :
-  - Tätigkeit avec Handwerk, Hebamme/Physio, Lehrer/Coach ; la Rentenversicherung est cochée d'office pour eux (§ 2 Satz 1 Nr. 1, 2, 3, 8 SGB VI), Hebamme/Physio/Lehre sans Gewerbesteuer (§ 18 EStG) ;
-  - « Hauptkunde » corrigé en « rund fünf Sechstel » (§ 2 Satz 1 Nr. 9 SGB VI) ;
-  - Hebesatz : 10 grandes villes en un appui, et le lien vers la liste DIHK (Stand 01.07.2026, vérifiée sur la page DIHK le 2026-11-26) ;
-  - résultat sur une seule période (im Monat / im Jahr) ; Vorauszahlungen, Mehrkosten, notes repliées dans « Details ».
-- Contrôles sans navigateur : tous à 0, vitest 168 OK. Contrôles navigateur (`npm run check` complet) en attente du verrou Playwright, très encombré (dizaines d'agents en file).
-- Tour 18 : dossier `reports/test-naif-2026-11-26-tour18` ; script `scratchpad/tout18.sh` (check puis captures sous un seul verrou).
+  - Tätigkeit en 5 boutons visibles. Handwerk, Hebamme/Physiotherapie et Lehrer/Coach cochent d'office la Rentenversicherung (§ 2 Satz 1 Nr. 8, 3, 2, 1 SGB VI). Hebamme/Physio/Lehre sont sans Gewerbesteuer (§ 18 EStG).
+  - Aide « Beitrag » :
+    - Regelbeitrag ;
+    - demi-cotisation pendant l'année de création et les 3 années suivantes, sauf demande du plein tarif (§ 165 SGB VI) ;
+    - cotisation selon le revenu (einkommensgerecht) sur demande ;
+    - déclaration à la DRV dans les 3 mois (§ 190a SGB VI).
+  - Le « Hauptkunde » devient « rund fünf Sechstel ».
+  - TVA : Heilbehandlungen exonérées (§ 4 Nr. 14 UStG). Pour l'enseignement, mention du § 4 Nr. 21 UStG.
+  - Hebesatz : 10 grandes villes en un appui, plus le lien vers la liste DIHK (Stand 01.07.2026, vérifiée sur la page DIHK le 2026-11-26). Source `dihkHebesatz` ajoutée.
+  - Résultat sur une seule période (im Monat / im Jahr). Vorauszahlungen, Mehrkosten et notes sont repliées dans « Details ».
+- Tests : `tests/site-2026-11-26.test.ts` (menu, Rente d'office, une période).
+
+Contrôles :
+- 9fd0798 : `npm run check` complet → 0, sous le verrou.
+- 9ff90d9 (corrections du tour 18) : build OK, vitest 168 OK. Les contrôles navigateur n'ont pas tourné, car l'arrêt est arrivé pendant l'attente du verrou. À relancer : `~/Documents/GitHub/_trame/avec-verrou-playwright.sh npm run check`.
+
+Tour 18 (9fd0798, dossier `reports/test-naif-2026-11-26-tour18`) :
+- Sabine (physio) : 5/6/6 ;
+- Leon (électricien) : 7/7/6 ;
+- Gerhard (coach, PKV) : 6/6/6.
+
+Les corrections sont dans 9ff90d9 et n'ont pas été testées (voir synthese.md). Les rapports des testeurs ont été condensés au rangement.
+
+Reste :
+- `npm run check` sur 9ff90d9 ;
+- un tour sur la factory corrigée ;
+- revue juridique de § 4 Nr. 21 UStG (version JStG 2024) et de la reprise d'entreprise pour le § 19 UStG.
 
 ## Recommandation
 Le site est construit et propre : `npm run check` sort en 0. Le seuil du test naïf (toutes les notes ≥ 7) n'est **pas atteint** après 17 tours.
