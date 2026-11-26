@@ -13,8 +13,9 @@
 // 。！？ (chinois, japonais) sans espace.
 const FIN = /(?<=[.!?…])\s+(?=[\p{Lu}\p{N}«“"(¿¡])|(?<=[。！？])/u;
 // Points qui ne finissent pas une phrase : ordinal ou jour (« 1. April », « 3. Säule »), initiales
-// (« U.S. », « z. B. »), abréviations courantes.
-const ABREV = /(?:^|\s)(?:\d{1,2}|[\p{L}]|(?:[\p{L}]\.){1,3}[\p{L}]?|Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|Mt|Ft|vs|etc|approx|incl|ca|bzw|ggf|inkl|Nr|Abs|Art|art|Bd|av|env|cf|p|pp|No|no|n°|S|vgl|zB|Co|Inc|Ltd|Sra|Sto|Dott|Avv|Ing|sig)\.$/u;
+// (« U.S. », « z. B. »), abréviations courantes, et celles des citations de lois (« Cal. Fam. Code », « Fla. Stat. »,
+// « Tex. Fam. Code Ann. », « s. 29 », « Sec. 5 ») : testeurs naïfs du 2026-11-25 (restrainingorderbystate.com).
+const ABREV = /(?:^|\s)(?:\d{1,2}|[\p{L}]|(?:[\p{L}]\.){1,3}[\p{L}]?|Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|Mt|Ft|vs|etc|approx|incl|ca|bzw|ggf|inkl|Nr|Abs|Art|art|Bd|av|env|cf|p|pp|No|no|n°|S|vgl|zB|Co|Inc|Ltd|Sra|Sto|Dott|Avv|Ing|sig|Cal|Fam|Civ|Crim|Proc|Pen|Fla|Tex|Stat|Stats|Ann|Rev|Gen|Comp|Cons|Laws|Mich|Mass|Md|Va|Ga|Ky|Minn|Mont|Neb|Nev|Del|Conn|Haw|Ariz|Ark|Colo|Kan|La|Wis|Wyo|Tenn|Okla|Or|Pa|Vt|Ill|Ind|Ala|Miss|Wash|Ch|ch|chs|Sec|sec|ss|seq|subd|para|Reg|Regs|Ont|Qld|Vic|Cth)\.$/u;
 
 export function decouperPhrases(text: string): string[] {
   const brut = text.trim().split(FIN).filter(Boolean);

@@ -96,6 +96,7 @@
     { "id": "pv", "de": "Photovoltaikanlage", "en": "Solar panel system", "jahre": 20, "fundstelle": "AfA-Tabelle AV 3.1.6", "src": "afaAv" }
   ],
   "sources": {
+    "dihkHebesatz": { "url": "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/gewerbesteuer-hebesaetze", "label": { "de": "DIHK-Hebesatzumfrage 2026: Gewerbesteuer-Hebesätze der Gemeinden ab 20.000 Einwohnern (Stand 01.07.2026)", "en": "DIHK survey 2026: trade tax multipliers of municipalities over 20,000 inhabitants (as of 1 July 2026)" } },
     "estg32a": { "url": "https://www.gesetze-im-internet.de/estg/__32a.html", "label": { "de": "§ 32a EStG, Einkommensteuertarif (ab Veranlagungszeitraum 2026)", "en": "s. 32a Income Tax Act (EStG), income tax schedule from 2026" } },
     "estg10": { "url": "https://www.gesetze-im-internet.de/estg/__10.html", "label": { "de": "§ 10 EStG, Sonderausgaben (Vorsorgeaufwendungen)", "en": "s. 10 EStG, special expenses (insurance contributions)" } },
     "solzg3": { "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html", "label": { "de": "§ 3 SolZG, Freigrenze des Solidaritätszuschlags", "en": "s. 3 Solidarity Surcharge Act, exemption limit" } },

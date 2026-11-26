@@ -44,5 +44,9 @@ const cats = navCategories(lang);
       </div>
     ))}
   </section>
-  <div class="prose prose-slate mt-8 max-w-none"><Fragment set:html={body} /></div>
+  {/* Texte de fond replié sous l'outil (trame 2026-11-25) ; présent dans le HTML ; ouvert par une ancre (#gewerbesteuer). */}
+  <details data-fond class="group mt-8 rounded-xl border border-navy-200 bg-white px-4 py-3">
+    <summary class="cursor-pointer list-none text-base font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">{de ? 'Alles erklärt: Einkommensteuer, Gewerbesteuer, Vorauszahlung, Rente ›' : 'Everything explained: income tax, trade tax, prepayments, pension ›'}</summary>
+    <div class="prose prose-slate mt-4 max-w-none"><Fragment set:html={body} /></div>
+  </details>
 </PageLayout>

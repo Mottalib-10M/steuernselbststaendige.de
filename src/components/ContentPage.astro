@@ -60,8 +60,12 @@ const miniCta = cible === 'home' ? (lang === 'de' ? 'Alle Steuern und Abgaben be
         <p class="mb-8 text-sm text-navy-700">{lang === 'de' ? 'Herausgegeben von' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'de' ? ', unabhängig: kein Steuerberater, keine Behörde, keine Provision.' : ', independent: not a tax adviser, not an authority, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
       </>
     )}
-    <div class="prose prose-slate max-w-none">
+    {/* Texte de fond replié sous l'outil (trame 2026-11-25) ; présent dans le HTML. */}
+    <details data-fond class="group rounded-xl border border-navy-200 bg-white px-4 py-3">
+    <summary class="cursor-pointer list-none text-base font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">{lang === 'de' ? `Alles erklärt: ${x.nav} ›` : `Everything explained: ${x.nav} ›`}</summary>
+    <div class="prose prose-slate mt-4 max-w-none">
       {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={miniHref} cta={miniCta} idPrefix={`b${i}`} /></div>)}
     </div>
+    </details>
   </article>
 </PageLayout>
