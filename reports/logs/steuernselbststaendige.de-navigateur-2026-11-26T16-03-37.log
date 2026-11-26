@@ -1,0 +1,11 @@
+
+> steuernselbststaendige.de@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 42 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 42 page(s) du sitemap, 0 défaut(s)
+✗ /de/umsatzsteuer-id-beantragen/
+   - résultat introuvable : marquer le bloc du résultat avec data-resultat
+✗ /en/vat-id-number-germany/
+   - résultat introuvable : marquer le bloc du résultat avec data-resultat
+check-premier-ecran : 2 page(s) fautive(s) sur 38 page(s) à simulateur (42 pages lues)

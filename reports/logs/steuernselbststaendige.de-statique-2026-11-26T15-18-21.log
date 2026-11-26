@@ -1,0 +1,140 @@
+
+> steuernselbststaendige.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> steuernselbststaendige.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+15:18:23 [types] Generated 22ms
+15:18:23 [build] output: "static"
+15:18:23 [build] mode: "static"
+15:18:23 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de/dist/
+15:18:23 [build] Collecting build info...
+15:18:23 [build] ✓ Completed in 40ms.
+15:18:23 [build] Building static entrypoints...
+15:18:25 [vite] ✓ built in 1.75s
+15:18:26 [vite] ✓ built in 875ms
+15:18:26 [build] Rearranging server assets...
+
+ generating static routes 
+15:18:26   ├─ /404.html (+90ms) 
+15:18:26   ├─ /de/cookies/index.html (+12ms) 
+15:18:26   ├─ /de/datenschutz/index.html (+10ms) 
+15:18:26   ├─ /de/impressum/index.html (+12ms) 
+15:18:26   ├─ /de/kontakt/index.html (+25ms) 
+15:18:26   ├─ /de/methode/index.html (+9ms) 
+15:18:26   ├─ /de/redaktionsgrundsaetze/index.html (+5ms) 
+15:18:26   ├─ /de/ueber-uns/index.html (+6ms) 
+15:18:26   ├─ /de/widget/index.html (+6ms) 
+15:18:26   ├─ /de/afa-tabelle/index.html (+30ms) 
+15:18:26   ├─ /de/einnahmenueberschussrechnung/index.html (+7ms) 
+15:18:26   ├─ /de/kleinunternehmerregelung/index.html (+9ms) 
+15:18:26   ├─ /de/kuenstlersozialkasse/index.html (+9ms) 
+15:18:26   ├─ /de/geringwertige-wirtschaftsgueter/index.html (+9ms) 
+15:18:26   ├─ /de/rechnung-kleinunternehmer/index.html (+6ms) 
+15:18:26   ├─ /de/rentenversicherung-selbststaendige/index.html (+9ms) 
+15:18:26   ├─ /de/steuererklaerung-selbststaendige/index.html (+11ms) 
+15:18:26   ├─ /de/freiberufler-steuern/index.html (+11ms) 
+15:18:26   ├─ /de/investitionsabzugsbetrag/index.html (+13ms) 
+15:18:26   ├─ /de/scheinselbststaendigkeit/index.html (+11ms) 
+15:18:26   ├─ /de/umsatzsteuer-id-beantragen/index.html (+7ms) 
+15:18:26   ├─ /de/fahrtenbuch/index.html (+8ms) 
+15:18:27   ├─ /de/umsatzsteuervoranmeldung/index.html (+5ms) 
+15:18:27   ├─ /de/umsatzsteuererklaerung/index.html (+5ms) 
+15:18:27   ├─ /de/ist-versteuerung/index.html (+4ms) 
+15:18:27   ├─ /de/vorsteuerabzug/index.html (+4ms) 
+15:18:27   ├─ /de/reverse-charge/index.html (+4ms) 
+15:18:27   ├─ /de/index.html (+16ms) 
+15:18:27   ├─ /embed/abgabenrechner/index.html (+7ms) 
+15:18:27   ├─ /embed/tax-calculator/index.html (+5ms) 
+15:18:27   ├─ /en/about/index.html (+5ms) 
+15:18:27   ├─ /en/contact/index.html (+4ms) 
+15:18:27   ├─ /en/cookies/index.html (+4ms) 
+15:18:27   ├─ /en/editorial-policy/index.html (+2ms) 
+15:18:27   ├─ /en/legal-notice/index.html (+4ms) 
+15:18:27   ├─ /en/method/index.html (+5ms) 
+15:18:27   ├─ /en/privacy/index.html (+4ms) 
+15:18:27   ├─ /en/widget/index.html (+3ms) 
+15:18:27   ├─ /en/depreciation-table-germany/index.html (+5ms) 
+15:18:27   ├─ /en/cash-basis-accounts-euer/index.html (+4ms) 
+15:18:27   ├─ /en/small-business-vat-exemption/index.html (+4ms) 
+15:18:27   ├─ /en/artists-social-insurance-ksk/index.html (+3ms) 
+15:18:27   ├─ /en/low-value-assets-gwg/index.html (+4ms) 
+15:18:27   ├─ /en/small-business-invoice/index.html (+3ms) 
+15:18:27   ├─ /en/pension-insurance-self-employed/index.html (+3ms) 
+15:18:27   ├─ /en/tax-return-self-employed/index.html (+4ms) 
+15:18:27   ├─ /en/freelancer-taxes-germany/index.html (+25ms) 
+15:18:27   ├─ /en/investment-deduction-7g/index.html (+28ms) 
+15:18:27   ├─ /en/false-self-employment/index.html (+6ms) 
+15:18:27   ├─ /en/vat-id-number-germany/index.html (+14ms) 
+15:18:27   ├─ /en/company-car-logbook/index.html (+5ms) 
+15:18:27   ├─ /en/vat-advance-return/index.html (+5ms) 
+15:18:27   ├─ /en/annual-vat-return/index.html (+4ms) 
+15:18:27   ├─ /en/cash-accounting-vat/index.html (+7ms) 
+15:18:27   ├─ /en/input-vat-deduction/index.html (+5ms) 
+15:18:27   ├─ /en/reverse-charge-germany/index.html (+4ms) 
+15:18:27   ├─ /en/index.html (+11ms) 
+15:18:27   ├─ /index.html (+9ms) 
+15:18:27 ✓ Completed in 772ms.
+
+15:18:27 [build] ✓ Completed in 3.46s.
+15:18:27 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+15:18:27 [build] 58 page(s) built in 3.54s
+15:18:27 [build] Complete!
+typo-nbsp: 166 espace(s) rendue(s) insécable(s) dans 19 page(s)
+check-snippets : 42 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de
+
+
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  15:18:28
+   Duration  1.56s (transform 4.09s, setup 0ms, import 5.64s, tests 777ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 42 pages indexables, 0 à corriger
+
+. : 42 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 57 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 61 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 47 source(s), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /de/ : liste courte réglée d'avance (abgaben-k) dans « abgaben » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/kleinunternehmerregelung/ : liste courte réglée d'avance (m-ku-jahr) dans « ku » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/kuenstlersozialkasse/ : liste courte réglée d'avance (outil-ksk-jahr) dans « ksk » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/rentenversicherung-selbststaendige/ : liste courte réglée d'avance (outil-rv-jahr) dans « rv » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/umsatzsteuererklaerung/ : liste courte réglée d'avance (m-va-jahr) dans « va » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/vorsteuerabzug/ : liste courte réglée d'avance (m-vorsteuer-satz) dans « vorsteuer » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ : liste courte réglée d'avance (abgaben-k) dans « abgaben » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/annual-vat-return/ : liste courte réglée d'avance (m-va-jahr) dans « va » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/artists-social-insurance-ksk/ : liste courte réglée d'avance (outil-ksk-jahr) dans « ksk » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/input-vat-deduction/ : liste courte réglée d'avance (m-vorsteuer-satz) dans « vorsteuer » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pension-insurance-self-employed/ : liste courte réglée d'avance (outil-rv-jahr) dans « rv » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/small-business-vat-exemption/ : liste courte réglée d'avance (m-ku-jahr) dans « ku » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 38 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 42 pages, 42 avec hreflang, 0 à corriger
+. : 21 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (59 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 57 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : thuisbatterijsom.nl (build local) (28 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 2 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 313 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/38 page(s) où le terme-clé du titre manque {}
