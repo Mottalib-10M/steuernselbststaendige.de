@@ -1,0 +1,18 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /de/kleinunternehmerregelung/
+03 même page, replis ouverts (« 03-de-kleinunternehmerregelung-replis-… »)
+04 /de/rentenversicherung-selbststaendige/
+04 même page, replis ouverts (« 04-de-rentenversicherung-selbststaendige-replis-… »)
+05 /de/umsatzsteuer-id-beantragen/
+05 même page, replis ouverts (« 05-de-umsatzsteuer-id-beantragen-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+06 /de/ → /de/?g=48000&a=heil&h=400&k=gkv&kg=0&z=2.9&c=0&p=650&r=halb&rf=0&s=0&ki=0&j=2026 (gestes : taper=#abgaben-g=48000 · cliquer=[data-art=heil])
+06 même page, replis ouverts (« 06-de-g-48000-a-heil-h-400-k-gkv-kg-0-z-2-9-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /de/ → /de/?g=32000&a=handwerk&h=485&k=gkv&kg=0&z=2.9&c=0&p=650&r=halb&rf=0&s=0&ki=0&j=2026 (gestes : taper=#abgaben-g=32000 · cliquer=[data-art=handwerk] · taper=#abgaben-h=485)
+07 même page, replis ouverts (« 07-de-g-32000-a-handwerk-h-485-k-gkv-kg-0-z-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /de/ → /de/?g=22000&a=lehre&h=400&k=gkv&kg=0&z=2.9&c=0&p=650&r=halb&rf=0&s=0&ki=0&j=2026 (gestes : taper=#abgaben-g=22000 · cliquer=[data-art=lehre])
+08 même page, replis ouverts (« 08-de-g-22000-a-lehre-h-400-k-gkv-kg-0-z-2--replis-… »)

@@ -37,7 +37,22 @@
 - Tour 19 (9844fc9) : Martina (Hebamme) 8/7/7, Tim (électricien) 8/8/6, Wolfgang (formateur, PKV) 8/6/7 →
   8,0 / 7,0 / 6,7, non validé (Utilité). Reproche commun : Regelbeitrag plein alors que le texte annonce le demi-tarif.
   Corrections c0a9eaf (demi-cotisation par défaut avec montants, à mettre de côté selon les montants, TVA à part,
-  ESt 0 expliquée, PKV en clair, verdict KU/Ist visible, mini Rente aligné). Tour 20 lancé (chaîne complète).
+  ESt 0 expliquée, PKV en clair, verdict KU/Ist visible, mini Rente aligné).
+- Tour 20 (dfd660e ; 1er passage refusé par check-layout : libellé du demi-tarif trop long dans le mini Rente à
+  360 px, raccourci) : Sandra (kiné) 8/7/8, Kevin (coiffeur) 8/8/8, Brigitte (Nachhilfe) 8/7/7 → **8,0 / 7,3 / 7,7.
+  `check-test-naif.py` : 0 défaut → VALIDÉ.** Pas de tour 21.
+- Pistes (synthèse du tour 20) : kinés dans la liste de la page Rente, prix TTC d'un salon (TVA), « Nach Gewinn »
+  le moins cher sous la liste, Handwerkskammer/BG « nicht enthalten », « Nachhilfe » dans le bouton Lehrer.
+- Défauts de factory vus :
+  1. `_template/scripts/check-premier-ecran.mjs` l. 73 : la case « lire tout » du Clamp (input checkbox) est prise
+     pour le champ d'un simulateur ; une page dont le mini est remplacé par un lien `data-lien-outil` (règle
+     check-simulateurs) échoue alors (« résultat introuvable »). Contourné ici (`data-simulateur-secondaire`).
+  2. `check-simulateurs.py` admet un lien `data-lien-outil` avec `?champ=valeur`, mais MiniSim ne lit pas l'adresse :
+     le lien ne remplit rien. Contourné ici (MiniSim lit les champs présents dans l'adresse).
+  3. Une page sans mini devient « page de lecture » pour check-trame (date en haut exigée) : à dire dans la recette.
+  4. `check-puis-captures.sh` relance check:statique (≈ 45 min) à chaque passage ; ici, après un échec navigateur
+     seul, relance sous `avec-verrou-playwright.sh` (PW_VERROU_TENU) pour sauter le statique déjà vert.
+  5. Captures « -1 » d'un cas tapé ouvertes défilées (déjà noté par le pilote).
 
 ## État au 2026-11-26 (arrêt demandé par l'éditeur, commit 9ff90d9)
 **En pause** : la factory est corrigée à la source, les tours actuels sont faussés. Aucun tour 19 lancé, aucun serveur actif.
