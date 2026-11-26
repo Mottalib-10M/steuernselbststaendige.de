@@ -19,7 +19,6 @@ export default (l: L): MiniSpec => ({
     const grund = { ja: T(l, 'Beide Grenzen eingehalten', 'Both limits met'), nein_vorjahr: T(l, 'Vorjahresumsatz über der Grenze', 'Last year above the limit'), nein_laufend: T(l, 'Laufender Umsatz über der Grenze', 'This year above the limit'), nein_gruendung: T(l, 'Im Gründungsjahr über der Grenze', 'Above the limit in the start-up year') }[k.status];
     return {
       note: ja ? T(l, 'Nachteil: Die Umsatzsteuer auf Ihre Einkäufe bekommen Sie nicht zurück.', 'Downside: you cannot reclaim the VAT on your purchases.') : T(l, 'Heilberuf (Arzt, Hebamme, Physiotherapeut, Heilpraktiker)? Ihre Heilbehandlungen sind ohnehin umsatzsteuerfrei (§ 4 Nr. 14 UStG) und zählen für die Grenze nicht mit.', 'Healthcare profession (doctor, midwife, physiotherapist)? Medical treatments are VAT-exempt anyway (s. 4 no. 14 UStG) and do not count towards the limit.'),
-      verdict: true,
       head: [T(l, 'Kleinunternehmer', 'Small business'), ja ? T(l, 'Ja, ohne Umsatzsteuer', 'Yes, no VAT') : T(l, 'Nein, mit Umsatzsteuer', 'No, charge VAT')],
       rows: [
         [T(l, 'Begründung', 'Reason'), grund],

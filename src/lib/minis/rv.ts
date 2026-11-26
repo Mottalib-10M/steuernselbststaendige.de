@@ -7,10 +7,10 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Pflichtbeitrag zur Rentenversicherung', 'Compulsory pension contribution'),
   cta: T(l, 'Alle Abgaben im Detail', 'All charges in detail'),
-  exemple: (v) => T(l, `Beispiel: ${eur(v.gewinn, l)} Gewinn im Monat, einkommensgerechter Beitrag`, `Example: ${eur(v.gewinn, l)} profit a month, income-based contribution`),
+  exemple: (v) => T(l, `Beispiel: ${eur(v.gewinn, l)} Gewinn im Monat`, `Example: ${eur(v.gewinn, l)} profit a month`),
   inputs: [
     { id: 'gewinn', label: T(l, 'Gewinn im Monat', 'Profit per month'), def: Math.round(EX.gewinn / 12), unit: '€', max: 100000 },
-    { id: 'modus', label: T(l, 'Beitragsart', 'Contribution type'), def: 2, options: [{ value: '0', label: T(l, 'Regelbeitrag (ohne Nachweis)', 'Standard (no proof)') }, { value: '1', label: T(l, 'Halber Regelbeitrag (erste 3 Jahre)', 'Half standard (first 3 years)') }, { value: '2', label: T(l, 'Einkommensgerecht (mit Steuerbescheid)', 'Income-based (with tax notice)') }] },
+    { id: 'modus', label: T(l, 'Beitragsart', 'Contribution type'), def: 1, options: [{ value: '0', label: T(l, 'Regelbeitrag (ohne Nachweis)', 'Standard (no proof)') }, { value: '1', label: T(l, 'Halber Regelbeitrag (Gründungsjahr und 3 Jahre danach)', 'Half standard (start year and 3 years after)') }, { value: '2', label: T(l, 'Einkommensgerecht (mit Steuerbescheid)', 'Income-based (with tax notice)') }] },
     jahrFeld(l),
   ],
   run: (v) => {
