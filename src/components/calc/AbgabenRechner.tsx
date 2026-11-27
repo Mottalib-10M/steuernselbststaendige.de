@@ -9,9 +9,10 @@ import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
 import { Shell, Head, Rows, Note } from './kit';
 import { abgaben, vorauszahlung, J, type Kranken, type Rente } from '../../lib/engine';
+import type { AbgabenEingabe } from '../../lib/engine/abgaben';
 import { formatMoney, formatPercent } from '../../lib/format';
 import { readParams, updateURL, num, str } from '../../lib/url-state';
-import { P } from '../../lib/engine/params';
+import { P, type Jahr } from '../../lib/engine/params';
 
 type L = 'de' | 'en';
 const T = <A,>(l: L, de: A, en: A) => (l === 'en' ? en : de);
@@ -45,10 +46,10 @@ export default function AbgabenRechner({ lang = 'de', id = 'rechner' }: { lang?:
   const set = <K extends keyof typeof D>(k: K) => (v: (typeof D)[K]) => { setS((o) => ({ ...o, [k]: v })); setTouched((o) => ({ ...o, [k]: true })); };
   useEffect(() => { updateURL({ g: s.gewinn, a: s.art, h: s.hebesatz, k: s.kranken, kg: s.kg, z: s.zusatz, c: s.kinder, p: s.pkv, r: s.rente, rf: s.rvf, s: s.split, ki: s.kirche, j: s.jahr }); }, [s]);
 
-  const jahr = s.jahr === '2027' ? 2027 : 2026;
+  const jahr: Jahr = s.jahr === '2027' ? 2027 : 2026;
   // Tätigkeit → Steuer (Freier Beruf ohne Gewerbesteuer, § 18 EStG) und Rentenpflicht (§ 2 Satz 1 SGB VI).
   const frei = FREI.includes(s.art);
-  const eingabe = {
+  const eingabe: AbgabenEingabe = {
     gewinn: s.gewinn, jahr, taetigkeit: frei ? 'freiberuf' : 'gewerbe', hebesatz: s.hebesatz, splitting: s.split === '1',
     kirche: s.kirche === '8' ? 0.08 : s.kirche === '9' ? 0.09 : 0, kranken: (s.kranken === 'andere' ? 'pkv' : s.kranken) as Kranken, krankengeld: s.kg === '1', zusatz: s.zusatz / 100,
     kinder: s.kinder, pkvMonat: s.kranken === 'andere' ? 0 : s.pkv, rente: s.rente as Rente, rvFreiwilligMonat: s.rvf,
