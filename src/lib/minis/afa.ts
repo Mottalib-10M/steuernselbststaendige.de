@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
     { id: 'monat', label: T(l, 'Kaufmonat 2026', 'Month bought in 2026'), def: 4, options: moisOptions(l) },
     { id: 'methode', label: T(l, 'Methode', 'Method'), def: 1, options: [{ value: '0', label: T(l, 'Linear', 'Straight-line') }, { value: '1', label: T(l, 'Degressiv (wenn günstiger)', 'Declining balance (if better)') }], avance: true },
   ],
-  ensuite: { texte: T(l, 'Den Betrag jedes Jahr in der Anlage EÜR als Abschreibung ansetzen, bis die Nutzungsdauer abgelaufen ist (§ 7 EStG).', 'Enter the amount as depreciation in your cash-basis accounts (Anlage EÜR) every year until the useful life ends (s. 7 EStG).') },
+  ensuite: { texte: T(l, 'Den Betrag jedes Jahr in der Anlage EÜR als Abschreibung ansetzen, bis die Nutzungsdauer abgelaufen ist.', 'Enter the amount as depreciation in your cash-basis accounts (Anlage EÜR) every year until the useful life ends.') },
   run: (v) => {
     const a = P.afa_tabelle[v.art] ?? P.afa_tabelle[0];
     const iso = `2026-${String(v.monat).padStart(2, '0')}-01`;

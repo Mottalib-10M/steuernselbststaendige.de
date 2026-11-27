@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
     { id: 'honorar', label: T(l, 'Honorar im Monat', 'Fees per month'), def: 6000, unit: '€', max: 1000000 },
     { id: 'jahre', label: T(l, 'Dauer der Zusammenarbeit', 'Length of the engagement'), def: 3, unit: T(l, 'Jahre', 'years'), max: 30 },
   ],
-  ensuite: { texte: T(l, 'Status vorab klären: Statusfeststellung bei der Deutschen Rentenversicherung beantragen (§ 7a SGB IV).', 'Settle the status first: apply for a status ruling at the German pension insurance (s. 7a SGB IV).') },
+  ensuite: { texte: T(l, 'Status vorab klären: Statusfeststellung bei der Deutschen Rentenversicherung beantragen.', 'Settle the status first: apply for a status ruling at the German pension insurance.') },
   run: (v) => {
     const n = nachforderung(v.honorar, v.jahre);
     return {

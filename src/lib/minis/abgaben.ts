@@ -14,7 +14,7 @@ export default (l: L): MiniSpec => ({
     { id: 'hebesatz', label: T(l, 'Hebesatz der Gemeinde', 'Municipal trade tax multiplier'), def: EX.hebesatz, unit: '%', max: 1000, avance: true, showIf: (v) => v.art === 0, help: T(l, 'Steht auf der Website Ihrer Gemeinde; Großstädte meist 400 bis 490 %.', 'Published by your municipality; large cities mostly 400 to 490%.') },
     jahrFeld(l),
   ],
-  ensuite: { texte: T(l, 'Den Betrag für die Steuer monatlich zurücklegen: Einkommensteuer-Vorauszahlungen sind am 10. März, 10. Juni, 10. September und 10. Dezember fällig (§ 37 EStG).', 'Set the tax aside every month: income tax prepayments are due on 10 March, 10 June, 10 September and 10 December (s. 37 EStG).') },
+  ensuite: { texte: T(l, 'Den Betrag für die Steuer monatlich zurücklegen: Einkommensteuer-Vorauszahlungen sind am 10. März, 10. Juni, 10. September und 10. Dezember fällig.', 'Set the tax aside every month: income tax prepayments are due on 10 March, 10 June, 10 September and 10 December.') },
   run: (v) => {
     const a = abgaben({ gewinn: v.gewinn, taetigkeit: v.art === 1 ? 'freiberuf' : 'gewerbe', hebesatz: v.hebesatz, jahr: jahrVon(v) });
     return {

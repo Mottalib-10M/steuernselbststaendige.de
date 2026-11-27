@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
     { id: 'gewinn', label: T(l, 'Gewinn im Jahr', 'Profit per year'), def: EX.gewinn, unit: '€', max: 10000000 },
     { id: 'hebesatz', label: T(l, 'Hebesatz der Gemeinde', 'Municipal multiplier'), def: EX.hebesatz, unit: '%', max: 1000 },
   ],
-  ensuite: { texte: T(l, 'Ob Ihre Tätigkeit ein freier Beruf ist, prüft das Finanzamt nach § 18 EStG: Tätigkeit im Fragebogen zur steuerlichen Erfassung genau beschreiben.', 'The tax office decides under s. 18 EStG whether your work is a liberal profession: describe it precisely in the tax registration questionnaire.') },
+  ensuite: { texte: T(l, 'Ob Ihre Tätigkeit ein freier Beruf ist, prüft das Finanzamt: Tätigkeit im Fragebogen zur steuerlichen Erfassung genau beschreiben.', 'The tax office decides whether your work is a liberal profession: describe it precisely in the tax registration questionnaire.') },
   run: (v) => {
     const g = abgaben({ gewinn: v.gewinn, taetigkeit: 'gewerbe', hebesatz: v.hebesatz });
     const f = abgaben({ gewinn: v.gewinn, taetigkeit: 'freiberuf' });

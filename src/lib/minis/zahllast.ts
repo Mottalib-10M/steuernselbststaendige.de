@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
     { id: 'u7', label: T(l, 'Ihre Einnahmen ohne Umsatzsteuer, 7-%-Satz (Kz 86)', 'Your sales excluding VAT, 7% rate (box 86)'), def: 0, unit: '€', max: 100000000, help: T(l, 'Nur für ermäßigt besteuerte Leistungen, etwa Bücher oder Nutzungsrechte an Texten, Illustrationen oder Fotos (z. B. literarische Übersetzung). Handwerk, Redaktion und Fachtexte ohne Rechteeinräumung, Grafik- und Webdesign (Logos, Layouts), Beratung: meist 0.', 'Only for reduced-rate sales, such as books. Trades, copywriting, web design, consulting: 0.') },
     { id: 'vst', label: T(l, 'Umsatzsteuer auf Ihren Einkaufsrechnungen (Vorsteuer, Kz 66)', 'VAT on your purchase invoices (input VAT, box 66)'), def: 950, unit: '€', max: 100000000, decimals: 2 },
   ],
-  ensuite: { texte: T(l, 'Voranmeldung bis zum 10. Tag nach Ablauf des Zeitraums über ELSTER übermitteln; eine Zahllast ist am selben Tag fällig (§ 18 Abs. 1 UStG).', 'Send the return via ELSTER by the 10th day after the period ends; any VAT due is payable the same day (s. 18(1) UStG).') },
+  ensuite: { texte: T(l, 'Voranmeldung bis zum 10. Tag nach Ablauf des Zeitraums über ELSTER übermitteln; eine Zahllast ist am selben Tag fällig.', 'Send the return via ELSTER by the 10th day after the period ends; any VAT due is payable the same day.') },
   run: (v) => {
     const z = zahllast(v.u19, v.u7, v.vst);
     return {

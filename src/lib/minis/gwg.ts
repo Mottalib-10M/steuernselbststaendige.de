@@ -17,10 +17,10 @@ export default (l: L): MiniSpec => ({
     const g = gwg(v.netto, kosten, a.jahre, v.pool === 1 ? 'pool' : 'gwg');
     const weg = { sofort: T(l, 'Sofort absetzen', 'Deduct at once'), gwg: T(l, 'Sofort als GWG', 'At once as low-value asset'), pool: T(l, 'Sammelposten über 5 Jahre', 'Pool over 5 years'), afa: T(l, `Abschreiben über ${a.jahre} Jahre`, `Depreciate over ${a.jahre} years`) }[g.weg];
     const ensuite = {
-      sofort: T(l, 'Im Kaufjahr als Betriebsausgabe ansetzen; ein Verzeichnis ist nicht nötig (§ 6 Abs. 2 EStG).', 'Claim it as an expense in the year of purchase; no register is needed (s. 6(2) EStG).'),
-      gwg: T(l, 'Im Kaufjahr voll als Betriebsausgabe ansetzen und mit Tag der Anschaffung und Kosten in das laufende Verzeichnis aufnehmen (§ 6 Abs. 2 EStG).', 'Claim it in full in the year of purchase and list it with purchase date and cost in your running register (s. 6(2) EStG).'),
-      pool: T(l, 'Im Kaufjahr und in den vier Folgejahren je ein Fünftel ansetzen, auch wenn das Gut vorher ausscheidet (§ 6 Abs. 2a EStG).', 'Claim one fifth in the year of purchase and in each of the next four years, even if the item goes earlier (s. 6(2a) EStG).'),
-      afa: T(l, 'Jedes Jahr den Abschreibungsbetrag in der Anlage EÜR ansetzen, bis die Nutzungsdauer abgelaufen ist (§ 7 EStG).', 'Claim the depreciation in your Anlage EÜR every year until the useful life ends (s. 7 EStG).'),
+      sofort: T(l, 'Im Kaufjahr als Betriebsausgabe ansetzen; ein Verzeichnis ist nicht nötig.', 'Claim it as an expense in the year of purchase; no register is needed.'),
+      gwg: T(l, 'Im Kaufjahr voll als Betriebsausgabe ansetzen und mit Tag der Anschaffung und Kosten in das laufende Verzeichnis aufnehmen.', 'Claim it in full in the year of purchase and list it with purchase date and cost in your running register.'),
+      pool: T(l, 'Im Kaufjahr und in den vier Folgejahren je ein Fünftel ansetzen, auch wenn das Gut vorher ausscheidet.', 'Claim one fifth in the year of purchase and in each of the next four years, even if the item goes earlier.'),
+      afa: T(l, 'Jedes Jahr den Abschreibungsbetrag in der Anlage EÜR ansetzen, bis die Nutzungsdauer abgelaufen ist.', 'Claim the depreciation in your Anlage EÜR every year until the useful life ends.'),
     }[g.weg];
     return {
       verdict: true,

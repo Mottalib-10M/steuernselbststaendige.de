@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
     { id: 'satz', label: T(l, 'Steuersatz auf der Rechnung', 'VAT rate on the invoice'), def: 19, options: [{ value: '19', label: pct(J(2026).ust.regel, l, 0) }, { value: '7', label: pct(J(2026).ust.ermaessigt, l, 0) }] },
     { id: 'anteil', label: T(l, 'Betrieblicher Anteil', 'Business share'), def: 100, unit: '%', max: 100, avance: true },
   ],
-  ensuite: { texte: T(l, 'Die Vorsteuer in der Voranmeldung für den Zeitraum abziehen, in dem Leistung und Rechnung vorliegen (§ 15 UStG).', 'Deduct the input VAT in the return for the period in which you have both the supply and the invoice (s. 15 UStG).') },
+  ensuite: { texte: T(l, 'Die Vorsteuer in der Voranmeldung für den Zeitraum abziehen, in dem Leistung und Rechnung vorliegen.', 'Deduct the input VAT in the return for the period in which you have both the supply and the invoice.') },
   run: (v) => {
     const satz = v.satz === 7 ? J(2026).ust.ermaessigt : J(2026).ust.regel;
     const vst = steuerAusBrutto(v.brutto, satz) * v.anteil / 100;
