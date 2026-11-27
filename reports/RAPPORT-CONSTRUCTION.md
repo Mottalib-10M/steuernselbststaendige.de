@@ -23,6 +23,13 @@
   salon (Gewinn ohne Umsatzsteuer) ; cotisation RV la moins chère dite sous la liste ; IHK/HWK/BG « nicht eingerechnet ».
   Non traités faute de source officielle lue : « Nachhilfe » (§ 4 Nr. 21 UStG), cours de préparation à l'accouchement
   (UStAE 4.14).
+- check-puis-captures (85bc1f7, port auto, sous verrou après 45 min d'attente) : rc 0, 79 images, 3 lots, 0 erreur JS.
+  1er passage refusé par check-motcle de la trame (chapeau « Rentenversicherung Selbstständige: … ») : chapeau réécrit.
+- Tour 21 (85bc1f7) : Anja (kiné) 8/8/9, Dennis (coiffeur) 8/8/7, Renate (Nachhilfe) 8/7/7 → **8,0 / 7,7 / 7,7,
+  `check-test-naif.py` : 0 défaut → VALIDÉ.** Arrêt après le tour (aucune correction). D6 (libellé du repli) non porté :
+  captures déjà en file au moment de l'annonce.
+- Piste n° 1 : la phrase « Für Ihren Gewinn ist … günstiger » compare Regel et Nach Gewinn seulement ; 2 testeurs l'ont
+  lue comme « pas pour moi » alors que « Nach Gewinn » (341 €) est moins cher que le demi-tarif pour 22 000 €.
 
 ## 2026-11-26 (suite) : factory corrigée portée (BRIEF-PORTAGE-26), tour 19
 - Fusion trois voies (base banc-A c78775f, `git merge-file`) : copiés libelles-trame, mini-etat, mini-types,
