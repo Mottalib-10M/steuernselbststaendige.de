@@ -1,5 +1,29 @@
 # RAPPORT-CONSTRUCTION : steuernselbststaendige.de
 
+## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5), tour 21
+- Fusion trois voies en une passe, base = `_trame` au commit d706803 (le site en était une copie exacte, sauf format,
+  mini-specs, MiniSim, kit, NumberField), trame = `_trame` HEAD d176c91. Fichiers ajoutés : Exemple.astro,
+  exemple-page.ts, tests 26c/27/27b/27c/27d, scripts check-charte, check-reste-autre-site, onglet-neuf. MiniSim : version
+  trame + `cta` du site + gris navy-700 ; **lecture d'adresse du site retirée** (ETAT-C). mini-specs : registre du site
+  + `KINDS` + cache. NumberField : `placeholder` du site + `margeUnite`. PageLayout : `hero` ajouté (navy-700 gardé).
+- ContentPage : `dateEnHaut` et `data-simulateur-secondaire` retirés (page USt-ID à lien d'outil, ETAT-C).
+- package.json : typescript, `tsc --noEmit`, check-charte, check-reste-autre-site, relever-statique. tsc a trouvé 4
+  fautes de type (AbgabenRechner `jahr`/`eingabe`, astro.config `lastmod`) : corrigées.
+- Specs : réponse en gros (gwg, ist, kfz, ku, rechnung, status, va), étape suivante pour les 19 specs (par issue quand
+  la réponse change), `gwg.pool` décisif, barème dans `details` (afa, kfz, status), `rv.gewinn` dans params.exemple.
+  Étapes tirées des sources du site (§ 37 EStG, § 7/7g EStG, § 6 Abs. 2/2a EStG, § 15/18/20/13b UStG, § 18 Abs. 4a UStG,
+  § 33/34a UStDV, § 7a SGB IV, § 152 AO, ELSTER) ; check-simulateurs refuse une citation de loi dans le résultat : les
+  « (§ …) » ont été retirés du texte affiché.
+- Test 27 l. 84 : assouplissement de schuldnerrechner.de (étape donnée par la réponse), commenté.
+- Aucun `<Exemple>` posé : aucune page n'a de texte d'exemple chiffré sous l'outil (les exemples sont dans le texte de
+  fond, déjà replié). Aucune clé `remember` dans le site (D4 sans objet).
+- Pistes du tour 20 traitées : kinés dans la page Rente et le mini rv (§ 2 Satz 1 Nr. 2 SGB VI lu ; page DRV
+  « Selbstständige » lue le 2026-11-27 : « Krankenschwestern, Ergotherapeuten und Physiotherapeuten », « überwiegend auf
+  ärztliche Anordnung ») ; § 190a SGB VI lu (Nr. 1 à 3 et 9 : 3 mois ; Nr. 8 Handwerk : autre meldung) ; prix TTC d'un
+  salon (Gewinn ohne Umsatzsteuer) ; cotisation RV la moins chère dite sous la liste ; IHK/HWK/BG « nicht eingerechnet ».
+  Non traités faute de source officielle lue : « Nachhilfe » (§ 4 Nr. 21 UStG), cours de préparation à l'accouchement
+  (UStAE 4.14).
+
 ## 2026-11-26 (suite) : factory corrigée portée (BRIEF-PORTAGE-26), tour 19
 - Fusion trois voies (base banc-A c78775f, `git merge-file`) : copiés libelles-trame, mini-etat, mini-types,
   MiniSimAutonome, MentionExemple, Clamp, LegalIdentity, Fond, tests 11-25/11-26/testeurs-naifs, check-trame,

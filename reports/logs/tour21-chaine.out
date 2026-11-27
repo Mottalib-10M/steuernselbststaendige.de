@@ -1,0 +1,22 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de/reports/logs/steuernselbststaendige.de-statique-2026-11-27T16-25-08.log
+. : 21 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (59 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 57 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : calculobeca.com (20 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 2 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 1/38 page(s) où le terme-clé du titre manque {'chapeau qui commence par « mot-clé : » (écrire le terme dans une phrase)': 1}
+  /de/rentenversicherung-selbststaendige/       « Rentenversicherung Selbstständige » absent de : chapeau qui commence par « mot-clé : » (écrire le terme dans une phrase)
+      1er § : Rentenversicherung Selbstständige: Die Pflicht ist die Ausnahme, aber keine Seltenheit. Le
+check:statique en échec : pas de captures
