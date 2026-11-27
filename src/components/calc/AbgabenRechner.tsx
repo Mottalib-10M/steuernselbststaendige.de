@@ -8,7 +8,7 @@ import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
 import { Shell, Head, Rows, Note } from './kit';
-import { abgaben, vorauszahlung, J, type Kranken, type Rente } from '../../lib/engine';
+import { abgaben, vorauszahlung, rvPflicht, J, type Kranken, type Rente, type RvModus } from '../../lib/engine';
 import type { AbgabenEingabe } from '../../lib/engine/abgaben';
 import { formatMoney, formatPercent } from '../../lib/format';
 import { readParams, updateURL, num, str } from '../../lib/url-state';
@@ -27,6 +27,26 @@ const TAETIGKEITEN: Array<[string, string, string]> = [
   ['heil', 'Hebamme, Physiotherapie', 'Midwife, physiotherapy'],
   ['lehre', 'Lehrer, Dozent, Trainer, Coach (Kurse, Seminare)', 'Teacher, lecturer, trainer, coach (courses, seminars)'],
 ];
+/**
+ * Tour 22 : compare les trois tarifs du choix « Beitrag » (§ 165 Abs. 1 SGB VI lu le 27/11 : Satz 2 = halber Regelbeitrag
+ * bis zum Ablauf von drei Kalenderjahren nach dem Jahr der Aufnahme ; Satz 1 Nr. 1 + Satz 3 = Arbeitseinkommen nach dem
+ * letzten Einkommensteuerbescheid). Si « Nach Gewinn » est sous le demi-tarif, rien de lu ne dit qu'un fondateur peut le
+ * prendre à la place : renvoi à la DRV. Vide si le Gewinn rend versicherungsfrei.
+ */
+export function rvGuenstigsterText(gewinn: number, jahr: Jahr, l: L): string {
+  const m = (modus: RvModus) => rvPflicht(gewinn / 12, modus, jahr);
+  if (m('regel').frei) return '';
+  const e = (x: number) => formatMoney(x, 0, l);
+  const H = e(m('halb').beitrag), R = e(m('regel').beitrag), E = e(m('einkommen').beitrag);
+  if (m('einkommen').beitrag < m('halb').beitrag) return T(l,
+    `Am günstigsten für Ihren Gewinn: „Nach Gewinn“ mit ${E} im Monat, nur mit Steuerbescheid. Im Gründungsjahr und 3 Jahre danach gilt sonst der halbe Regelbeitrag (${H}); ob „Nach Gewinn“ schon dann geht, sagt Ihnen die Deutsche Rentenversicherung.`,
+    `Cheapest for your profit: income-based, ${E} a month, only with a tax assessment. In the start year and the 3 years after, the half rate (${H}) applies otherwise; ask the pension fund whether income-based is possible then.`);
+  const danach = m('einkommen').beitrag < m('regel').beitrag
+    ? T(l, `„Nach Gewinn“ mit ${E} (mit Steuerbescheid), weniger als der Regelbeitrag (${R})`, `income-based, ${E} (with a tax assessment), less than the standard rate (${R})`)
+    : T(l, `der Regelbeitrag mit ${R} (ohne Nachweis); „Nach Gewinn“ wäre ${E}`, `the standard rate, ${R} (no proof needed); income-based would be ${E}`);
+  return T(l, `Am günstigsten für Ihren Gewinn: der halbe Regelbeitrag mit ${H} im Monat, im Gründungsjahr und 3 Jahre danach. Danach: ${danach}.`,
+    `Cheapest for your profit: the half rate, ${H} a month, in the start year and the 3 years after. After that: ${danach}.`);
+}
 /** Hebesätze der zehn größten Städte, Stand 01.07.2026 (DIHK-Hebesatzumfrage 2026, gelesen am 26.11.2026). */
 const HEBESATZ: Array<[string, number]> = [['Berlin', 410], ['Hamburg', 470], ['München', 490], ['Köln', 475], ['Frankfurt', 460], ['Stuttgart', 430], ['Düsseldorf', 440], ['Leipzig', 460], ['Dortmund', 485], ['Essen', 479]];
 // Un seul personnage d'exemple (params.exemple) ; Tätigkeit vide : aucun bouton coché d'avance, calcul « Gewerbe » en attendant.
@@ -85,7 +105,9 @@ export default function AbgabenRechner({ lang = 'de', id = 'rechner' }: { lang?:
       {s.kranken !== 'ksk' && <Toggle id={`${id}-rp`} label={T(l, 'Pflicht in der Rentenversicherung?', 'Compulsory pension insurance?')} value={['keine', 'freiwillig'].includes(s.rente) ? '0' : '1'} onChange={(v) => set('rente')(v === '1' ? 'halb' : 'keine')} options={[opt('1', 'Ja', 'Yes'), opt('0', 'Nein', 'No')]} />}
       {s.kranken !== 'ksk' && !RV_PFLICHT.includes(s.art) && <p className="-mt-2 text-xs text-navy-700">{T(l, 'Ja, wenn Sie ohne eigene Angestellte auf Dauer fast nur für einen Kunden arbeiten (rund fünf Sechstel Ihrer Einnahmen). Künstler und Publizisten: bei der Krankenversicherung „Künstlersozialkasse“ wählen.', 'Yes too if, without staff, you work almost only for one client (about five sixths of your income). Artists and journalists: choose “KSK” for health insurance.')}</p>}
       {s.kranken !== 'ksk' && !['keine', 'freiwillig'].includes(s.rente) && <SelectField id={`${id}-r`} label={T(l, 'Beitrag', 'Contribution')} value={s.rente} onChange={set('rente')} options={[opt('halb', `Halber Regelbeitrag: ${e(rvMonat('halb'))} (Gründungsjahr und 3 Jahre danach)`, `Half: ${e(rvMonat('halb'))} (start year and 3 years after)`), opt('regel', `Regelbeitrag: ${e(rvMonat('regel'))} (danach)`, `Standard: ${e(rvMonat('regel'))} (after that)`), opt('einkommen', `Nach Gewinn: ${e(rvMonat('einkommen'))} (auf Antrag, mit Steuerbescheid)`, `Income-based: ${e(rvMonat('einkommen'))} (on request, with tax assessment)`)]} />}
-      {s.kranken !== 'ksk' && !['keine', 'freiwillig'].includes(s.rente) && <p className="-mt-2 text-xs text-navy-700">{T(l, `Länger selbstständig? Für Ihren Gewinn ist ${rvMonat('einkommen') < rvMonat('regel') ? '„Nach Gewinn“' : 'der Regelbeitrag'} günstiger. Melden Sie sich innerhalb von drei Monaten nach dem Start bei der Deutschen Rentenversicherung.`, `Self-employed for longer? For your profit, ${rvMonat('einkommen') < rvMonat('regel') ? 'income-based' : 'the standard contribution'} is cheaper. Register with the pension fund within three months of starting.`)}</p>}
+      {s.kranken !== 'ksk' && !['keine', 'freiwillig'].includes(s.rente) && rvGuenstigsterText(s.gewinn, jahr, l) && <p data-rv-guenstigster className="-mt-2 text-sm text-navy-900">{rvGuenstigsterText(s.gewinn, jahr, l)}</p>}
+      {/* Meldung lisible (tour 21) ; Handwerker : gemeldet von der Handwerkskammer (DRV « Selbstständige », lu le 27/11). */}
+      {s.kranken !== 'ksk' && !['keine', 'freiwillig'].includes(s.rente) && <p data-rv-meldung className="text-sm font-medium text-navy-900">{s.art === 'handwerk' ? T(l, 'Anmeldung: Ihre Handwerkskammer meldet Sie bei der Deutschen Rentenversicherung.', 'Registration: your chamber of crafts reports you to the pension fund.') : T(l, 'Anmeldung: Melden Sie sich innerhalb von drei Monaten nach dem Start bei der Deutschen Rentenversicherung.', 'Registration: register with the pension fund within three months of starting.')}</p>}
       {s.kranken !== 'ksk' && s.rente === 'keine' && RV_PFLICHT.includes(s.art) && <p data-alerte role="note" className="mt-3 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{T(l, `Ohne Rente gerechnet, obwohl sie für Ihre Tätigkeit meist Pflicht ist (etwa ${e(rvPflicht / 12)} im Monat).`, `Calculated without pension, although it is usually compulsory for your activity (about ${e(rvPflicht / 12)} a month).`)} <a href={l === 'de' ? '/de/rentenversicherung-selbststaendige/' : '/en/pension-insurance-self-employed/'} className="underline">{T(l, 'Pflicht prüfen', 'Check')}</a></p>}
       {s.kranken !== 'ksk' && s.rente === 'freiwillig' && <NumberField id={`${id}-rf`} label={T(l, 'Freiwilliger Beitrag im Monat', 'Voluntary contribution per month')} value={s.rvf} onChange={set('rvf')} unit="€" max={3000} />}
       {!frei && <NumberField id={`${id}-h`} label={T(l, 'Gewerbe und Handwerk: Gewerbesteuer-Satz Ihrer Stadt (Hebesatz)', 'Trade and crafts: your town’s trade tax multiplier (Hebesatz)')} value={s.hebesatz} onChange={set('hebesatz')} unit="%" max={1000} help={<>{T(l, 'Antippen für Ihre Stadt: ', 'Tap your city: ')}{HEBESATZ.map(([stadt, h], n) => <span key={stadt}>{n > 0 && ' · '}<button type="button" data-hebesatz className="underline" onClick={() => set('hebesatz')(h)}>{stadt} {h}</button></span>)}. {T(l, 'Andere Städte: ', 'Other towns: ')}<a href="https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/gewerbesteuer-hebesaetze" rel="nofollow noopener" target="_blank" className="underline">{T(l, 'Liste aller Städte ab 20.000 Einwohnern (DIHK, Stand 1. Juli 2026)', 'list of all towns over 20,000 people (DIHK, 1 July 2026)')}</a>{T(l, ', oder Ihr Gewerbesteuerbescheid.', ', or your trade tax notice.')}</>} />}

@@ -25,6 +25,7 @@ export default (l: L): MiniSpec => ({
     return {
       verdict: true,
       reponse: T(l, `Risiko: ${stufe}`, `Risk: ${stufe}`),
+      ton: s.stufe === 'gering' && !beide ? undefined : 'attention', // pas de « Ja »/« Nein » au-dessus d'un niveau de risque
       head: [T(l, 'Antworten, die für eine Anstellung sprechen', 'Answers pointing to employment'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)],
       rows: [],
       details: [[T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5; Hoch auch, wenn Weisungen und Eingliederung beide Ja', 'Low up to 2, medium 3 to 4, high from 5; also high if direction and integration are both yes')]],

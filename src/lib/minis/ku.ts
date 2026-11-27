@@ -20,6 +20,7 @@ export default (l: L): MiniSpec => ({
     return {
       note: ja ? T(l, 'Nachteil: Die Umsatzsteuer auf Ihre Einkäufe bekommen Sie nicht zurück.', 'Downside: you cannot reclaim the VAT on your purchases.') : T(l, 'Heilberuf (Arzt, Hebamme, Physiotherapeut, Heilpraktiker)? Ihre Heilbehandlungen sind ohnehin umsatzsteuerfrei (§ 4 Nr. 14 UStG) und zählen für die Grenze nicht mit.', 'Healthcare profession (doctor, midwife, physiotherapist)? Medical treatments are VAT-exempt anyway (s. 4 no. 14 UStG) and do not count towards the limit.'),
       reponse: ja ? T(l, 'Kleinunternehmer: ja, ohne Umsatzsteuer', 'Small business: yes, no VAT') : T(l, 'Kleinunternehmer: nein, mit Umsatzsteuer', 'Small business: no, charge VAT'),
+      ton: ja ? 'favorable' : 'defavorable',
       head: [T(l, 'Begründung', 'Reason'), grund],
       ensuite: { texte: ja ? T(l, 'Auf jede Rechnung den Hinweis auf die Steuerbefreiung schreiben und keine Umsatzsteuer ausweisen.', 'Put the exemption note on every invoice and show no VAT.') : T(l, 'Umsatzsteuer auf Ihre Rechnungen aufschlagen und Voranmeldungen über ELSTER abgeben.', 'Add VAT to your invoices and file VAT returns via ELSTER.') },
       rows: [
