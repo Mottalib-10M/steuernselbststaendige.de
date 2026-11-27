@@ -16,14 +16,15 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v) => {
     const k = kfz({ listenpreis: v.listenpreis, antrieb: (['verbrenner', 'elektro', 'hybrid'] as const)[v.antrieb] ?? 'verbrenner', gesamtkosten: v.kosten, kmGesamt: v.km, kmPrivat: v.privat, kmWeg: v.weg, arbeitstage: v.tage });
+    const fb = k.besser === 'fahrtenbuch';
+    const einProzent = k.pauschalErlaubt ? eur(k.einProzentGesamt, l) : T(l, 'Nicht zulässig', 'Not allowed');
     return {
       verdict: true,
-      head: [T(l, 'Günstiger', 'Cheaper'), k.besser === 'fahrtenbuch' ? T(l, 'Fahrtenbuch', 'Logbook') : T(l, '1-%-Regel', '1% rule')],
-      rows: [
-        [T(l, 'Privatanteil mit 1-%-Regel', 'Private share, 1% rule'), k.pauschalErlaubt ? eur(k.einProzentGesamt, l) : T(l, 'Nicht zulässig', 'Not allowed')],
-        [T(l, 'Privatanteil mit Fahrtenbuch', 'Private share, logbook'), eur(k.fahrtenbuchPrivat, l)],
-        ...(k.satz !== 0.01 ? [[T(l, 'Satz für E-Auto/Hybrid statt 1 %', 'Rate for electric/hybrid instead of 1%'), pct(k.satz, l, 2)] as [string, string]] : []),
-      ],
+      reponse: fb ? T(l, 'Fahrtenbuch günstiger', 'Logbook is cheaper') : T(l, '1-%-Regel günstiger', '1% rule is cheaper'),
+      head: fb ? [T(l, 'Privatanteil mit Fahrtenbuch', 'Private share, logbook'), eur(k.fahrtenbuchPrivat, l)] : [T(l, 'Privatanteil mit 1-%-Regel', 'Private share, 1% rule'), einProzent],
+      rows: [fb ? [T(l, 'Privatanteil mit 1-%-Regel', 'Private share, 1% rule'), einProzent] : [T(l, 'Privatanteil mit Fahrtenbuch', 'Private share, logbook'), eur(k.fahrtenbuchPrivat, l)]],
+      details: k.satz !== 0.01 ? [[T(l, 'Satz für E-Auto/Hybrid statt 1 %', 'Rate for electric/hybrid instead of 1%'), pct(k.satz, l, 2)]] : undefined,
+      ensuite: { texte: fb ? T(l, 'Fahrtenbuch ab dem 1. Januar zeitnah und lückenlos führen; ein nachträglich erstelltes erkennt das Finanzamt nicht an.', 'Keep the logbook from 1 January, promptly and without gaps; the tax office rejects one written up afterwards.') : T(l, 'Kein Fahrtenbuch nötig: den Privatanteil jeden Monat als Entnahme buchen (§ 6 Abs. 1 Nr. 4 EStG).', 'No logbook needed: book the private share each month as a withdrawal (s. 6(1) no. 4 EStG).') },
       alert: k.pauschalErlaubt ? undefined : T(l, 'Betrieblich nicht über die Hälfte: 1-%-Regel nicht erlaubt, Privatanteil nach Kosten.', 'Business use not above half: flat rate not allowed, private share at cost.'),
       note: k.gedeckelt ? T(l, '1-%-Regel auf die tatsächlichen Kosten gedeckelt.', 'Flat rate capped at actual costs.') : T(l, 'Privatanteil = Betrag, um den Ihr Gewinn steigt.', 'Private share = amount added to your profit.'),
     };

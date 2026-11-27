@@ -10,6 +10,7 @@ export default (l: L): MiniSpec => ({
     { id: 'vz', label: T(l, 'Davon schon vorausgezahlt', 'Of which already prepaid'), def: 6000, unit: '€', max: 100000000 },
     { id: 'monate', label: T(l, 'Angefangene Monate Verspätung', 'Months late (started)'), def: 3, max: 120 },
   ],
+  ensuite: { texte: T(l, 'Erklärung so bald wie möglich über Mein ELSTER abgeben: Der Zuschlag wächst mit jedem angefangenen Monat (§ 152 AO).', 'File the return via Mein ELSTER as soon as you can: the surcharge grows with every month started (s. 152 AO).') },
   run: (v) => {
     const z = verspaetungszuschlag(v.steuer, v.vz, v.monate);
     return {

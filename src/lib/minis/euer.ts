@@ -11,6 +11,7 @@ export default (l: L): MiniSpec => ({
     { id: 'afa', label: T(l, 'Abschreibungen (AfA)', 'Depreciation'), def: 1200, unit: '€', max: 1000000, avance: true },
     { id: 'privat', label: T(l, 'Privatanteile (Auto, Telefon …)', 'Private-use add-backs (car, phone …)'), def: 900, unit: '€', max: 1000000, avance: true },
   ],
+  ensuite: { texte: T(l, 'Den Gewinn mit der Anlage EÜR und der Einkommensteuererklärung elektronisch über Mein ELSTER übermitteln.', 'Send the profit with the Anlage EÜR and your income tax return electronically via Mein ELSTER.') },
   run: (v) => {
     const g = euer({ einnahmen: v.einnahmen, ausgaben: v.ausgaben, afa: v.afa, privatanteile: v.privat });
     return {

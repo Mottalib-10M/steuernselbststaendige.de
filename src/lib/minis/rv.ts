@@ -13,6 +13,7 @@ export default (l: L): MiniSpec => ({
     { id: 'modus', label: T(l, 'Beitragsart', 'Contribution type'), def: 1, options: [{ value: '0', label: T(l, 'Regelbeitrag (ohne Nachweis)', 'Standard (no proof)') }, { value: '1', label: T(l, 'Halber Regelbeitrag (für Gründer)', 'Half standard (founders)') }, { value: '2', label: T(l, 'Einkommensgerecht (mit Steuerbescheid)', 'Income-based (with tax notice)') }] },
     jahrFeld(l),
   ],
+  ensuite: { texte: T(l, 'Lehrer, Pflegepersonen, Hebammen und Selbstständige mit im Wesentlichen einem Auftraggeber melden sich innerhalb von drei Monaten nach dem Start bei der Deutschen Rentenversicherung (§ 190a SGB VI); Handwerker melden dort ihre Eintragungsvoraussetzungen, falls die Handwerksrolle sie noch nicht enthält.', 'Teachers, carers, midwives and people with essentially one client register with the German pension insurance within three months of starting (s. 190a SGB VI); craftspeople report their registration requirements there unless the trades register already shows them.') },
   run: (v) => {
     const j = jahrVon(v); const modus = (['regel', 'halb', 'einkommen'] as const)[v.modus] ?? 'einkommen';
     const r = rvPflicht(v.gewinn, modus, j); const e = rvEckwerte(j);
@@ -23,7 +24,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Regelbeitrag zum Vergleich', 'Standard contribution for comparison'), eur(e.regel, l, 2)],
         [T(l, 'Höchstbeitrag', 'Maximum'), eur(e.hoechst, l, 2)],
       ],
-      note: r.frei ? T(l, 'Gewinn bis zur Geringfügigkeitsgrenze: keine Beitragspflicht.', 'Profit up to the marginal-earnings limit: no contribution due.') : T(l, 'Nur für pflichtversicherte Selbstständige (Lehrer, Pflege, Hebammen, Handwerker in der Handwerksrolle, ein Auftraggeber …).', 'Only for self-employed people with compulsory cover (teachers, carers, midwives, registered craftspeople, one main client …).'),
+      note: r.frei ? T(l, 'Gewinn bis zur Geringfügigkeitsgrenze: keine Beitragspflicht.', 'Profit up to the marginal-earnings limit: no contribution due.') : T(l, 'Nur für pflichtversicherte Selbstständige (Lehrer, Pflegepersonen wie Physiotherapeuten auf ärztliche Verordnung, Hebammen, Handwerker in der Handwerksrolle, ein Auftraggeber …).', 'Only for self-employed people with compulsory cover (teachers, carers such as physiotherapists working on prescription, midwives, registered craftspeople, one main client …).'),
     };
   },
 });

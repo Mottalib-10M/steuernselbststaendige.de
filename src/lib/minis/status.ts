@@ -24,10 +24,13 @@ export default (l: L): MiniSpec => ({
     const stufe = beide && s.stufe !== 'hoch' ? T(l, 'Hoch', 'High') : { gering: T(l, 'Gering', 'Low'), mittel: T(l, 'Mittel', 'Medium'), hoch: T(l, 'Hoch', 'High') }[s.stufe];
     return {
       verdict: true,
-      head: [T(l, 'Risiko', 'Risk'), stufe],
-      rows: [[T(l, 'Antworten, die für eine Anstellung sprechen', 'Answers pointing to employment'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)], [T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5; Hoch auch, wenn Weisungen und Eingliederung beide Ja', 'Low up to 2, medium 3 to 4, high from 5; also high if direction and integration are both yes')]],
+      reponse: T(l, `Risiko: ${stufe}`, `Risk: ${stufe}`),
+      head: [T(l, 'Antworten, die für eine Anstellung sprechen', 'Answers pointing to employment'), T(l, `${s.zahl} von ${STATUS_KRITERIEN.length}`, `${s.zahl} of ${STATUS_KRITERIEN.length}`)],
+      rows: [],
+      details: [[T(l, 'Skala', 'Scale'), T(l, 'Gering bis 2, Mittel 3 bis 4, Hoch ab 5; Hoch auch, wenn Weisungen und Eingliederung beide Ja', 'Low up to 2, medium 3 to 4, high from 5; also high if direction and integration are both yes')]],
+      ensuite: { texte: s.stufe === 'gering' && !beide ? T(l, 'Nichts zu beantragen. Sicherheit gibt nur die Statusfeststellung der Deutschen Rentenversicherung (§ 7a SGB IV).', 'Nothing to apply for. Only a status ruling by the German pension insurance gives certainty (s. 7a SGB IV).') : stufe === T(l, 'Hoch', 'High') ? T(l, 'Statusfeststellung bei der Deutschen Rentenversicherung beantragen, bevor der Auftrag weiterläuft (§ 7a SGB IV).', 'Apply for a status ruling at the German pension insurance before the contract continues (s. 7a SGB IV).') : T(l, 'Bei Zweifeln die Statusfeststellung bei der Deutschen Rentenversicherung beantragen (§ 7a SGB IV).', 'If in doubt, apply for a status ruling at the German pension insurance (s. 7a SGB IV).') },
       alert: beide ? T(l, 'Weisungen und Eingliederung wiegen am schwersten. Beide mit Ja: Lassen Sie den Status prüfen.', 'Instructions and integration weigh most. Both yes: have your status checked.') : undefined,
-      note: s.stufe === 'gering' ? T(l, 'Entscheidend ist das Gesamtbild; Sicherheit gibt nur das Statusfeststellungsverfahren.', 'The overall picture decides; only the status procedure gives certainty.') : T(l, 'Statusfeststellung bei der Deutschen Rentenversicherung beantragen, bevor der Auftrag weiterläuft. Auch als echter Selbstständiger mit einem Hauptkunden kann Rentenversicherungspflicht bestehen.', 'Apply for a status ruling at the German pension insurance before the contract continues. Even genuinely self-employed people with one main client may owe pension contributions.'),
+      note: s.stufe === 'gering' ? T(l, 'Entscheidend ist das Gesamtbild.', 'The overall picture decides.') : T(l, 'Auch als echter Selbstständiger mit einem Hauptkunden kann Rentenversicherungspflicht bestehen.', 'Even genuinely self-employed people with one main client may owe pension contributions.'),
     };
   },
 });

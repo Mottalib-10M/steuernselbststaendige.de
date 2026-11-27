@@ -22,6 +22,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Im Kaufjahr: Sonder-AfA', 'Year of purchase: special depreciation'), eur(i.sonderAfa, l)],
         [T(l, 'Danach jährlich linear', 'Then each year, straight-line'), eur(i.linearRest, l)],
       ],
+      ensuite: { texte: i.zulaessig ? T(l, 'Den Abzug mit der Steuererklärung dieses Jahres elektronisch geltend machen (Anlage EÜR, § 7g Abs. 1 EStG).', 'Claim the deduction electronically with this year’s return (Anlage EÜR, s. 7g(1) EStG).') : T(l, 'Kein Abzug vorab: das Gut ab dem Kaufjahr normal abschreiben (§ 7 EStG).', 'No advance deduction: depreciate the item normally from the year of purchase (s. 7 EStG).') },
       alert: i.zulaessig ? undefined : T(l, `Gewinn über ${eur(J(2026).iab.gewinngrenze, l)}: kein Investitionsabzugsbetrag.`, `Profit above ${eur(J(2026).iab.gewinngrenze, l)}: no investment deduction.`),
       note: T(l, 'Aufgeschoben, nicht geschenkt: im Kaufjahr wird der Abzug wieder hinzugerechnet.', 'Deferred, not waived: it is added back in the year of purchase.'),
     };

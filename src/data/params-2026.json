@@ -128,6 +128,8 @@
     "sgb5_243": { "url": "https://www.gesetze-im-internet.de/sgb_5/__243.html", "label": { "de": "§ 243 SGB V, ermäßigter Beitragssatz (ohne Krankengeld)", "en": "s. 243 Social Code V, reduced rate (no sickness benefit)" } },
     "sgb11_55": { "url": "https://www.gesetze-im-internet.de/sgb_11/__55.html", "label": { "de": "§ 55 SGB XI, Beitragssatz der Pflegeversicherung", "en": "s. 55 Social Code XI, long-term care contribution rate" } },
     "sgb6_2": { "url": "https://www.gesetze-im-internet.de/sgb_6/__2.html", "label": { "de": "§ 2 SGB VI, versicherungspflichtige Selbständige", "en": "s. 2 Social Code VI, self-employed people with compulsory pension insurance" } },
+    "sgb6_190a": { "url": "https://www.gesetze-im-internet.de/sgb_6/__190a.html", "label": { "de": "§ 190a SGB VI, Meldepflicht versicherungspflichtiger Selbständiger", "en": "s. 190a Social Code VI, registration duty of self-employed people with compulsory cover" } },
+    "drvSelbststaendige": { "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/selbststaendige_node.html", "label": { "de": "Deutsche Rentenversicherung, Selbstständige: Pflegepersonen (etwa Physiotherapeuten), Meldung binnen drei Monaten", "en": "German pension insurance, self-employed people: carers (such as physiotherapists), registration within three months" } },
     "sgb6_165": { "url": "https://www.gesetze-im-internet.de/sgb_6/__165.html", "label": { "de": "§ 165 SGB VI, beitragspflichtige Einnahmen Selbständiger", "en": "s. 165 Social Code VI, contribution base of the self-employed" } },
     "sgb4_7a": { "url": "https://www.gesetze-im-internet.de/sgb_4/__7a.html", "label": { "de": "§ 7a SGB IV, Statusfeststellungsverfahren", "en": "s. 7a Social Code IV, status determination procedure" } },
     "sgb4_7": { "url": "https://www.gesetze-im-internet.de/sgb_4/__7.html", "label": { "de": "§ 7 SGB IV, Beschäftigung", "en": "s. 7 Social Code IV, employment" } },
@@ -146,6 +148,6 @@
   "exemple": {
     "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : 50 000 € de bénéfice par an, Hebesatz 400 %.",
     "description": { "de": "Beispiel: 50.000 € Gewinn im Jahr, ledig, ohne Kinder, gesetzlich versichert", "en": "Example: €50,000 profit a year, single, no children, statutory health insurance" },
-    "valeurs": { "gewinn": 50000, "hebesatz": 400 }
+    "valeurs": { "gewinn": 50000, "hebesatz": 400, "rv.gewinn": 4167 }
   }
 }

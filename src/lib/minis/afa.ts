@@ -11,6 +11,7 @@ export default (l: L): MiniSpec => ({
     { id: 'monat', label: T(l, 'Kaufmonat 2026', 'Month bought in 2026'), def: 4, options: moisOptions(l) },
     { id: 'methode', label: T(l, 'Methode', 'Method'), def: 1, options: [{ value: '0', label: T(l, 'Linear', 'Straight-line') }, { value: '1', label: T(l, 'Degressiv (wenn günstiger)', 'Declining balance (if better)') }], avance: true },
   ],
+  ensuite: { texte: T(l, 'Den Betrag jedes Jahr in der Anlage EÜR als Abschreibung ansetzen, bis die Nutzungsdauer abgelaufen ist (§ 7 EStG).', 'Enter the amount as depreciation in your cash-basis accounts (Anlage EÜR) every year until the useful life ends (s. 7 EStG).') },
   run: (v) => {
     const a = P.afa_tabelle[v.art] ?? P.afa_tabelle[0];
     const iso = `2026-${String(v.monat).padStart(2, '0')}-01`;
@@ -18,10 +19,10 @@ export default (l: L): MiniSpec => ({
     const z = deg ? afaDegressiv(v.kosten, a.jahre, 2026, v.monat) : afaLinear(v.kosten, a.jahre, 2026, v.monat);
     return {
       head: [T(l, 'Abschreibung 2026', 'Depreciation 2026'), eur(z[0]?.afa ?? 0, l)],
-      rows: [
+      rows: z.slice(1, 3).map((r) => [T(l, `Abschreibung ${r.jahr}`, `Depreciation ${r.jahr}`), eur(r.afa, l)] as [string, string]),
+      details: [
         [T(l, 'Nutzungsdauer laut AfA-Tabelle', 'Useful life per table'), `${a.jahre} ${l === 'en' ? 'years' : 'Jahre'}`],
         [T(l, 'Methode', 'Method'), deg ? T(l, 'Degressiv', 'Declining') : T(l, 'Linear', 'Straight-line')],
-        ...z.slice(1, 3).map((r) => [T(l, `Abschreibung ${r.jahr}`, `Depreciation ${r.jahr}`), eur(r.afa, l)] as [string, string]),
       ],
     };
   },

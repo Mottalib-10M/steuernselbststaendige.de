@@ -38,7 +38,7 @@ const cible = page.miniHref ?? 'home';
 const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
 const miniCta = cible === 'home' ? (lang === 'de' ? 'Alle Steuern und Abgaben berechnen' : 'Work out all your taxes and charges') : undefined;
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} dateEnHaut={!page.mini}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
   <article>
     <div class="hero">
     <header class="mb-4">
@@ -56,10 +56,7 @@ const miniCta = cible === 'home' ? (lang === 'de' ? 'Alle Steuern und Abgaben be
       </>
     ) : (
       <>
-        {/* Contournement d'un défaut de factory : check-premier-ecran.mjs (l. 73) prend la case « lire tout » du Clamp pour
-            le champ d'un simulateur sur une page sans mini (lien d'outil seulement) ; le marqueur l'écarte du contrôle. */}
-        {page.mini ? <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
-          : <div data-simulateur-secondaire><Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" /></div>}
+        <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
         <p class="mb-8 text-sm text-navy-700">{lang === 'de' ? 'Herausgegeben von' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'de' ? ', unabhängig: kein Steuerberater, keine Behörde, keine Provision.' : ', independent: not a tax adviser, not an authority, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
       </>
     )}

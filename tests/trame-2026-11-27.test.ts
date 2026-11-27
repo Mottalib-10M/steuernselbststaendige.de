@@ -81,7 +81,9 @@ describe('2. étape suivante sous le résultat', () => {
     const sans: string[] = [];
     for (const k of m.KINDS?.() ?? []) for (const l of Object.keys(LANG_TAGS)) {
       let s: MiniSpec; try { s = m.getSpec(k, l); } catch { continue; }
-      if (!s.ensuite?.texte.trim() && !s.sansEnsuite?.trim()) sans.push(`${k} (${l})`);
+      // Propre au site (défaut de factory, l. 84 de _trame ; assouplissement repris de schuldnerrechner.de, BRIEF-PORTAGE-D) : une étape donnée par la réponse (`run(défauts).ensuite`) compte aussi ; ensuiteFigee vérifie ensuite chaque issue.
+      const parReponse = () => { try { return s.run(Object.fromEntries(s.inputs.map((i) => [i.id, i.def])), Object.fromEntries(s.inputs.map((i) => [i.id, true]))).ensuite?.texte.trim(); } catch { return ''; } };
+      if (!s.ensuite?.texte.trim() && !s.sansEnsuite?.trim() && !parReponse()) sans.push(`${k} (${l})`);
     }
     expect(sans, 'mini-specs : `ensuite: { texte, lien? }` ou `sansEnsuite: "raison"`').toEqual([]);
   });
