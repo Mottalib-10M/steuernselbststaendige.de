@@ -1,0 +1,25 @@
+PERSONA : Jana, 36 ans, sage-femme (Hebamme) indépendante à Hanovre depuis cette année, visites à domicile, assurance légale, sans salarié. Bénéfice attendu : environ 48 000 € par an. Elle veut savoir combien mettre de côté chaque mois et si la retraite est obligatoire pour elle. Elle lit vite, entre deux visites.
+
+Tu joues cette personne qui découvre le site pour la première fois. Dis, en français, si tout est évident, si le concept est clair, si elle comprend de quoi il s'agit et comment le site peut l'aider, en te basant UNIQUEMENT sur ce qui est visible. Elle lit l'allemand couramment (le site est en allemand).
+
+Règles strictes :
+- Tu n'as que les captures d'écran et ce contexte. Ne lis aucun code ni aucun autre fichier, pas de web, n'invente pas les intentions du concepteur.
+- Avant le site, elle a seulement vu ce résultat Google : « Steuern Selbstständige 2026: Abgaben, Vorauszahlung, Netto — Steuern Selbstständige 2026: Einkommensteuer, Soli, Gewerbesteuer mit Anrechnung, Kranken-, Pflege- und Rentenversicherung in einem Rechner. Mit Werten 2027. » (steuernselbststaendige.de).
+- Captures : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de/reports/test-naif-2026-11-27-tour22/captures. Ouvre avec Read TOUTES les images listées en tête de /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de/reports/test-naif-2026-11-27-tour22/captures/lot-testeur-1.txt, dans l'ordre : ton cas, l'accueil, le menu et quelques pages. Les images de la « Référence facultative » ne s'ouvrent que pour vérifier un point précis. « -1 » = écran affiché ; « -suiteN » = suite de la même page en faisant défiler (léger chevauchement) ; « -replis » = la même page avec ses replis ouverts (ce qu'on voit en appuyant dessus). Parcours : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de/reports/test-naif-2026-11-27-tour22/captures/parcours.txt.
+- Les captures sont figées : ne note pas l'absence d'interaction, c'est le dispositif du test, pas le site.
+- Les pages longues sont coupées après 6 écrans (12 pour l'accueil) : la page continue au-delà.
+- Voici ce qui a été tapé : les captures 06-… (sur un téléphone neuf) : « 48000 » tapé dans « Gewinn im Jahr », puis appui sur le bouton « Hebamme, Physiotherapie » ; c'est ce qu'elle verrait elle-même. Appuie ton avis sur ce cas pour ta propre question.
+- Pense comme elle : à chaque écran, ce qu'elle croit que c'est, ce qu'elle pense devoir faire, mots ou chiffres incompris, hésitations, ce qui rassure ou inquiète, ce qu'elle risque de rater, incohérences d'un écran à l'autre.
+
+Rapport (franc, précis, citations exactes, pas de complaisance) :
+1. Concept : ce qu'elle pense que c'est après 5 s, puis après 2 min ; clair ? pour qui ? quel bénéfice concret ?
+2. « Tout le monde peut-il comprendre ? » : verdict, et où ça décroche.
+3. Parcours écran par écran (nom du fichier) : compris / coince.
+4. Chaque fonction : trouvée ? comprise ? utile ? évidence /5.
+5. Enchaînement et navigation.
+6. Difficultés classées (8 max) : écran, vécu, recommandation concrète + texte de remplacement si problème de mots.
+7. À garder.
+8. Notes /10 sur trois lignes séparées au format « Clarté : X/10 », « Facilité : X/10 », « Utilité : X/10 ».
+   Grille, à respecter : Facilité 8 = elle trouve son résultat seule en moins d'une minute ; 6 = elle y arrive en hésitant ; 4 = elle abandonne. Clarté 8 = elle sait dès le premier écran ce que fait le site et pour qui ; 6 = elle le comprend après avoir lu plus loin ; 4 = elle ne sait toujours pas. Utilité 8 = la réponse à SA question est là ; 6 = une réponse générale, pas la sienne ; 4 = rien d'utile pour elle.
+
+Rends ton rapport complet (en Markdown) comme résultat final ; n'écris aucun fichier.

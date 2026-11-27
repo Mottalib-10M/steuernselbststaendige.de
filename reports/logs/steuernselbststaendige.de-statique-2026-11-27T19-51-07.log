@@ -1,0 +1,135 @@
+
+> steuernselbststaendige.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> steuernselbststaendige.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+19:51:10 [types] Generated 54ms
+19:51:10 [build] output: "static"
+19:51:10 [build] mode: "static"
+19:51:10 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de/dist/
+19:51:10 [build] Collecting build info...
+19:51:10 [build] ✓ Completed in 82ms.
+19:51:10 [build] Building static entrypoints...
+19:51:13 [vite] ✓ built in 3.21s
+19:51:14 [vite] ✓ built in 931ms
+19:51:14 [build] Rearranging server assets...
+
+ generating static routes 
+19:51:14   ├─ /404.html (+15ms) 
+19:51:14   ├─ /de/cookies/index.html (+5ms) 
+19:51:14   ├─ /de/datenschutz/index.html (+5ms) 
+19:51:14   ├─ /de/impressum/index.html (+4ms) 
+19:51:14   ├─ /de/kontakt/index.html (+6ms) 
+19:51:14   ├─ /de/methode/index.html (+10ms) 
+19:51:14   ├─ /de/redaktionsgrundsaetze/index.html (+4ms) 
+19:51:14   ├─ /de/ueber-uns/index.html (+5ms) 
+19:51:14   ├─ /de/widget/index.html (+5ms) 
+19:51:14   ├─ /de/afa-tabelle/index.html (+33ms) 
+19:51:14   ├─ /de/einnahmenueberschussrechnung/index.html (+9ms) 
+19:51:14   ├─ /de/kleinunternehmerregelung/index.html (+9ms) 
+19:51:14   ├─ /de/kuenstlersozialkasse/index.html (+9ms) 
+19:51:14   ├─ /de/geringwertige-wirtschaftsgueter/index.html (+9ms) 
+19:51:14   ├─ /de/rechnung-kleinunternehmer/index.html (+9ms) 
+19:51:14   ├─ /de/rentenversicherung-selbststaendige/index.html (+9ms) 
+19:51:14   ├─ /de/steuererklaerung-selbststaendige/index.html (+9ms) 
+19:51:14   ├─ /de/freiberufler-steuern/index.html (+9ms) 
+19:51:14   ├─ /de/investitionsabzugsbetrag/index.html (+6ms) 
+19:51:14   ├─ /de/scheinselbststaendigkeit/index.html (+7ms) 
+19:51:14   ├─ /de/umsatzsteuer-id-beantragen/index.html (+6ms) 
+19:51:14   ├─ /de/fahrtenbuch/index.html (+7ms) 
+19:51:14   ├─ /de/umsatzsteuervoranmeldung/index.html (+6ms) 
+19:51:14   ├─ /de/umsatzsteuererklaerung/index.html (+6ms) 
+19:51:14   ├─ /de/ist-versteuerung/index.html (+5ms) 
+19:51:14   ├─ /de/vorsteuerabzug/index.html (+5ms) 
+19:51:14   ├─ /de/reverse-charge/index.html (+6ms) 
+19:51:14   ├─ /de/index.html (+18ms) 
+19:51:14   ├─ /embed/abgabenrechner/index.html (+6ms) 
+19:51:14   ├─ /embed/tax-calculator/index.html (+8ms) 
+19:51:14   ├─ /en/about/index.html (+5ms) 
+19:51:14   ├─ /en/contact/index.html (+4ms) 
+19:51:14   ├─ /en/cookies/index.html (+4ms) 
+19:51:14   ├─ /en/editorial-policy/index.html (+3ms) 
+19:51:14   ├─ /en/legal-notice/index.html (+3ms) 
+19:51:14   ├─ /en/method/index.html (+5ms) 
+19:51:14   ├─ /en/privacy/index.html (+4ms) 
+19:51:14   ├─ /en/widget/index.html (+4ms) 
+19:51:14   ├─ /en/depreciation-table-germany/index.html (+11ms) 
+19:51:14   ├─ /en/cash-basis-accounts-euer/index.html (+6ms) 
+19:51:14   ├─ /en/small-business-vat-exemption/index.html (+6ms) 
+19:51:14   ├─ /en/artists-social-insurance-ksk/index.html (+6ms) 
+19:51:14   ├─ /en/low-value-assets-gwg/index.html (+7ms) 
+19:51:14   ├─ /en/small-business-invoice/index.html (+7ms) 
+19:51:14   ├─ /en/pension-insurance-self-employed/index.html (+6ms) 
+19:51:14   ├─ /en/tax-return-self-employed/index.html (+20ms) 
+19:51:14   ├─ /en/freelancer-taxes-germany/index.html (+5ms) 
+19:51:14   ├─ /en/investment-deduction-7g/index.html (+5ms) 
+19:51:14   ├─ /en/false-self-employment/index.html (+8ms) 
+19:51:14   ├─ /en/vat-id-number-germany/index.html (+4ms) 
+19:51:14   ├─ /en/company-car-logbook/index.html (+3ms) 
+19:51:14   ├─ /en/vat-advance-return/index.html (+5ms) 
+19:51:14   ├─ /en/annual-vat-return/index.html (+6ms) 
+19:51:14   ├─ /en/cash-accounting-vat/index.html (+6ms) 
+19:51:14   ├─ /en/input-vat-deduction/index.html (+4ms) 
+19:51:14   ├─ /en/reverse-charge-germany/index.html (+4ms) 
+19:51:14   ├─ /en/index.html (+10ms) 
+19:51:14   ├─ /index.html (+8ms) 
+19:51:14 ✓ Completed in 480ms.
+
+19:51:14 [build] ✓ Completed in 4.70s.
+19:51:14 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+19:51:14 [build] 58 page(s) built in 4.82s
+19:51:14 [build] Complete!
+typo-nbsp: 150 espace(s) rendue(s) insécable(s) dans 19 page(s)
+check-snippets : 42 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/steuernselbststaendige.de
+
+
+ Test Files  17 passed (17)
+      Tests  282 passed (282)
+   Start at  19:51:26
+   Duration  3.38s (transform 9.51s, setup 0ms, import 12.29s, tests 5.46s, environment 2ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 42 pages indexables, 0 à corriger
+
+. : 42 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 57 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 61 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 49 source(s) (49 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /de/ : liste courte réglée d'avance (abgaben-k) dans « abgaben » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /de/ : liste courte réglée d'avance (abgaben-ki) dans « abgaben » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ : liste courte réglée d'avance (abgaben-k) dans « abgaben » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ : liste courte réglée d'avance (abgaben-ki) dans « abgaben » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 38 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 42 pages, 42 avec hreflang, 0 à corriger
+. : 21 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (59 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 57 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : calculobeca.com (20 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 2 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/38 page(s) où le terme-clé du titre manque {}
+check-charte : 49 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 17 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour 188c0bf (reports/logs/.statique-ok)

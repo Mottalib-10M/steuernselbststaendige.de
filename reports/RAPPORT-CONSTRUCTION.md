@@ -1,5 +1,55 @@
 # RAPPORT-CONSTRUCTION : steuernselbststaendige.de
 
+## 2026-11-27 soir : correction de fond (phrase Rente), portage D6 à D9, tour 22
+- **Erreur de fond (tour 21)** : sous « Beitrag », « Länger selbstständig? Für Ihren Gewinn ist … günstiger » ne comparait
+  que Regelbeitrag et « Nach Gewinn ». À 22 000 €, « Nach Gewinn » (341 €) coûte moins que le demi-tarif (368 €) gardé par
+  défaut. Elle dit maintenant le moins cher des trois tarifs du choix, avec la condition de chacun
+  (`rvGuenstigsterText`, AbgabenRechner.tsx ; test `tests/site-2026-11-27-rv.test.ts`, 22 000 / 32 000 / 48 000 €).
+  - 22 000 € : « Nach Gewinn » 341 €, nur mit Steuerbescheid ; sinon demi-tarif 368 € (Gründungsjahr + 3 Jahre) ; « ob
+    „Nach Gewinn“ schon dann geht, sagt Ihnen die Deutsche Rentenversicherung » (non vérifié : voir ci-dessous).
+  - 32 000 € : demi-tarif 368 € ; danach « Nach Gewinn » 496 € < Regelbeitrag 736 €.
+  - 48 000 € : demi-tarif 368 € ; danach Regelbeitrag 736 € (ohne Nachweis), « Nach Gewinn » wäre 744 €.
+  - Sources lues le 2026-11-27 : § 165 Abs. 1 SGB VI (https://www.gesetze-im-internet.de/sgb_6/__165.html) : Satz 1
+    Nr. 1 « ein Arbeitseinkommen in Höhe der Bezugsgröße, bei Nachweis eines niedrigeren oder höheren
+    Arbeitseinkommens jedoch dieses Arbeitseinkommen » ; Satz 2 « abweichend von Satz 1 Nr. 1 bis zum Ablauf von drei
+    Kalenderjahren nach dem Jahr der Aufnahme der selbständigen Tätigkeit ein Arbeitseinkommen in Höhe von 50 vom
+    Hundert der Bezugsgröße, auf Antrag des Versicherten jedoch ein Arbeitseinkommen in Höhe der Bezugsgröße » ; Satz 3
+    « die sich aus dem letzten Einkommensteuerbescheid … ergebenden Einkünfte ». DRV « Selbstständige »
+    (https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/selbststaendige_node.html) :
+    « Innerhalb der ersten drei Kalenderjahre nach dem Jahr der Aufnahme Ihrer selbstständigen Tätigkeit können Sie
+    sich für den sogenannten halben Regelbeitrag entscheiden » ; einkommensgerecht « wenn Sie ein abweichendes
+    Arbeitseinkommen anhand des letzten Einkommensteuerbescheides nachweisen ». **Non vérifié** : qu'un fondateur puisse
+    prendre « Nach Gewinn » sous le demi-tarif pendant ses années de départ (Satz 2 dit « abweichend von Satz 1 Nr. 1 »,
+    la DRV ne le dit pas) : la phrase renvoie à la DRV au lieu de l'affirmer.
+- **Meldung** : plus en petit gris dans la phrase, ligne à part en text-sm navy-900 « Anmeldung: … ». Handwerk :
+  « Ihre Handwerkskammer meldet Sie bei der Deutschen Rentenversicherung » (DRV, même page : « Handwerker von den
+  Handwerkskammern … werden automatisch gemeldet ») ; les autres : « innerhalb von drei Monaten » (« binnen drei Monate
+  nach Aufnahme Ihrer Tätigkeit »). L'ancienne phrase disait les 3 mois aussi aux artisans.
+- **Un seul nom** : mini Rente « Einkommensgerecht (mit Steuerbescheid) » → « Nach Gewinn (mit Steuerbescheid) », comme
+  l'accueil. Le texte de fond garde le terme légal « einkommensgerechter Beitrag ».
+- **Portage D6-D9** : fusion trois voies (base `banc-D/_trame` 4ba57ee = D5, trame `_trame` HEAD) de 15 fichiers ;
+  conflits MiniSim (gris navy-700 du site gardé, `cta` du site gardé) et test 27 l. 84 (assouplissement retiré, version
+  trame) ; tests 27e/27f/27g copiés ; `.pyc` retirés de git (`.gitignore` avait déjà `__pycache__/`). Aucun appel
+  conditionnel d'`exempleEnLigne` dans le site.
+- **Ton (à la main)** : ist (möglich / nicht möglich), ku (ja / nein), status (Mittel/Hoch = attention, Gering sans ton).
+  Sans ton : gwg, kfz, rechnung, va (choix ou catégories, pas des jugements). Contraste : fond de résultat navy-50
+  #f8fafc identique à la trame (ETAT-D8 : 6,78 à 7,94 ; pastilles 6,37 à 6,80).
+- check-simulateurs (nouveau, verdict d'exemple montré) : « § 19 UStG » dans l'étape suivante de « rechnung » ;
+  réécrit « mit dem Hinweis auf die Steuerbefreiung als Kleinunternehmer (Wortlaut unter „Quellen“) ».
+- vitest 282/282, tsc 0, commit 188c0bf.
+- check-puis-captures (188c0bf, port auto, sous verrou) : rc 0, 79 images, 3 lots, 0 erreur JS (console.error compris).
+  Vu à l'écran : phrase « Am günstigsten … » juste pour 22 000 et 32 000 € ; « Anmeldung » en text-sm navy-900 ;
+  Handwerk → HWK ; bouton d'exemple enfoncé à l'arrivée (KU « Nein », Rente « Halber Regelbeitrag ») ; pastille « JA »
+  verte + réponse verte lisibles sur navy-50 ; verdict d'exemple KU vrai (18 000 / 22 000 € → ja). Non vu : la mention
+  qui part au premier clic (aucun geste de clic sur un mini dans ce parcours).
+- Tour 22 (188c0bf) : Jana (Hebamme) 8/8/8, Marco (électricien) 8/8/7, Klaus (Dozent) 8/7/7 → **8,0 / 7,7 / 7,3,
+  `check-test-naif.py` : 0 défaut → VALIDÉ.** Arrêt après le tour.
+- Restent : tarif « Nach Gewinn » pendant les années de départ (non sourcé, renvoi DRV) ; résultat sur 368 € quand 341 €
+  est annoncé ; « Regelbeitrag 736 € (danach) » qui fait peur ; Hebammen absentes de la parenthèse et du chapeau Rente.
+- Accueil (texte de fond) : « in den ersten drei Kalenderjahren auf Antrag die Hälfte » ne colle pas à § 165 Abs. 1
+  Satz 2 (« bis zum Ablauf von drei Kalenderjahren nach dem Jahr der Aufnahme », 50 % sans Antrag, Antrag pour le plein)
+  ni à la DRV (« können Sie sich … entscheiden ») : non corrigé (hors mission), à revoir.
+
 ## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5), tour 21
 - Fusion trois voies en une passe, base = `_trame` au commit d706803 (le site en était une copie exacte, sauf format,
   mini-specs, MiniSim, kit, NumberField), trame = `_trame` HEAD d176c91. Fichiers ajoutés : Exemple.astro,
