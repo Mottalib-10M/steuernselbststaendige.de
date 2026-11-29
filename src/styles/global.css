@@ -163,3 +163,5 @@ main:has(.hero) > [data-fil] { background: #111111; box-shadow: 0 0 0 100vmax #1
 main:has(.hero) > [data-fil] * { color: #f2f2f2; }
 main:has(.hero) > [data-fil] + div { padding-top: 0; }
 .hero { margin-bottom: 1.5rem; }
+/* 2026-11-29 (check-rendu 12) : pages sans fil d'Ariane (accueil) — le bandeau noir colle à l'en-tête, sans bande blanche */
+main:not(:has(> [data-fil])):has(.hero) > div:first-child { padding-top: 0; }
