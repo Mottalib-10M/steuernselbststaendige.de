@@ -27,10 +27,11 @@ const de = lang === 'de';
 const cats = navCategories(lang).slice(1); // sans « Rechner » : l’outil est juste au-dessus
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
-  <div class="hero">
-  <header class="mb-4">
-    <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
-    <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
+  {/* Mobile : l'intro passe sous l'outil (premier champ dans le premier écran), même DOM, ordre visuel seul. */}
+  <div class="hero max-sm:flex max-sm:flex-col">
+  <header class="mb-4 max-sm:contents">
+    <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:mb-4 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+    <p class="mt-2 text-base text-navy-700 max-sm:order-last max-sm:mb-3 max-sm:mt-4 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
   </header>
   <div id="rechner" data-outil class="scroll-mt-24"><AbgabenRechner client:load lang={lang} id="abgaben" /></div>
   </div>

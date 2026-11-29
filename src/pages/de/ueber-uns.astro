@@ -8,7 +8,7 @@ import { P } from '../../lib/engine/params';
 const lang = 'de';
 ---
 <PageLayout title="Steuern Selbstständige: wer hinter dem Rechner steht" description="Wer Steuern Selbstständige herausgibt, woher die Werte zu Einkommensteuer, Gewerbesteuer, KV, PV und Rente kommen, was wir nicht sind, wie Sie Fehler melden." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Über uns' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über Steuern Selbstständige</h1></header>
+  <div class="hero"><header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über Steuern Selbstständige</h1></header></div>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Steuern Selbstständige wird von {AUTHOR_NAME} herausgegeben. Die Website beantwortet die Frage, die sich jeder Selbstständige und Freiberufler stellt, bevor er einen Stundensatz festlegt oder eine Rücklage bildet: Wie viel bleibt von meinem Gewinn, wenn Einkommensteuer, Gewerbesteuer, Kranken-, Pflege- und Rentenversicherung bezahlt sind?</p>

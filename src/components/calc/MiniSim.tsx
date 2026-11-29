@@ -108,7 +108,7 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+        <form className="space-y-3 lg:sticky lg:top-20 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           {fixes.map((i) => (
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>
@@ -129,7 +129,7 @@ export default function MiniSim({ kind, lang = 'en', href, cta, title, idPrefix 
             </details>
           )}
         </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-700">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>

@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'de';
 ---
 <PageLayout title={`Kontakt – ${SITE_NAMES[lang]}`} description="Dem Herausgeber von Steuern Selbstständige schreiben: einen geänderten Wert melden, eine falsch zusammengefasste Regel, eine Frage zur Methode, den Rechner einbinden." lang={lang} noindex={true} breadcrumbs={[{ label: 'Kontakt' }]} showAuthor={false}>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Kontakt</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Kontakt</h1>
     <p>Eine Adresse, jede Woche gelesen: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wir sind kein Steuerberater und keine Krankenkasse: Fragen zu Ihrem Bescheid richten Sie an Ihr Finanzamt oder Ihre Kasse.</p>
     <h2>Einen Fehler melden</h2>
     <p>Nennen Sie den Wert und die Fundstelle, die sich geändert hat, oder schicken Sie den Link des Rechners, der nur Ihre Eingaben enthält. Bitte keine Steuerbescheide, Steuernummern oder Gesundheitsdaten: die brauchen wir nicht. Das Vorgehen beschreiben die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a>.</p>

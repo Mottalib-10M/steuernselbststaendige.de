@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the German tax and contribution figures used here come from, who answers for them, how often they are checked, how 2027 is handled and what happens after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Editorial policy and corrections</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>A wrong value means too small a tax reserve or a badly priced day rate. Here is where our figures come from and what we do when one is wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every value, every calculation and every rule summed up here. A figure that does not match its reference can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Official sources only</h2>

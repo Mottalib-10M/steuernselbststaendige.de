@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Provider identification under German law: publisher, person responsible, host, purpose of the site, official data used, no tax advice, limits of liability." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Legal notice</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <p>Information under section 5 of the German Digital Services Act (DDG).</p>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />

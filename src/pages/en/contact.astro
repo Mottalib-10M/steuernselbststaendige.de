@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Steuern Selbstständige: report a value that has changed, a rule summed up wrongly, a question about the method, or embed the calculator." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Contact</h1></header></div>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a tax adviser and not a health insurer: questions about your own assessment go to your tax office or your insurer.</p>
     <h2>Reporting an error</h2>
     <p>Name the value and the reference that has changed, or send the calculator link, which holds only your inputs. Please send no tax assessments, tax numbers or health data: we do not need them. The procedure is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>

@@ -94,10 +94,10 @@ export default function AbgabenRechner({ lang = 'de', id = 'rechner' }: { lang?:
       {/* Tätigkeit en liste visible (tour 18 : personne n'ouvrait la liste déroulante, et le métier décide de la Rente). */}
       <div role="radiogroup" aria-labelledby={`${id}-a-label`}>
         <span id={`${id}-a-label`} className="mb-1 block text-sm font-medium text-navy-700">{T(l, 'Was machen Sie? (bestimmt Rente und Gewerbesteuer)', 'What do you do? (decides pension and trade tax)')}</span>
-        <div className="grid gap-1.5">
+        <div className="grid gap-1">
           {TAETIGKEITEN.map(([v, de, en]) => (
             <button key={v} type="button" role="radio" aria-checked={s.art === v} data-art={v} onClick={() => setS((o) => ({ ...o, art: v, rente: RV_PFLICHT.includes(v) ? 'halb' : 'keine' }))} /* choisir le métier ne retire pas la mention d'exemple (le Gewinn reste l'exemple) */
-              className={`min-h-12 rounded-lg border px-3 py-2 text-left text-sm leading-snug ${s.art === v ? 'border-accent-600 bg-accent-600 font-semibold text-white' : 'border-navy-300 bg-white text-navy-900 hover:border-accent-500'}`}>{s.art === v ? '✓ ' : ''}{T(l, de, en)}</button>
+              className={`min-h-11 rounded-lg border px-3 py-2 text-left text-sm leading-snug ${s.art === v ? 'border-accent-600 bg-accent-600 font-semibold text-white' : 'border-navy-300 bg-white text-navy-900 hover:border-accent-500'}`}>{s.art === v ? '✓ ' : ''}{T(l, de, en)}</button>
           ))}
         </div>
       </div>

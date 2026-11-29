@@ -66,9 +66,9 @@ export function Shell({ form, result, id, after, lang = 'en', exemple }: { form:
       )}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6">
         <form onSubmit={(e) => e.preventDefault()} className="space-y-5"><p data-en-direct className="text-xs text-navy-600">{libellesTrame(lang).enDirect}</p>{form}</form>
-        {/* lg:sticky en HAUT de la colonne de droite (ordinateur) : admis, il ne recouvre rien. */}
+        {/* lg:sticky en HAUT de la colonne de droite (ordinateur) : admis, il ne recouvre rien ; jamais plus haut que l'écran (il défile en lui-même). */}
         {/* Pas encore de résultat (outil qui attend un premier choix) : bloc présent mais sans carte vide. */}
-        <div ref={card} aria-live="polite" data-resultat className={result == null ? '' : 'mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0'}>
+        <div ref={card} aria-live="polite" data-resultat className={result == null ? '' : 'mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto'}>
           {exemple && <MentionExemple lang={lang} touched={exemple.touched} suppose={exemple.suppose} champs={exemple.champs} />}
           <EnExemple.Provider value={{ enExemple, lang }}><ChiffreCle.Provider value={setCle}>{result}</ChiffreCle.Provider></EnExemple.Provider>
         </div>

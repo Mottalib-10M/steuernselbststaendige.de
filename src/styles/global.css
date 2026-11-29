@@ -157,3 +157,9 @@ footer.pied .border-navy-200 { border-color: #3a3a3a; }
 footer.pied .text-green-700 { color: #15803d; }
 .hero details, .hero details > div { background: #fff; }
 .hero .rechner-mini { margin-top: .75rem; margin-bottom: 1rem; }
+/* 2026-11-29 (check-rendu 8) : toutes les pages ont le bandeau sombre de l'accueil, le fil d'Ariane y est posé (pas de ruban clair). */
+.hero > header a { color: #fff; }
+main:has(.hero) > [data-fil] { background: #111111; box-shadow: 0 0 0 100vmax #111111; clip-path: inset(0 -100vmax); }
+main:has(.hero) > [data-fil] * { color: #f2f2f2; }
+main:has(.hero) > [data-fil] + div { padding-top: 0; }
+.hero { margin-bottom: 1.5rem; }
