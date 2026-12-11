@@ -65,28 +65,28 @@ function kalender(H: Helpers, jahr: number): string {
   const f = H.M.J(2027).fristen;
   const rows = de
     ? [
-      ['10. Januar', 'Umsatzsteuer-Voranmeldung für Dezember bzw. das 4. Quartal des Vorjahres; mit Dauerfristverlängerung einen Monat später'],
+      ['11. Januar 2027', 'Umsatzsteuer-Voranmeldung für Dezember bzw. das 4. Quartal des Vorjahres; mit Dauerfristverlängerung einen Monat später'],
       ['10. Februar', 'Voranmeldung Januar (Monatszahler); Antrag auf Dauerfristverlängerung samt Sondervorauszahlung für Monatszahler'],
       [H.date(t[0]), 'Einkommensteuer-Vorauszahlung 1. Quartal; Voranmeldung Februar'],
-      ['10. April', 'Voranmeldung März bzw. 1. Quartal'],
+      ['12. April 2027', 'Voranmeldung März bzw. 1. Quartal'],
       [H.date(t[1]), 'Einkommensteuer-Vorauszahlung 2. Quartal; Voranmeldung Mai'],
-      ['10. Juli', 'Voranmeldung Juni bzw. 2. Quartal'],
+      ['12. Juli 2027', 'Voranmeldung Juni bzw. 2. Quartal'],
       [H.date(f.ohne_berater), `Einkommensteuer-, Umsatzsteuer- und ggf. Gewerbesteuererklärung ${f.veranlagungsjahr} ohne Steuerberater`],
       [H.date(t[2]), 'Einkommensteuer-Vorauszahlung 3. Quartal; Voranmeldung August'],
-      ['10. Oktober', 'Voranmeldung September bzw. 3. Quartal'],
+      ['11. Oktober 2027', 'Voranmeldung September bzw. 3. Quartal'],
       [H.date(t[3]), 'Einkommensteuer-Vorauszahlung 4. Quartal; Voranmeldung November'],
       [H.date(f.mit_berater), `Erklärungen ${f.veranlagungsjahr} mit Steuerberater`],
     ]
     : [
-      ['10 January', 'VAT advance return for December or Q4 of the previous year; one month later with a permanent extension'],
+      ['11 January 2027', 'VAT advance return for December or Q4 of the previous year; one month later with a permanent extension'],
       ['10 February', 'January return (monthly filers); application for the permanent extension with the special prepayment for monthly filers'],
       [H.date(t[0]), 'Income tax prepayment Q1; February VAT return'],
-      ['10 April', 'March or Q1 VAT return'],
+      ['12 April 2027', 'March or Q1 VAT return'],
       [H.date(t[1]), 'Income tax prepayment Q2; May VAT return'],
-      ['10 July', 'June or Q2 VAT return'],
+      ['12 July 2027', 'June or Q2 VAT return'],
       [H.date(f.ohne_berater), `Income tax, annual VAT and, if applicable, trade tax returns for ${f.veranlagungsjahr} without an adviser`],
       [H.date(t[2]), 'Income tax prepayment Q3; August VAT return'],
-      ['10 October', 'September or Q3 VAT return'],
+      ['11 October 2027', 'September or Q3 VAT return'],
       [H.date(t[3]), 'Income tax prepayment Q4; November VAT return'],
       [H.date(f.mit_berater), `Returns for ${f.veranlagungsjahr} filed through a tax adviser`],
     ];
@@ -164,10 +164,10 @@ ${beispielTabelle(H)}
 <h2>Jahreskalender: alle Fristen im Überblick</h2>
 <p>Die folgende Übersicht gilt für 2027 und fasst Einkommensteuer, Umsatzsteuer und Erklärungen zusammen. Fällt ein Termin auf ein Wochenende oder einen Feiertag, verschiebt er sich auf den nächsten Werktag. Gewerbesteuer-Vorauszahlungen setzt die Gemeinde mit eigenem Bescheid und eigenen Terminen fest, die Krankenkasse bucht ihren Beitrag monatlich ab.</p>
 ${kalender(H, 2027)}
-<p>Wer seine Erklärung zu spät abgibt, riskiert einen Verspätungszuschlag von ${H.pct(w.verspaetung.satz_monat, 2)} der festgesetzten Steuer abzüglich Vorauszahlungen je angefangenem Monat, mindestens ${H.eur(w.verspaetung.min_monat)} pro Monat. Die Fristen für das Veranlagungsjahr ${w.fristen.veranlagungsjahr} lagen beim ${H.date(w.fristen.ohne_berater)} und mit Berater beim ${H.date(w.fristen.mit_berater)}.</p>
+<p>Wer seine Erklärung zu spät abgibt, riskiert einen Verspätungszuschlag von ${H.pct(w.verspaetung.satz_monat, 2)} der festgesetzten Steuer abzüglich Vorauszahlungen je angefangenem Monat, mindestens ${H.eur(w.verspaetung.min_monat)} pro Monat. Für das Veranlagungsjahr ${w.fristen.veranlagungsjahr} lief die Frist ohne Berater am ${H.date(w.fristen.ohne_berater)} ab; mit Berater endet sie am ${H.date(w.fristen.mit_berater)}.</p>
 
 <h2>Was sich 2027 ändert</h2>
-<p>Für 2027 sind die Sozialversicherungswerte veröffentlicht und im Rechner bereits hinterlegt (Jahr umstellen). Die Rechengrößen hat das Kabinett beschlossen (${H.src('bmasRg2027')}), die Zustimmung des Bundesrats stand bei Redaktionsschluss noch aus. Die neue Geringfügigkeitsgrenze folgt aus dem höheren Mindestlohn, die Künstlersozialabgabe von ${H.pct(v.ksk.abgabe, 1)} aus der Verordnung für 2027 (${H.src('ksk2027')}).</p>
+<p>Für 2027 sind die Sozialversicherungswerte veröffentlicht und im Rechner bereits hinterlegt (Jahr umstellen). Die Rechengrößen hat das Kabinett am 7. Oktober 2026 beschlossen (${H.src('bmasRg2027')}), der Bundesrat hat am 20. November 2026 zugestimmt (${H.src('drvRg2027')}); sie gelten ab 1. Januar 2027. Die neue Geringfügigkeitsgrenze folgt aus dem höheren Mindestlohn, die Künstlersozialabgabe von ${H.pct(v.ksk.abgabe, 1)} aus der Verordnung für 2027 (${H.src('ksk2027')}).</p>
 ${aenderungen(H)}
 <p>Daneben gibt es Vorhaben, die noch kein Gesetz sind und die der Rechner deshalb nicht rechnet. Ein neuer Einkommensteuertarif für 2027 liegt als Entwurf vor, mit einem Grundfreibetrag von ${H.eur(H.P.entwurf.est_gfb_2027)}. Ein höherer Kinderlosenzuschlag in der Pflegeversicherung von ${H.pct(H.P.entwurf.pv_kinderlos_2027, 1)} ist ebenfalls nur ein Entwurf. Bei der Umsatzsteuer endet dagegen eine Übergangsregel: Neugründer geben ab 2027 im Gründungsjahr und im Folgejahr wieder monatlich Voranmeldungen ab.</p>
 
@@ -275,10 +275,10 @@ ${beispielTabelle(H)}
 <h2>Annual calendar: every deadline at a glance</h2>
 <p>This overview covers 2027 and combines income tax, VAT and annual returns. If a date falls on a weekend or public holiday, it moves to the next working day. The municipality sets trade tax prepayments with its own notice and dates, and your health insurer collects its contribution monthly.</p>
 ${kalender(H, 2027)}
-<p>Filing late can trigger a late-filing surcharge of ${H.pct(w.verspaetung.satz_monat, 2)} of the assessed tax minus prepayments for each month or part month, at least ${H.eur(w.verspaetung.min_monat)} per month. For tax year ${w.fristen.veranlagungsjahr} the deadlines were ${H.date(w.fristen.ohne_berater)}, or ${H.date(w.fristen.mit_berater)} through an adviser.</p>
+<p>Filing late can trigger a late-filing surcharge of ${H.pct(w.verspaetung.satz_monat, 2)} of the assessed tax minus prepayments for each month or part month, at least ${H.eur(w.verspaetung.min_monat)} per month. For tax year ${w.fristen.veranlagungsjahr} the deadline without an adviser passed on ${H.date(w.fristen.ohne_berater)}; through an adviser it ends on ${H.date(w.fristen.mit_berater)}.</p>
 
 <h2>What changes in 2027</h2>
-<p>The social insurance figures for 2027 have been published and are already built into the calculator (switch the year). The federal cabinet adopted the reference values (${H.src('bmasRg2027')}); approval by the Bundesrat was still pending at the time of writing. The new marginal-earnings threshold follows from the higher minimum wage, and the artists' social levy of ${H.pct(v.ksk.abgabe, 1)} from the 2027 ordinance (${H.src('ksk2027')}).</p>
+<p>The social insurance figures for 2027 have been published and are already built into the calculator (switch the year). The federal cabinet adopted the reference values on 7 October 2026 (${H.src('bmasRg2027')}) and the Bundesrat approved them on 20 November 2026 (${H.src('drvRg2027')}); they apply from 1 January 2027. The new marginal-earnings threshold follows from the higher minimum wage, and the artists' social levy of ${H.pct(v.ksk.abgabe, 1)} from the 2027 ordinance (${H.src('ksk2027')}).</p>
 ${aenderungen(H)}
 <p>Some plans are not law yet, so the calculator does not apply them. A new income tax schedule for 2027 exists only as a draft, with a basic allowance of ${H.eur(H.P.entwurf.est_gfb_2027)}. A higher childless surcharge in long-term care insurance of ${H.pct(H.P.entwurf.pv_kinderlos_2027, 1)} is also only a draft. In VAT, however, a transitional rule ends: from 2027 new businesses again file monthly advance returns in their founding year and the year after.</p>
 
@@ -317,5 +317,5 @@ ${aenderungen(H)}
 
 export const HOME: { de: PageText; en: PageText; sources: SourceKey[] } = {
   de, en,
-  sources: ['estg32a', 'estg10', 'solzg3', 'gewstg11', 'estg35', 'estg37', 'sgb5_240', 'sgb11_55', 'sgb6_2', 'ksk2026', 'bmasRg2027', 'ustg19', 'ustg18', 'ao149', 'dihkHebesatz'],
+  sources: ['estg32a', 'estg10', 'solzg3', 'gewstg11', 'estg35', 'estg37', 'sgb5_240', 'sgb11_55', 'sgb6_2', 'ksk2026', 'bmasRg2027', 'drvRg2027', 'ustg19', 'ustg18', 'ao149', 'dihkHebesatz'],
 };

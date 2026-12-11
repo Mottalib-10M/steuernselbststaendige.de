@@ -10,7 +10,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-25';
-export const LAST_UPDATED = '2026-11-25';
+// Date du dernier commit de contenu, écrite par scripts/date-maj.mjs au prebuild (MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber eines unabhängigen Rechners für Steuern und Sozialabgaben von Selbstständigen und Freiberuflern in Deutschland", "en": "Publisher of an independent calculator for the taxes and social contributions of self-employed people and freelancers in Germany"};
 export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners liest Einkommensteuergesetz, Umsatzsteuergesetz, SGB V und VI, KSVG und die Rechengrößen des BMAS im Wortlaut, trägt jeden Wert mit Datum und Fundstelle in eine Parameterdatei ein und rechnet daraus, was einem Selbstständigen nach Einkommensteuer, Gewerbesteuer, Kranken-, Pflege- und Rentenversicherung bleibt. Wir verkaufen keine Buchhaltungssoftware und vermitteln keinen Steuerberater.", "en": "Radif Partners reads the Income Tax Act, the VAT Act, the Social Code books V and VI, the Artists' Social Insurance Act and the labour ministry's yearly figures in their own wording, enters each value with its date and reference in a parameter file, and works out what a self-employed person keeps after income tax, trade tax, health, care and pension contributions. We sell no bookkeeping software and refer no tax adviser."};
